@@ -81,7 +81,7 @@ export class MemoryStore implements FileStore {
 
   // ---- FileStore --------------------------------------------------------
 
-  async walk(_cap: number): Promise<Result<RawEntry<unknown>[], StorageError>> {
+  async walk(): Promise<Result<RawEntry<unknown>[], StorageError>> {
     const f = this.takeFailure('listFiles');
     if (f) return err(f);
     return ok([...this.files.keys()].map((p) => ({ segments: p.split('/'), ref: p })));
