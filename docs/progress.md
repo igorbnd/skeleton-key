@@ -11,7 +11,8 @@
 ## Spec 2 `vault-storage`
 - Tasks 1 to 6 done: scaffolding and guards, scan and backup-name helpers, MemoryStore, DirectAdapter, MemoryAdapter, FakeDirectoryHandle, FsAccessAdapter, FileInputAdapter, conformance harness, properties P28, P32, P39.
 - Task 7 (checkpoint: adapters) done: full suite, lint, typecheck pass.
-- Next: 8 VaultSession (8.1 `openSession`, `reload`, `createEmptyVault`).
+- 8.1 done: `openSession`, `reload`, `createEmptyVault` in `src/storage/session/`. Core `parseVault` already runs `migrate`, so no extra call. Added `dataDir` to `VaultAdapter` so the config check works.
+- Next: 8.2 save queue, conflict handling and `close`.
 
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.

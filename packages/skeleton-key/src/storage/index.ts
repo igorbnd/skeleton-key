@@ -12,3 +12,6 @@ export type {
 } from './types';
 export { subtleSha256, toHex } from './hash';
 export { mapLimit } from './pool';
+export type { SessionContext, SessionResult, VaultSession } from './session/session';
+export { openSession } from './session/session';
+export { createEmptyVault } from './session/empty-vault';

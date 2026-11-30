@@ -33,9 +33,9 @@ export class DirectAdapter implements VaultAdapter {
   readonly kind: 'fs-access' | 'memory';
   readonly capabilities: AdapterCapabilities;
   readonly displayName: string;
+  readonly dataDir: string;
   private readonly store: FileStore;
   private readonly deps: AdapterDeps;
-  private readonly dataDir: string;
 
   constructor(args: {
     kind: 'fs-access' | 'memory';

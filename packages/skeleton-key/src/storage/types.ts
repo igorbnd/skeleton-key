@@ -25,6 +25,8 @@ export interface VaultAdapter {
   readonly capabilities: AdapterCapabilities;
   /** The folder's own name, never a path. */
   readonly displayName: string;
+  /** The data folder this adapter was built for. `openSession` checks it against the config. */
+  readonly dataDir: string;
   listFiles(opts?: { maxFiles?: number }): Promise<Result<FileEntry[], StorageError>>;
   readFile(path: RelPath): Promise<Result<Blob, StorageError>>;
   readVault(): Promise<Result<{ text: string; version: FileVersion } | null, StorageError>>;

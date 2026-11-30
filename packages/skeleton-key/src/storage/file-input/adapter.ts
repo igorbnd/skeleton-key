@@ -36,6 +36,9 @@ const fold = (s: string): string => s.normalize('NFC').toLowerCase();
 class FileInputAdapterImpl implements VaultAdapter {
   readonly kind = 'file-input' as const;
   readonly capabilities = CAPABILITIES;
+  get dataDir(): string {
+    return this.deps.dataDir;
+  }
 
   constructor(
     readonly displayName: string,
