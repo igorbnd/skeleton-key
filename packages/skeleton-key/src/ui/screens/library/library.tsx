@@ -2,7 +2,7 @@
 // Rendering reads no file contents; everything comes from the vault metadata.
 import { Check, FileCheck, FileSearch, FileWarning, FileX, Folder, FolderOpen, Merge, Search, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { documentStatus } from '../../../core';
 import type { AppConfig, Document, DocumentStatus, IsoDate, RelPath, Vault } from '../../../core';
@@ -460,9 +460,14 @@ export function Library({ config }: { config: AppConfig }): ReactNode {
   const { session, clock, revision, save, nextId } = useSession();
   const { route, replace } = useHashRoute();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const filter = route.screen === 'library' ? route.filter : undefined;
+  // A link such as the Timeline's "Open document" selects its document once, when it is in the vault.
+  const linkedId = filter?.documentId ?? null;
+  useEffect(() => {
+    if (linkedId !== null) setSelectedId(linkedId);
+  }, [linkedId]);
   if (session === null) return null;
   if (session.vault.documents.length === 0) return <LibraryEmptyState config={config} />;
-  const filter = route.screen === 'library' ? route.filter : undefined;
   return (
     <LibraryView
       vault={session.vault}

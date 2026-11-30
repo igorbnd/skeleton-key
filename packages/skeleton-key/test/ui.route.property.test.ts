@@ -31,6 +31,7 @@ const libraryFilter = fc
       memberId: text,
       category: text,
       status,
+      documentId: text,
       missingExpiry: fc.constant(true as const),
       missingFiles: fc.constant(true as const),
     },

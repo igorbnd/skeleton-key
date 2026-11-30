@@ -221,5 +221,18 @@
   "ui.split.title": "Split off this file",
   "ui.split.body": "The file stays where it is. It becomes a new document marked as unreviewed.",
   "ui.split.confirm": "Split off file",
-  "ui.split.done": "The file was split off into a new document."
+  "ui.split.done": "The file was split off into a new document.",
+  "ui.timeline.loading": "Loading your timeline…",
+  "ui.timeline.error.safe": "Your files were not changed.",
+  "ui.timeline.filter.member": "Member",
+  "ui.timeline.filter.all": "Everyone",
+  "ui.timeline.showDone": "Show done",
+  "ui.timeline.group.past": "Earlier",
+  "ui.timeline.group.later": "Today and later",
+  "ui.timeline.group.empty": "Nothing here.",
+  "ui.timeline.empty.title": "No dates yet",
+  "ui.timeline.empty.body": "Dates you add, and the expiry dates of your documents, appear here in order.",
+  "ui.timeline.empty.filtered": "No dates match these filters.",
+  "ui.timeline.addDate": "Add a date",
+  "ui.timeline.openDocument": "Open document"
 }

@@ -241,5 +241,18 @@
   "ui.split.title": "Відокремити цей файл",
   "ui.split.body": "Файл залишається на місці. Він стає новим документом, позначеним як непереглянутий.",
   "ui.split.confirm": "Відокремити файл",
-  "ui.split.done": "Файл відокремлено в новий документ."
+  "ui.split.done": "Файл відокремлено в новий документ.",
+  "ui.timeline.loading": "Завантаження хронології…",
+  "ui.timeline.error.safe": "Ваші файли не змінено.",
+  "ui.timeline.filter.member": "Учасник",
+  "ui.timeline.filter.all": "Усі",
+  "ui.timeline.showDone": "Показати виконані",
+  "ui.timeline.group.past": "Раніше",
+  "ui.timeline.group.later": "Сьогодні й пізніше",
+  "ui.timeline.group.empty": "Тут нічого немає.",
+  "ui.timeline.empty.title": "Дат поки немає",
+  "ui.timeline.empty.body": "Додані вами дати та терміни дії документів з’являться тут за порядком.",
+  "ui.timeline.empty.filtered": "Немає дат за цими фільтрами.",
+  "ui.timeline.addDate": "Додати дату",
+  "ui.timeline.openDocument": "Відкрити документ"
 }

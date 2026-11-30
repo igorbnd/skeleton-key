@@ -7,6 +7,7 @@ import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
 import { Dashboard } from '../screens/dashboard/dashboard';
 import { Library } from '../screens/library/library';
+import { Timeline } from '../screens/timeline/timeline';
 import { Welcome } from '../screens/welcome/welcome';
 import { DisclaimerFooter } from './disclaimer-footer';
 import { openTimeError, REMEMBERED_CAPABILITIES } from './error-class';
@@ -127,6 +128,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {screen === 'welcome' && !replaceRoute ? <Welcome config={config} /> : null}
         {screen === 'dashboard' && isOpen && !replaceRoute ? <Dashboard config={config} /> : null}
         {screen === 'library' && isOpen && !replaceRoute ? <Library config={config} /> : null}
+        {screen === 'timeline' && isOpen && !replaceRoute ? <Timeline config={config} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>

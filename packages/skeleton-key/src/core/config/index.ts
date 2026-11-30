@@ -38,6 +38,8 @@ export interface DateKindConfig {
   /** A short quote of an official rule, shown with its link. Never used to compute anything. */
   officialNote?: MessageKey;
   officialLink?: string;
+  /** Shown beside the link when the linked guidance may be out of date. The app supplies the text. */
+  officialStaleNote?: MessageKey;
 }
 
 export interface FolderTemplate {

@@ -13,6 +13,8 @@ export interface LibraryFilterState {
   missingExpiry?: true;
   /** Only documents with a missing file. Serialised as `missingFiles=1`. */
   missingFiles?: true;
+  /** Document to open in the detail panel. Serialised as `doc=<id>`. */
+  documentId?: string;
 }
 
 export interface TimelineFilterState {
@@ -37,6 +39,7 @@ const LIBRARY_KEYS = [
   ['memberId', 'member'],
   ['category', 'category'],
   ['status', 'status'],
+  ['documentId', 'doc'],
 ] as const;
 /** Boolean flags: present as `key=1` when true, anything else is dropped. */
 const LIBRARY_FLAGS = [
@@ -81,10 +84,12 @@ function libraryFilter(q: Map<string, string>): LibraryFilterState | undefined {
   const member = q.get('member');
   const category = q.get('category');
   const status = q.get('status');
+  const doc = q.get('doc');
   if (query !== undefined) f.query = query;
   if (member !== undefined) f.memberId = member;
   if (category !== undefined) f.category = category;
   if (status !== undefined && isStatus(status)) f.status = status;
+  if (doc !== undefined) f.documentId = doc;
   if (q.get('missingExpiry') === '1') f.missingExpiry = true;
   if (q.get('missingFiles') === '1') f.missingFiles = true;
   if (q.get('unreviewed') === '1') f.unreviewed = true;
