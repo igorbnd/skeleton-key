@@ -34,7 +34,7 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - Extend `test/arbitraries.ts` with `relPathString`, `recurrenceRule` (valid and occasionally invalid), `dateEntry`, `unicodeStressString` (Cyrillic, combining marks, emoji)
     - _Requirements: 1.3, 1.10, 2.10_
 
-- [ ] 3. Path module
+- [x] 3. Path module
   - [x] 3.1 Implement `toRelPath` and `inferCategory`
     - Add `src/core/paths/index.ts` following the design algorithms (NFC, backslash to slash, drop empty and `.` segments, reject `..`, control characters and empty result)
     - Define the `CategoryConfig` type needed by `inferCategory` in a form `config` can reuse
@@ -42,17 +42,17 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
   - [x] 3.2 Write property test for `toRelPath` safety
     - **Property 10: `toRelPath` output is always safe**
     - **Validates: Requirements 4.3**
-  - [-] 3.3 Write property test for `toRelPath` idempotence
+  - [x] 3.3 Write property test for `toRelPath` idempotence
     - **Property 11: `toRelPath` is idempotent on RelPath values**
     - **Validates: Requirements 4.4**
-  - [~] 3.4 Write property test for category inference
+  - [x] 3.4 Write property test for category inference
     - **Property 12: Category inference is deterministic and defaults safely**
     - **Validates: Requirements 4.8**
-  - [-] 3.5 Write unit tests for paths
+  - [x] 3.5 Write unit tests for paths
     - Concrete cases: leading slash, `a//b`, `./a`, `../a`, control character, number-prefixed folder alias (`01 Identity`), single segment returns `uncategorised`, first category wins on alias clash
     - _Requirements: 4.1, 4.2, 4.5, 4.6, 4.7_
 
-- [ ] 4. Date module
+- [x] 4. Date module
   - [x] 4.1 Implement ISO date arithmetic
     - Add `src/core/dates/index.ts` with `isValidIsoDate`, `addDays`, `diffDays`, `addMonths`, `compareIso` using integer days-from-civil, no `Date` object; month-end clamping
     - _Requirements: 7.1, 7.2, 7.4_
@@ -63,48 +63,48 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
   - [x] 4.3 Implement derived dates, status and ordering
     - Add `deriveDates`, `statusOf`, `resolveLeadDays`, `sortDates`, `upcoming` to the dates module
     - _Requirements: 7.5, 7.6, 7.7, 7.8, 7.10, 7.12_
-  - [~] 4.4 Write property test for `deriveDates`
+  - [x] 4.4 Write property test for `deriveDates`
     - **Property 25: `deriveDates` is the stored dates plus one expiry per expiring document**
     - **Validates: Requirements 7.5**
-  - [~] 4.5 Write property test for `statusOf` precedence and boundaries
+  - [x] 4.5 Write property test for `statusOf` precedence and boundaries
     - **Property 26: `statusOf` follows the precedence rule, including its boundaries**
     - Cover `date === today`, `date === today + leadDays`, `leadDays === 0`
     - **Validates: Requirements 7.6, 7.7**
-  - [~] 4.6 Write property test for `resolveLeadDays`
+  - [x] 4.6 Write property test for `resolveLeadDays`
     - **Property 27: `resolveLeadDays` follows its precedence chain**
     - **Validates: Requirements 7.8**
-  - [~] 4.7 Write property test for status monotonicity
+  - [x] 4.7 Write property test for status monotonicity
     - **Property 28: Status only advances monotonically as time passes**
     - **Validates: Requirements 7.9**
-  - [~] 4.8 Write property test for `sortDates`
+  - [x] 4.8 Write property test for `sortDates`
     - **Property 29: `sortDates` is a stable, tie-free total order**
     - **Validates: Requirements 7.10, 7.11**
-  - [~] 4.9 Write property test for `upcoming`
+  - [x] 4.9 Write property test for `upcoming`
     - **Property 30: `upcoming` filters, sorts and limits correctly**
     - **Validates: Requirements 7.12**
-  - [-] 4.10 Write unit tests for date errors and clamping
+  - [x] 4.10 Write unit tests for date errors and clamping
     - `2026-02-30` returns `INVALID_DATE`; 31 January plus one month clamps to 28/29 February; input arrays are not mutated
     - _Requirements: 7.2, 7.4_
 
-- [ ] 5. Recurrence module
+- [x] 5. Recurrence module
   - [x] 5.1 Implement `nextOccurrence`
     - Add `src/core/recurrence/index.ts`: validate rule and dates, return anchor when on or after today, otherwise doubling search then step-back for minimal `k`
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
-  - [~] 5.2 Write property test for valid future occurrence
+  - [x] 5.2 Write property test for valid future occurrence
     - **Property 31: `nextOccurrence` returns a valid future-or-present occurrence**
     - **Validates: Requirements 8.5**
-  - [~] 5.3 Write property test for strictly increasing clamped occurrences
+  - [x] 5.3 Write property test for strictly increasing clamped occurrences
     - **Property 32: Recurrence occurrences strictly increase with month-end clamping**
     - **Validates: Requirements 8.6**
-  - [~] 5.4 Write unit tests for recurrence errors and the 31 January example
+  - [x] 5.4 Write unit tests for recurrence errors and the 31 January example
     - `INVALID_RECURRENCE` (zero, negative, fractional `every`; unknown unit), `INVALID_DATE`, 31 Jan monthly gives 28/29 Feb then 31 Mar
     - _Requirements: 8.3, 8.4, 8.6_
 
-- [ ] 6. Migrator
+- [x] 6. Migrator
   - [x] 6.1 Implement `migrate`
     - Add `src/core/migrations/index.ts` with `LATEST_SCHEMA_VERSION = 1`, v0 to v1 conversion (`path/fingerprint/status` into `files[0]`, `expires` to `expiresOn`), `UNSUPPORTED_VERSION` and `INVALID_SCHEMA`
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 3.6_
-  - [~] 6.2 Write property test for migration validity
+  - [x] 6.2 Write property test for migration validity
     - **Property 8: Migration produces a schema-valid, correctly-shaped vault**
     - Generate v0 vaults inside the test file; validate the result with `parseVault`
     - **Validates: Requirements 3.2, 3.7**
@@ -112,44 +112,44 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - **Property 9: Migration is idempotent**
     - **Validates: Requirements 3.4**
 
-- [ ] 7. Schema module
-  - [~] 7.1 Implement `parseVault`
+- [x] 7. Schema module
+  - [x] 7.1 Implement `parseVault`
     - Add the Zod 4 schema with defaults, `migrate` before validation, and the ordered cross-field checks (`DUPLICATE_ID`, `INVALID_PATH`, `DUPLICATE_PATH`, `MEMBER_NOT_FOUND`) with JSON pointers; wrap `JSON.parse` in try/catch
     - Replace the type-only `schema/index.ts` with the full module, keeping type exports
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 3.7, 1.4_
-  - [~] 7.2 Implement `serializeVault`
+  - [x] 7.2 Implement `serializeVault`
     - Fixed key order built by object-literal construction, 2-space indent, one trailing newline
     - _Requirements: 2.11_
-  - [~] 7.3 Add Vault arbitraries
+  - [x] 7.3 Add Vault arbitraries
     - Extend `test/arbitraries.ts` with `member`, `document`, `vault` (consistent ids, paths and member references, parameterised so tests can mutate one field) and `diskFile` (including ones sharing `size`/`lastModified` with a given DocFile)
     - _Requirements: 1.10_
-  - [~] 7.4 Write property test for the serialisation round trip
+  - [x] 7.4 Write property test for the serialisation round trip
     - **Property 1: Serialisation round trip**
     - **Validates: Requirements 2.12**
-  - [~] 7.5 Write property test that `parseVault` never throws
+  - [x] 7.5 Write property test that `parseVault` never throws
     - **Property 2: `parseVault` never throws**
     - Include arbitrary strings, truncated or mutated JSON, and valid JSON of the wrong shape
     - **Validates: Requirements 2.1, 2.2, 2.3**
-  - [~] 7.6 Write property test for byte stability
+  - [x] 7.6 Write property test for byte stability
     - **Property 3: Serialisation is byte-stable**
     - **Validates: Requirements 2.13**
-  - [~] 7.7 Write property test for duplicate ids
+  - [x] 7.7 Write property test for duplicate ids
     - **Property 4: Duplicate identifiers are rejected**
     - **Validates: Requirements 2.5**
-  - [~] 7.8 Write property test for duplicate paths
+  - [x] 7.8 Write property test for duplicate paths
     - **Property 5: Duplicate paths are rejected**
     - **Validates: Requirements 2.6**
-  - [~] 7.9 Write property test for dangling member references
+  - [x] 7.9 Write property test for dangling member references
     - **Property 6: Dangling member references are rejected**
     - **Validates: Requirements 2.8**
-  - [~] 7.10 Write property test for unknown categories and kinds
+  - [x] 7.10 Write property test for unknown categories and kinds
     - **Property 7: Unknown category and date-kind identifiers are accepted at parse time**
     - **Validates: Requirements 2.9**
-  - [~] 7.11 Write unit tests for schema error codes
+  - [x] 7.11 Write unit tests for schema error codes
     - Fixtures for `INVALID_JSON`, `INVALID_SCHEMA` with pointer (bad date, zero files), `UNSUPPORTED_VERSION` (input not rewritten), `INVALID_PATH`, defaults applied, a v0 text parsed through `migrate`
     - _Requirements: 2.2, 2.3, 2.4, 2.7, 2.10, 3.7_
 
-- [~] 8. Checkpoint - Ensure all tests pass
+- [x] 8. Checkpoint - Ensure all tests pass
   - Run the full suite, lint and typecheck. Fix failures. Stop and ask only for the conditions in `.kiro/steering/planning-input.md`.
 
 - [ ] 9. Reconciler

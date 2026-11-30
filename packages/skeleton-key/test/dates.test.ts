@@ -61,7 +61,7 @@ describe('dates errors and clamping', () => {
     const entries = [
       { id: 'b', kind: 'k', date: '2026-01-02', title: '', memberIds: [], documentIds: [], recurrence: null, done: false },
       { id: 'a', kind: 'k', date: '2026-01-01', title: '', memberIds: [], documentIds: [], recurrence: null, done: false },
-    ] as DateEntry[];
+    ] as unknown as DateEntry[];
     const before = JSON.stringify(entries);
     sortDates(entries);
     upcoming(entries, '2026-01-01' as IsoDate, 5);

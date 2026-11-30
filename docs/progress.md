@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1, 2.1, 3.1-3.2, 4.1-4.3, 5.1, 6.1, 6.3 (plus date unit and property tests). Next: remaining property tests for paths, dates and recurrence (3.3-3.5, 4.4-4.10, 5.2-5.4, 6.2), then 7 (schema).
+**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 8 (paths, dates, recurrence, migrations, schema, with property tests; 96 tests pass at FC_NUM_RUNS=1000). Next: 9 (reconcile), 10 (documents), 11 (search), 12 (files), 13+ (ICS, config, guards).
 **Last updated:** 2026-11-30
 
 ## Done

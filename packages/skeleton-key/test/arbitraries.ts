@@ -1,6 +1,6 @@
 // Shared fast-check arbitraries. Populated by the skeleton-key-core spec.
 import fc from 'fast-check';
-import type { DateEntry, IsoDate } from '../src/core/schema';
+import type { DateEntry, DiskFile, Document, IsoDate, Member, RelPath, Vault } from '../src/core/schema';
 
 export const numRuns = Number(process.env['FC_NUM_RUNS'] ?? 100);
 
@@ -71,3 +71,107 @@ export const dateEntry: fc.Arbitrary<DateEntry> = fc.record(
   },
   { requiredKeys: ['id', 'kind', 'date', 'title', 'memberIds', 'documentIds', 'recurrence', 'done'] },
 );
+
+const word = fc.stringMatching(/^[a-z][a-z0-9]{0,5}$/);
+
+export const member: fc.Arbitrary<Member> = fc.record({
+  id: fc.stringMatching(/^m[0-9]{1,3}$/),
+  type: fc.constantFrom('a', 'b'),
+  displayName: unicodeStressString,
+  color: fc.constantFrom('amber', 'teal', 'rose'),
+  fields: fc.dictionary(word, fc.oneof(fc.string({ maxLength: 6 }), fc.integer(), fc.boolean()), { maxKeys: 3 }),
+});
+
+/** Path segments chosen so the joined path is always already a valid RelPath. */
+const pathArb: fc.Arbitrary<RelPath> = fc
+  .array(fc.stringMatching(/^[a-z0-9][a-z0-9 _-]{0,7}$/), { minLength: 1, maxLength: 3 })
+  .map((segs) => segs.join('/') as RelPath);
+
+const docFile = fc.record(
+  {
+    path: pathArb,
+    label: word,
+    fingerprint: fc.record({ name: word, size: fc.nat({ max: 1e7 }), lastModified: fc.nat({ max: 2e12 }) }),
+    status: fc.constantFrom('linked' as const, 'missing' as const),
+  },
+  { requiredKeys: ['path', 'fingerprint', 'status'] },
+);
+
+export interface VaultOptions {
+  maxMembers?: number;
+  maxDocuments?: number;
+  maxDates?: number;
+}
+
+/**
+ * A consistent Vault: unique ids, unique paths across documents, memberIds that
+ * all resolve. Parameterised so tests can then mutate exactly one field.
+ */
+export function vault(opts: VaultOptions = {}): fc.Arbitrary<Vault> {
+  const { maxMembers = 3, maxDocuments = 4, maxDates = 4 } = opts;
+  return fc
+    .uniqueArray(member, { selector: (m) => m.id, maxLength: maxMembers })
+    .chain((members) => {
+      const ids = members.map((m) => m.id);
+      const memberIds = ids.length ? fc.subarray(ids) : fc.constant<string[]>([]);
+      const document: fc.Arbitrary<Document> = fc.record(
+        {
+          id: fc.stringMatching(/^d[0-9]{1,3}$/),
+          files: fc.array(docFile, { minLength: 1, maxLength: 3 }),
+          reviewed: fc.boolean(),
+          title: unicodeStressString,
+          category: fc.constantFrom('x', 'y', 'uncategorised'),
+          memberIds,
+          number: word,
+          issuedOn: isoDate as fc.Arbitrary<IsoDate>,
+          expiresOn: isoDate as fc.Arbitrary<IsoDate>,
+          tags: fc.array(word, { maxLength: 3 }),
+          notes: unicodeStressString,
+          fields: fc.dictionary(word, fc.string({ maxLength: 5 }), { maxKeys: 2 }),
+        },
+        { requiredKeys: ['id', 'files', 'reviewed', 'title', 'category', 'memberIds', 'tags', 'notes', 'fields'] },
+      );
+      const entry = dateEntry.chain((e) => memberIds.map((mids) => ({ ...e, memberIds: mids })));
+      return fc.tuple(
+        fc.uniqueArray(document, { selector: (d) => d.id, maxLength: maxDocuments }),
+        fc.uniqueArray(entry, { selector: (e) => e.id, maxLength: maxDates }),
+        fc.record(
+          {
+            discreetCalendarTitles: fc.boolean(),
+            locale: fc.constantFrom('en', 'uk'),
+            leadDaysByKind: fc.dictionary(word, fc.nat({ max: 90 }), { maxKeys: 2 }),
+          },
+          { requiredKeys: [] },
+        ),
+        fc.record({ id: word, name: unicodeStressString, createdAt: fc.constant('2026-01-01T00:00:00Z'), template: word }, { requiredKeys: ['id', 'name', 'createdAt'] }),
+        word,
+      ).map(([documents, dates, settings, meta, app]): Vault => {
+        // Paths must be unique across documents: keep the first holder of each path.
+        const seen = new Set<string>();
+        const fixed = documents.map((d) => ({
+          ...d,
+          files: d.files.filter((f) => !seen.has(f.path) && seen.add(f.path)),
+        }));
+        return {
+          schemaVersion: 1,
+          app,
+          vault: meta,
+          members,
+          documents: fixed.filter((d) => d.files.length > 0),
+          dates,
+          settings,
+        };
+      });
+    });
+}
+
+/** A file on disk; optionally sharing size and lastModified with a given fingerprint. */
+export function diskFile(share?: { size: number; lastModified: number }): fc.Arbitrary<DiskFile> {
+  return fc
+    .record({
+      path: pathArb,
+      size: share ? fc.constant(share.size) : fc.nat({ max: 1e7 }),
+      lastModified: share ? fc.constant(share.lastModified) : fc.nat({ max: 2e12 }),
+    })
+    .map((f) => ({ ...f, name: f.path.split('/').pop() ?? f.path }));
+}

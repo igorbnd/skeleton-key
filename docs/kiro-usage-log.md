@@ -59,3 +59,8 @@ Gaps and risks found in planning, with decisions (most important first):
 
 - **`dates` MAX_DAYS was wrong (fixed).** `MAX_DAYS` was `3_652_059`, but 9999-12-31 is day `2_932_896` since 1970-01-01 (checked with `Date.UTC(9999, 11, 31) / 86400000`). The old value let `addDays` return years above 9999, which `format` would pad to 5 digits. The edit to `2_932_896` is correct. No `dates` test file exists yet (task 4.1 landed without properties), so nothing exercised the upper bound. A property is needed: `addDays(d, n)` is `ok` iff the result lies within 0000-01-01..9999-12-31, and `diffDays(d, addDays(d, n)) === n`.
 - **Unrelated failure in `foundation.test.ts`.** `dates/index.ts:4` imports `../schema/types` directly, which breaks the "all cross-module imports go through `index.ts`" rule. Fix: import `IsoDate` from `../schema`.
+
+## 2026-11-30 Spec 1 tasks 3 to 8 (PBT run)
+- Spec tasks executed: paths, dates, recurrence, migrations, schema (`parseVault`, `serializeVault`), Vault arbitraries, properties core-P1 to P12 and P24 to P32.
+- **PBT findings:** no counterexamples against the implementation. Test-side fixes only: P31 searched 2000 occurrences but a 1900 anchor with a 2100 `today` needs about 2400 (limit raised to 3000); the first P26 draft returned the value of `expect(...)` from the property, which fast-check read as failure. A `filter` on the Vault arbitrary made P4 exceed the 5 s timeout at 1000 runs, so the filter was replaced by an early return, and `testTimeout` is now 60 s.
+- Foundation guard caught the word "Passport" in a kit test fixture. Renamed to "Licence".

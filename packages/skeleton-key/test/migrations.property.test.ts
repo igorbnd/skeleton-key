@@ -1,6 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, test } from 'vitest';
 import { migrate } from '../src/core/migrations';
+import { parseVault } from '../src/core/schema';
 import { isoDate, numRuns, relPathString } from './arbitraries';
 
 const fingerprint = fc.record({
@@ -56,6 +57,53 @@ describe('migrations properties', () => {
         expect(once.ok).toBe(true);
         if (!once.ok) return;
         expect(migrate(once.value)).toEqual(once);
+      }),
+      { numRuns },
+    );
+  });
+});
+
+describe('migrations properties (validity)', () => {
+  // Feature: skeleton-key-core, Property 8: Migration produces a schema-valid, correctly-shaped vault
+  // **Validates: Requirements 3.2, 3.7**
+  test('core-P8 migrations: migration produces a schema-valid vault', () => {
+    const doc = fc.record(
+      {
+        id: fc.stringMatching(/^d[0-9]{1,3}$/),
+        path: fc.stringMatching(/^[a-z0-9]{1,6}\/[a-z0-9]{1,6}$/),
+        fingerprint: fc.record({ name: fc.string({ maxLength: 8 }), size: fc.nat({ max: 1e6 }), lastModified: fc.nat({ max: 1e12 }) }),
+        status: fc.constantFrom('linked', 'missing'),
+        reviewed: fc.boolean(),
+        title: fc.string({ maxLength: 10 }),
+        category: fc.string({ maxLength: 5 }),
+        memberIds: fc.constant([] as string[]),
+        expires: isoDate,
+      },
+      { requiredKeys: ['id', 'path', 'fingerprint', 'status', 'reviewed', 'title', 'category', 'memberIds'] },
+    );
+    const v0 = fc.record({
+      app: fc.string({ maxLength: 6 }),
+      vault: fc.constant({ id: 'v', name: 'n', createdAt: '2026-01-01T00:00:00Z' }),
+      members: fc.constant([]),
+      documents: fc.uniqueArray(doc, { selector: (d) => d.id, maxLength: 4 }).map((ds) => {
+        const seen = new Set<string>();
+        return ds.filter((d) => !seen.has(d.path) && seen.add(d.path));
+      }),
+      dates: fc.constant([]),
+    });
+    fc.assert(
+      fc.property(v0, (input) => {
+        const before = JSON.stringify(input);
+        const parsed = parseVault(JSON.stringify(input));
+        expect(parsed.ok).toBe(true);
+        expect(JSON.stringify(input)).toBe(before);
+        if (!parsed.ok) return;
+        expect(parsed.value.schemaVersion).toBe(1);
+        parsed.value.documents.forEach((d, i) => {
+          const src = input.documents[i]!;
+          expect(d.files).toEqual([{ path: src.path, fingerprint: src.fingerprint, status: src.status }]);
+          expect(d.expiresOn).toBe(src.expires);
+        });
       }),
       { numRuns },
     );
