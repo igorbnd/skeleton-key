@@ -12,6 +12,7 @@
 - Tasks 1 to 6 done: scaffolding and guards, scan and backup-name helpers, MemoryStore, DirectAdapter, MemoryAdapter, FakeDirectoryHandle, FsAccessAdapter, FileInputAdapter, conformance harness, properties P28, P32, P39.
 - Task 7 (checkpoint: adapters) done: full suite, lint, typecheck pass.
 - 8.1 done: `openSession`, `reload`, `createEmptyVault` in `src/storage/session/`. Core `parseVault` already runs `migrate`, so no extra call. Added `dataDir` to `VaultAdapter` so the config check works.
+- 8.2 done: `save`, `resolveConflict`, `preserveLastSaved`, `close` in `session.ts` (FIFO queue, `pendingVault` on `CONFLICT`, `SESSION_CLOSED`). Tests in `test/storage.session-save.test.ts`.
 - Next: 8.2 save queue, conflict handling and `close`.
 
 ## Next

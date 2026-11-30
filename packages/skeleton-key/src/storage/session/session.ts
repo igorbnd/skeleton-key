@@ -1,4 +1,4 @@
-import { err, ok, parseVault, reconcile, validateAppConfig } from '../../core';
+import { err, ok, parseVault, reconcile, serializeVault, validateAppConfig } from '../../core';
 import type {
   AppConfig,
   DiskFile,
@@ -31,7 +31,9 @@ export interface VaultSession {
   readonly expectedVersion: FileVersion | null;
   readonly pendingVault: Vault | null;
   readonly hasUnsavedChanges: boolean;
+  save(next: Vault): Promise<SessionResult<void>>;
   reload(): Promise<SessionResult<void>>;
+  resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
   readFile(path: RelPath): Promise<Result<Blob, StorageError>>;
   close(): void;
 }
@@ -110,6 +112,38 @@ export async function openSession(
     return run;
   };
 
+  // The text of this session's last successful write, kept until it has been preserved or is still on disk.
+  let lastSaved: { text: string; sha256: string } | null = null;
+
+  /** Reloads from disk and replaces the session state. Clears any pending edit. */
+  const applyLoad = async (): Promise<SessionResult<void>> => {
+    const next = await load(adapter, config, ctx);
+    if (!next.ok) return err(next.error);
+    state = next.value;
+    pendingVault = null;
+    hasUnsavedChanges = false;
+    return ok(undefined);
+  };
+
+  /**
+   * When the disk no longer holds the last saved text, writes that text as a conflict copy,
+   * then forgets it so repeated reloads make no duplicates. A failure keeps it (Req 14.9, P29).
+   */
+  const preserveLastSaved = async (diskDiffers?: boolean): Promise<SessionResult<void>> => {
+    if (lastSaved === null) return ok(undefined);
+    let differs = diskDiffers;
+    if (differs === undefined) {
+      const read = await adapter.readVault();
+      if (!read.ok) return err(read.error);
+      differs = read.value === null || read.value.version.sha256 !== lastSaved.sha256;
+    }
+    if (!differs) return ok(undefined);
+    const copy = await adapter.writeConflictCopy(lastSaved.text);
+    if (!copy.ok) return err(copy.error);
+    lastSaved = null;
+    return ok(undefined);
+  };
+
   const session: VaultSession = {
     get vault() {
       return state.vault;
@@ -127,15 +161,51 @@ export async function openSession(
     get hasUnsavedChanges() {
       return hasUnsavedChanges;
     },
-    reload: () =>
+    save: (next) =>
       enqueue(async (): Promise<SessionResult<void>> => {
         if (closed) return err('SESSION_CLOSED');
-        const next = await load(adapter, config, ctx);
-        if (!next.ok) return err(next.error);
-        state = next.value;
+        const text = serializeVault(next);
+        // `expected` is read here, when the job starts (Req 14.6).
+        const written = await adapter.writeVault(text, state.expected);
+        if (!written.ok) {
+          pendingVault = written.error === 'CONFLICT' ? next : pendingVault;
+          hasUnsavedChanges = true;
+          if (written.error === 'CONFLICT') {
+            // Best effort: resolveConflict retries a failed copy.
+            await preserveLastSaved(true);
+          }
+          return err(written.error);
+        }
+        const outcome = written.value;
+        if (outcome.kind === 'downloaded') {
+          state = { ...state, vault: next };
+        } else {
+          state = { ...state, vault: next, expected: outcome.version };
+          lastSaved = { text, sha256: outcome.version.sha256 };
+        }
         pendingVault = null;
         hasUnsavedChanges = false;
         return ok(undefined);
+      }),
+    reload: () =>
+      enqueue(async (): Promise<SessionResult<void>> => {
+        if (closed) return err('SESSION_CLOSED');
+        const kept = await preserveLastSaved();
+        if (!kept.ok) return kept;
+        return applyLoad();
+      }),
+    resolveConflict: (choice) =>
+      enqueue(async (): Promise<SessionResult<void>> => {
+        if (closed) return err('SESSION_CLOSED');
+        const pending = pendingVault;
+        if (pending === null) return err('NOT_FOUND');
+        if (choice === 'keep-copy') {
+          const copy = await adapter.writeConflictCopy(serializeVault(pending));
+          if (!copy.ok) return err(copy.error);
+        }
+        const kept = await preserveLastSaved();
+        if (!kept.ok) return kept;
+        return applyLoad();
       }),
     readFile: (path) => adapter.readFile(path),
     close() {
