@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
+import { Dashboard } from '../screens/dashboard/dashboard';
 import { LibraryEmptyState } from '../screens/library/empty-state';
 import { Welcome } from '../screens/welcome/welcome';
 import { DisclaimerFooter } from './disclaimer-footer';
@@ -124,6 +125,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         </h1>
         {blocking ? <SessionStateScreen view={view} /> : null}
         {screen === 'welcome' && !replaceRoute ? <Welcome config={config} /> : null}
+        {screen === 'dashboard' && isOpen && !replaceRoute ? <Dashboard config={config} /> : null}
         {screen === 'library' && session !== null && session.vault.documents.length === 0 ? (
           <LibraryEmptyState config={config} />
         ) : null}
