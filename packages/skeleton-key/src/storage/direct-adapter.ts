@@ -177,7 +177,16 @@ export class DirectAdapter implements VaultAdapter {
     return this.store.mkdirs(paths);
   }
 
-  async addFile(path: RelPath, data: Blob): Promise<Result<FileEntry, StorageError>> {
+  /** Tail of the addFile queue. Calls run one at a time so the existence check and the create cannot interleave. */
+  private addQueue: Promise<unknown> = Promise.resolve();
+
+  addFile(path: RelPath, data: Blob): Promise<Result<FileEntry, StorageError>> {
+    const run = this.addQueue.then(() => this.addFileNow(path, data));
+    this.addQueue = run.catch(() => undefined);
+    return run;
+  }
+
+  private async addFileNow(path: RelPath, data: Blob): Promise<Result<FileEntry, StorageError>> {
     if (!this.capabilities.addFiles) return err('UNSUPPORTED');
     const key = path.normalize('NFC').toLowerCase();
     const dataKey = this.dataDir.normalize('NFC').toLowerCase();
