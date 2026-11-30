@@ -10,6 +10,8 @@ import type {
 } from '../../core';
 import type { SessionError, StorageError } from '../errors';
 import type { AdapterCapabilities, FileVersion, VaultAdapter } from '../types';
+import { writeAddedFiles } from './add-documents';
+import type { AddOptions, FileLike } from './add-documents';
 import { createEmptyVault } from './empty-vault';
 
 export type SessionResult<T> = Result<T, SessionError>;
@@ -35,6 +37,10 @@ export interface VaultSession {
   reload(): Promise<SessionResult<void>>;
   resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
   readFile(path: RelPath): Promise<Result<Blob, StorageError>>;
+  addDocuments(
+    files: readonly FileLike[],
+    opts: AddOptions,
+  ): Promise<SessionResult<{ documentIds: string[] }>>;
   close(): void;
 }
 
@@ -144,6 +150,32 @@ export async function openSession(
     return ok(undefined);
   };
 
+  /** The body of a save job. Callers run it inside `enqueue`. */
+  const saveNow = async (next: Vault): Promise<SessionResult<void>> => {
+    const text = serializeVault(next);
+    // `expected` is read here, when the job starts (Req 14.6).
+    const written = await adapter.writeVault(text, state.expected);
+    if (!written.ok) {
+      pendingVault = written.error === 'CONFLICT' ? next : pendingVault;
+      hasUnsavedChanges = true;
+      if (written.error === 'CONFLICT') {
+        // Best effort: resolveConflict retries a failed copy.
+        await preserveLastSaved(true);
+      }
+      return err(written.error);
+    }
+    const outcome = written.value;
+    if (outcome.kind === 'downloaded') {
+      state = { ...state, vault: next };
+    } else {
+      state = { ...state, vault: next, expected: outcome.version };
+      lastSaved = { text, sha256: outcome.version.sha256 };
+    }
+    pendingVault = null;
+    hasUnsavedChanges = false;
+    return ok(undefined);
+  };
+
   const session: VaultSession = {
     get vault() {
       return state.vault;
@@ -164,29 +196,28 @@ export async function openSession(
     save: (next) =>
       enqueue(async (): Promise<SessionResult<void>> => {
         if (closed) return err('SESSION_CLOSED');
-        const text = serializeVault(next);
-        // `expected` is read here, when the job starts (Req 14.6).
-        const written = await adapter.writeVault(text, state.expected);
-        if (!written.ok) {
-          pendingVault = written.error === 'CONFLICT' ? next : pendingVault;
-          hasUnsavedChanges = true;
-          if (written.error === 'CONFLICT') {
-            // Best effort: resolveConflict retries a failed copy.
-            await preserveLastSaved(true);
-          }
-          return err(written.error);
-        }
-        const outcome = written.value;
-        if (outcome.kind === 'downloaded') {
-          state = { ...state, vault: next };
-        } else {
-          state = { ...state, vault: next, expected: outcome.version };
-          lastSaved = { text, sha256: outcome.version.sha256 };
-        }
-        pendingVault = null;
-        hasUnsavedChanges = false;
-        return ok(undefined);
+        return saveNow(next);
       }),
+    addDocuments: async (files, opts) => {
+      if (closed) return err('SESSION_CLOSED');
+      const added = await writeAddedFiles(adapter, config, ctx.nextId, files, opts);
+      if (!added.ok) return err(added.error);
+      const { documents, error } = added.value;
+      const documentIds = documents.map((d) => d.id);
+      if (documents.length === 0) return error === null ? ok({ documentIds }) : err(error);
+      const saved = await enqueue(async (): Promise<SessionResult<void>> => {
+        const next: Vault = { ...state.vault, documents: [...state.vault.documents, ...documents] };
+        const r = await saveNow(next);
+        if (!r.ok) {
+          // Keep the new documents in memory so the written files stay linked (Req 15.13).
+          state = { ...state, vault: next };
+          hasUnsavedChanges = true;
+        }
+        return r;
+      });
+      if (!saved.ok) return err(saved.error);
+      return error === null ? ok({ documentIds }) : err(error);
+    },
     reload: () =>
       enqueue(async (): Promise<SessionResult<void>> => {
         if (closed) return err('SESSION_CLOSED');
