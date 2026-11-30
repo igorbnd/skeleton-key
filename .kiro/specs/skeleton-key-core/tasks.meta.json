@@ -1,0 +1,603 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the `result` module": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257294
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055269071
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055982640
+      }
+    ],
+    "1.2 Set the fast-check run count in Vitest config": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257460
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055269558
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055982805
+      }
+    ],
+    "1.3 Extend the Foundation_Guard tests": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257537
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055270357
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055983833
+      }
+    ],
+    "1.4 Add the ESLint import rules": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257615
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055270903
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055984317
+      }
+    ],
+    "2.1 Define the Vault types and base arbitraries": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257726
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055988301
+      }
+    ],
+    "3.1 Implement `toRelPath` and `inferCategory`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257805
+      }
+    ],
+    "3.2 Write property test for `toRelPath` safety": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257887
+      }
+    ],
+    "3.3 Write property test for `toRelPath` idempotence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055257969
+      }
+    ],
+    "3.4 Write property test for category inference": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258442
+      }
+    ],
+    "3.5 Write unit tests for paths": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258575
+      }
+    ],
+    "4.1 Implement ISO date arithmetic": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258662
+      }
+    ],
+    "4.2 Write property test against a reference model": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258746
+      }
+    ],
+    "4.3 Implement derived dates, status and ordering": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258833
+      }
+    ],
+    "4.4 Write property test for `deriveDates`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258913
+      }
+    ],
+    "4.5 Write property test for `statusOf` precedence and boundaries": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055258995
+      }
+    ],
+    "4.6 Write property test for `resolveLeadDays`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259090
+      }
+    ],
+    "4.7 Write property test for status monotonicity": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259191
+      }
+    ],
+    "4.8 Write property test for `sortDates`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259275
+      }
+    ],
+    "4.9 Write property test for `upcoming`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259370
+      }
+    ],
+    "4.10 Write unit tests for date errors and clamping": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259459
+      }
+    ],
+    "5.1 Implement `nextOccurrence`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259556
+      }
+    ],
+    "5.2 Write property test for valid future occurrence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259668
+      }
+    ],
+    "5.3 Write property test for strictly increasing clamped occurrences": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259773
+      }
+    ],
+    "5.4 Write unit tests for recurrence errors and the 31 January example": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259859
+      }
+    ],
+    "6.1 Implement `migrate`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055259956
+      }
+    ],
+    "6.2 Write property test for migration validity": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260041
+      }
+    ],
+    "6.3 Write property test for migration idempotence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260124
+      }
+    ],
+    "7.1 Implement `parseVault`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260221
+      }
+    ],
+    "7.2 Implement `serializeVault`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260306
+      }
+    ],
+    "7.3 Add Vault arbitraries": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260402
+      }
+    ],
+    "7.4 Write property test for the serialisation round trip": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260489
+      }
+    ],
+    "7.5 Write property test that `parseVault` never throws": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260572
+      }
+    ],
+    "7.6 Write property test for byte stability": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260659
+      }
+    ],
+    "7.7 Write property test for duplicate ids": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260792
+      }
+    ],
+    "7.8 Write property test for duplicate paths": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260873
+      }
+    ],
+    "7.9 Write property test for dangling member references": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055260956
+      }
+    ],
+    "7.10 Write property test for unknown categories and kinds": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261041
+      }
+    ],
+    "7.11 Write unit tests for schema error codes": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261124
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261211
+      }
+    ],
+    "9.1 Implement `reconcile`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261303
+      }
+    ],
+    "9.2 Write property test for document preservation": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261391
+      }
+    ],
+    "9.3 Write property test for disk coverage": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261488
+      }
+    ],
+    "9.4 Write property test for idempotence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261572
+      }
+    ],
+    "9.5 Write property test for rename tracking": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261667
+      }
+    ],
+    "9.6 Write property test for ambiguous matches": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261778
+      }
+    ],
+    "9.7 Write property test for missing files": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261869
+      }
+    ],
+    "9.8 Write unit test for the report shape": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055261953
+      }
+    ],
+    "10.1 Implement `mergeDocuments`, `splitFile`, `documentStatus`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262038
+      }
+    ],
+    "10.2 Write property test for path multiset and target metadata": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262121
+      }
+    ],
+    "10.3 Write property test for tag union": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262207
+      }
+    ],
+    "10.4 Write property test for notes concatenation": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262290
+      }
+    ],
+    "10.5 Write property test for date re-pointing": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262371
+      }
+    ],
+    "10.6 Write property test for `documentStatus`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262455
+      }
+    ],
+    "10.7 Write unit tests for document error codes": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262570
+      }
+    ],
+    "11.1 Implement `filterDocuments`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262705
+      }
+    ],
+    "11.2 Write property test for order-preserving subsequence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262806
+      }
+    ],
+    "11.3 Write property test for folding": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262889
+      }
+    ],
+    "12.1 Implement `classifyFile`, `sanitizeFileName`, `uniqueName`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055262976
+      }
+    ],
+    "12.2 Write property test for `classifyFile` totality": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263072
+      }
+    ],
+    "12.3 Write property test for HEIC signature detection": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263176
+      }
+    ],
+    "12.4 Write property test for sanitised output validity": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263272
+      }
+    ],
+    "12.5 Write property test for sanitiser idempotence": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263357
+      }
+    ],
+    "12.6 Write property test for `uniqueName`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263488
+      }
+    ],
+    "12.7 Write unit tests for file utilities": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263605
+      }
+    ],
+    "13.1 Implement `toIcs`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263707
+      }
+    ],
+    "13.2 Write property test for escaping round trip": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263809
+      }
+    ],
+    "13.3 Write property test for line folding": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263904
+      }
+    ],
+    "13.4 Write property test for UID stability": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055263988
+      }
+    ],
+    "13.5 Write property test for discreet mode": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264072
+      }
+    ],
+    "13.6 Write unit tests for the ICS fixture": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264156
+      }
+    ],
+    "14.1 Implement `AppConfig` types and validators": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264258
+      }
+    ],
+    "14.2 Write property test for valid configs": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264359
+      }
+    ],
+    "14.3 Write property test for `categoriesFor`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264458
+      }
+    ],
+    "14.4 Write property test for `validateAgainstConfig`": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264554
+      }
+    ],
+    "14.5 Write unit tests for config error codes": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264674
+      }
+    ],
+    "15. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264756
+      }
+    ],
+    "16.1 Wire the public entry point": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264841
+      }
+    ],
+    "17. Final wrap-up": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055264924
+      }
+    ],
+    "1. Foundations: Result type, test configuration, guards": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796055984453
+      }
+    ]
+  }
+}

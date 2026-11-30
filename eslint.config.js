@@ -20,8 +20,20 @@ export default tseslint.config(
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [
-          { group: ['@skeleton-key/kit/src/*', '**/packages/skeleton-key/**'], message: 'D-14: import only public entry points of @skeleton-key/kit.' },
+          { group: ['@skeleton-key/kit/src', '@skeleton-key/kit/src/**', '@skeleton-key/kit/*/*', '**/packages/skeleton-key', '**/packages/skeleton-key/**'], message: 'D-14: import only public entry points of @skeleton-key/kit (no deep or internal paths, no relative paths into packages/skeleton-key).' },
           { group: ['**/apps/*', '@apps/*'], message: 'D-14: apps must not import each other.' },
+        ],
+      }],
+    },
+  },
+  {
+    // Templates are starting points for apps: same public-entry-point rule, never import apps.
+    files: ['templates/*/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          { group: ['@skeleton-key/kit/src', '@skeleton-key/kit/src/**', '@skeleton-key/kit/*/*', '**/packages/skeleton-key', '**/packages/skeleton-key/**'], message: 'D-14: import only public entry points of @skeleton-key/kit (no deep or internal paths, no relative paths into packages/skeleton-key).' },
+          { group: ['**/apps/*', '@apps/*'], message: 'D-14: templates must not import apps.' },
         ],
       }],
     },

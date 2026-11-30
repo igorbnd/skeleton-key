@@ -89,7 +89,7 @@ Each module directory contains:
 ```ts
 export type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 export const ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
-export const err = <E>(error: E): Result<never, E> => ({ ok: false, error: false ? undefined as never : error });
+export const err = <E>(error: E): Result<never, E> => ({ ok: false, error });
 ```
 
 Error codes are upper-snake-case string literal unions (listed in the requirements glossary). Every error value has shape:

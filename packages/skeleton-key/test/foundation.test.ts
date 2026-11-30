@@ -63,3 +63,194 @@ describe('D-14 foundation guard: the kit never imports from apps', () => {
     expect(violations).toEqual([]);
   });
 });
+
+// ---- Core purity guard (Requirements 13.5, 13.6) ----
+
+/** Replace comments (and optionally string literals) with spaces, keeping newlines so line numbers survive. */
+export function stripSource(src: string, stripStrings: boolean): string {
+  let out = '';
+  let i = 0;
+  const blank = (s: string) => s.replace(/[^\n]/g, ' ');
+  while (i < src.length) {
+    const c = src[i]!;
+    const n = src[i + 1];
+    if (c === '/' && n === '/') {
+      const end = src.indexOf('\n', i);
+      const stop = end === -1 ? src.length : end;
+      out += blank(src.slice(i, stop));
+      i = stop;
+    } else if (c === '/' && n === '*') {
+      const end = src.indexOf('*/', i + 2);
+      const stop = end === -1 ? src.length : end + 2;
+      out += blank(src.slice(i, stop));
+      i = stop;
+    } else if (c === '"' || c === "'" || c === '`') {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) {
+        if (src[j] === '\\') j++;
+        else if (c !== '`' && src[j] === '\n') break;
+        j++;
+      }
+      const stop = Math.min(j + 1, src.length);
+      const lit = src.slice(i, stop);
+      out += stripStrings ? c + blank(lit.slice(1, -1)) + c : lit;
+      i = stop;
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+}
+
+const FORBIDDEN_APIS: ReadonlyArray<{ name: string; re: RegExp }> = [
+  { name: 'Date.now', re: /\bDate\.now\b/ },
+  { name: 'new Date', re: /\bnew\s+Date\b/ },
+  { name: 'Math.random', re: /\bMath\.random\b/ },
+  { name: 'crypto.', re: /\bcrypto\./ },
+  { name: 'performance.', re: /\bperformance\./ },
+  { name: 'fetch(', re: /\bfetch\s*\(/ },
+  { name: 'localStorage', re: /\blocalStorage\b/ },
+  { name: 'indexedDB', re: /\bindexedDB\b/ },
+  { name: 'globalThis', re: /\bglobalThis\b/ },
+  { name: 'window.', re: /\bwindow\./ },
+  {
+    name: 'document.<dom>',
+    re: /\bdocument\.(getElementById|querySelector|querySelectorAll|createElement|body|cookie|location)/,
+  },
+];
+
+export interface Finding {
+  file: string;
+  line: number;
+  what: string;
+}
+
+export function findForbiddenApis(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  stripSource(source, true)
+    .split('\n')
+    .forEach((line, i) => {
+      for (const { name, re } of FORBIDDEN_APIS) {
+        if (re.test(line)) findings.push({ file, line: i + 1, what: name });
+      }
+    });
+  return findings;
+}
+
+/**
+ * Core may import only `zod` and other core files, and a file in one core module
+ * may reach another module only through that module's index.
+ * `file` is relative to src/core, using '/' separators.
+ */
+export function findForbiddenImports(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  const text = stripSource(source, false);
+  const re = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(['"])([^'"\n]+)\1/g;
+  const dirParts = file.split('/').slice(0, -1);
+  for (const m of text.matchAll(re)) {
+    const spec = m[2]!;
+    const line = text.slice(0, m.index).split('\n').length;
+    if (spec === 'zod') continue;
+    if (!spec.startsWith('.')) {
+      findings.push({ file, line, what: `import "${spec}"` });
+      continue;
+    }
+    const target: string[] = [...dirParts];
+    let escapes = false;
+    for (const part of spec.split('/')) {
+      if (part === '..') {
+        if (target.length === 0) escapes = true;
+        else target.pop();
+      } else if (part !== '.' && part !== '') target.push(part);
+    }
+    if (escapes) {
+      findings.push({ file, line, what: `import "${spec}" escapes core` });
+      continue;
+    }
+    // A cross-module import must end at the module's index.
+    const importerModule = dirParts[0] ?? '';
+    const targetModule = target[0] ?? '';
+    const last = target[target.length - 1]?.replace(/\.(js|ts)$/, '');
+    const isModuleEntry = target.length === 1 || (target.length === 2 && last === 'index');
+    if (targetModule !== importerModule && !isModuleEntry) {
+      findings.push({ file, line, what: `import "${spec}" bypasses module index` });
+    }
+  }
+  return findings;
+}
+
+const fmt = (f: Finding) => `${f.file}:${f.line} ${f.what}`;
+
+describe('D-14 foundation guard: core purity', () => {
+  const coreRoot = join(pkgRoot, 'src', 'core');
+  const coreFiles = walk(coreRoot).filter((f) => /\.tsx?$/.test(f));
+
+  it('core imports only zod and other core files via module index', () => {
+    const found = coreFiles.flatMap((f) =>
+      findForbiddenImports(relative(coreRoot, f).split('\\').join('/'), readFileSync(f, 'utf8')),
+    );
+    expect(found.map(fmt)).toEqual([]);
+  });
+
+  it('core uses no clock, randomness, network, storage or DOM APIs', () => {
+    const found = coreFiles.flatMap((f) => findForbiddenApis(relative(pkgRoot, f), readFileSync(f, 'utf8')));
+    expect(found.map(fmt)).toEqual([]);
+  });
+});
+
+describe('foundation guard self-tests', () => {
+  it('detects a planted denylist word with file, line and word, and passes clean text', () => {
+    const word = denylist.words[0]!;
+    const planted = `const a = 1;\nconst x = "${word}";`;
+    const hits = planted
+      .split('\n')
+      .flatMap((l, i) => (wordRegex(word).test(l) ? [`f.ts:${i + 1} contains "${word}"`] : []));
+    expect(hits).toEqual([`f.ts:2 contains "${word}"`]);
+    expect(denylist.words.some((w) => wordRegex(w).test('export const total = sum(values);'))).toBe(false);
+  });
+
+  it('detects each forbidden API in code', () => {
+    const samples = [
+      'Date.now()', 'new Date()', 'Math.random()', 'crypto.subtle', 'performance.now()', 'fetch(url)',
+      'localStorage.x', 'indexedDB.open()', 'globalThis.x', 'window.alert()', 'document.querySelector("a")',
+      'document.body', 'document.cookie',
+    ];
+    for (const s of samples) expect(findForbiddenApis('f.ts', s).length, s).toBeGreaterThan(0);
+  });
+
+  it('ignores forbidden words inside comments and strings', () => {
+    const src = '// Date.now()\n/* new Date()\n Math.random() */\nconst s = "fetch(x) window.";\nconst t = `crypto.x`;';
+    expect(findForbiddenApis('f.ts', src)).toEqual([]);
+  });
+
+  it('reports the file and line of a forbidden API', () => {
+    expect(findForbiddenApis('f.ts', 'a;\n/* x\n*/\nconst t = Date.now();')).toEqual([
+      { file: 'f.ts', line: 4, what: 'Date.now' },
+    ]);
+  });
+
+  it('does not flag a plain variable named document', () => {
+    const src = 'const document = vault.documents[0];\nreturn document.id + document.name;';
+    expect(findForbiddenApis('f.ts', src)).toEqual([]);
+  });
+
+  it('detects forbidden imports', () => {
+    expect(findForbiddenImports('vault/a.ts', "import fs from 'node:fs';").length).toBe(1);
+    expect(findForbiddenImports('vault/a.ts', "import { x } from 'lodash';").length).toBe(1);
+    expect(findForbiddenImports('vault/a.ts', "import { x } from '../dates/internal';").length).toBe(1);
+    expect(findForbiddenImports('vault/a.ts', "import { x } from '../../../apps/x';").length).toBe(1);
+  });
+
+  it('accepts clean imports', () => {
+    const src = [
+      "import { z } from 'zod';",
+      "import { a } from './b';",
+      "import { c } from '../dates';",
+      "import { d } from '../dates/index';",
+      "// import x from 'fs'",
+    ].join('\n');
+    expect(findForbiddenImports('vault/a.ts', src)).toEqual([]);
+    expect(findForbiddenImports('index.ts', "export * from './vault';")).toEqual([]);
+  });
+});
