@@ -1,0 +1,17 @@
+export type {
+  Vault,
+  Member,
+  Document,
+  DocFile,
+  Fingerprint,
+  DateEntry,
+  RecurrenceRule,
+  VaultSettings,
+  DiskFile,
+  DocumentStatus,
+  Status,
+  VaultError,
+  VaultErrorCode,
+  RelPath,
+  IsoDate,
+} from './types';

@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Phase 0 complete. Next: Spec 1 `skeleton-key-core` (Spec-agent chat).
+**Phase:** Spec 1 `skeleton-key-core` in progress. Task 1 (foundations) and 2.1 (Vault types, base arbitraries) done. Next: wave 2 (3.1, 4.1, 6.1).
 **Last updated:** 2026-11-30
 
 ## Done
