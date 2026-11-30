@@ -1,6 +1,10 @@
 # Start here: runbook for Kiro
 
-> **To the human:** start Kiro with one prompt: *"Read #File planning/00-START-HERE.md and execute it."* Turn on Kiro's **Autopilot** mode. When Kiro's UI asks you to approve a spec phase, reply **"go"**. Kiro only stops for the items in §2.
+> **To the human:**
+> - **Permission mode: "Approve for me"** (the mode once called Autopilot is now "Accept file changes"). Before starting, add deny rules in Kiro's permission settings for `git push --force`, `git push -f`, `git reset --hard`, `git filter-repo`, and `rm -rf` outside the workspace.
+> - **Setup and wrap-up (§3, §7):** start a chat with the **Default** agent and send: *"Read #File planning/00-START-HERE.md and execute it."*
+> - **Each spec (§5):** Kiro can't switch itself into the Spec agent. When it reaches a spec, it stops and gives you a prompt to paste. Start a **new chat with the Spec agent** (Feature, Requirements-First) and paste the prompt. Reply **"go"** at each phase review. When the tasks are ready, click **Run all tasks**. Don't use Quick Spec: it skips the reviews, and those reviews are evidence for the judges.
+> - Kiro only stops for the items in §2 and for these handoffs.
 >
 > **To Kiro:** this file is your operating manual for the whole project. Follow it from top to bottom. **If this is a new session, read `docs/progress.md` first and continue from where it says.**
 
@@ -40,6 +44,15 @@ Build **Skeleton Key**, a local-first, privacy-first template where the user's o
 - The product **organises records**. It never gives legal advice and never computes eligibility or deadlines from rules.
 - Never modify, delete or overwrite a user's files. Adding is create-only.
 - **Never edit `planning/`.** It is a frozen record of the input.
+
+### Handoffs between agents
+- Phase 0 (§3) and the final phase (§7) run in the **Default** agent. Each spec in §5 runs in its own chat with the **Spec** agent.
+- **At the end of Phase 0 and of every spec:**
+  1. Update `docs/progress.md`.
+  2. Run the planning pass for the next spec, and record it in the usage log.
+  3. Stop and give the human this exact prompt for a new Spec-agent chat: *"Read #File planning/00-START-HERE.md and #File docs/progress.md. Create the spec `<name>` following §4 and §5, applying the planning-pass decisions in the usage log."*
+- In a Spec-agent chat, after the human approves the task list and clicks **Run all tasks**, carry out §4 step 5. If independent tasks run in parallel waves, commit at the end of each wave instead of after each task.
+- After the last spec, give the human a prompt for a Default-agent chat that runs §7.
 
 ### Logging (this is the evidence for the Kiro write-up)
 - **`docs/progress.md`:** keep it short and current. Record the current phase, spec and task, what's done, what's next, any blockers, and the live URLs. Update it after every task.
