@@ -201,37 +201,37 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - Each of the four error codes plus empty and self-referencing source lists
     - _Requirements: 6.6, 6.7, 6.9, 6.10, 6.11_
 
-- [ ] 11. Search module
-  - [~] 11.1 Implement `filterDocuments`
+- [x] 11. Search module
+  - [x] 11.1 Implement `filterDocuments`
     - Add `src/core/search/index.ts` with the Latin-only diacritic fold, token matching over file names, title, tags and notes (never `number`), and member, category and status filters
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6_
-  - [~] 11.2 Write property test for order-preserving subsequence
+  - [x] 11.2 Write property test for order-preserving subsequence
     - **Property 37: Search results are an order-preserving subsequence**
     - **Validates: Requirements 10.5, 10.6**
-  - [~] 11.3 Write property test for folding
+  - [x] 11.3 Write property test for folding
     - **Property 38: Search folding treats Latin diacritics and Cyrillic differently**
     - **Validates: Requirements 10.2**
 
-- [ ] 12. File utilities
-  - [~] 12.1 Implement `classifyFile`, `sanitizeFileName`, `uniqueName`
+- [x] 12. File utilities
+  - [x] 12.1 Implement `classifyFile`, `sanitizeFileName`, `uniqueName`
     - Add `src/core/files/index.ts` per design (HEIC signature first, length-checked byte access, 255-byte code-point-safe truncation keeping the extension)
     - _Requirements: 11.1, 11.2, 11.4, 11.5, 11.8_
-  - [~] 12.2 Write property test for `classifyFile` totality
+  - [x] 12.2 Write property test for `classifyFile` totality
     - **Property 39: `classifyFile` always returns a valid kind, deterministically, without throwing**
     - **Validates: Requirements 11.3**
-  - [~] 12.3 Write property test for HEIC signature detection
+  - [x] 12.3 Write property test for HEIC signature detection
     - **Property 40: HEIC is recognised by signature regardless of extension**
     - **Validates: Requirements 11.1**
-  - [~] 12.4 Write property test for sanitised output validity
+  - [x] 12.4 Write property test for sanitised output validity
     - **Property 41: `sanitizeFileName` output is always valid everywhere**
     - **Validates: Requirements 11.6**
-  - [~] 12.5 Write property test for sanitiser idempotence
+  - [x] 12.5 Write property test for sanitiser idempotence
     - **Property 42: `sanitizeFileName` is idempotent**
     - **Validates: Requirements 11.7**
-  - [~] 12.6 Write property test for `uniqueName`
+  - [x] 12.6 Write property test for `uniqueName`
     - **Property 43: `uniqueName` always avoids a collision, deterministically**
     - **Validates: Requirements 11.9**
-  - [~] 12.7 Write unit tests for file utilities
+  - [x] 12.7 Write unit tests for file utilities
     - Signature bytes for PDF, PNG, JPEG, GIF, WebP, HEIC; extension fallback; reserved names (`con.txt`); `(2)`, `(3)` suffix order
     - _Requirements: 11.2, 11.4, 11.8_
 

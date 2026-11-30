@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 10 (reconcile, documents added). Next: 11 (search), 12 (files), 13+ (ICS, AppConfig, guards).
+**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 12. Next: 13 (ICS), then AppConfig, foundation guards, wrap-up.
 **Last updated:** 2026-11-30
 
 ## Done
