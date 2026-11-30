@@ -471,3 +471,22 @@ export const arbResourceEntries: fc.Arbitrary<{ name: string; initiatorType: str
   }),
   { maxLength: 40 },
 );
+
+/** Pager events: previous, next, set index, or the document's file count changing. */
+export type PagerEvent =
+  | { kind: 'prev' }
+  | { kind: 'next' }
+  | { kind: 'set'; index: number }
+  | { kind: 'count'; count: number };
+export const arbPagerSequence: fc.Arbitrary<{ initialCount: number; events: PagerEvent[] }> = fc.record({
+  initialCount: fc.integer({ min: 1, max: 12 }),
+  events: fc.array(
+    fc.oneof(
+      fc.constant<PagerEvent>({ kind: 'prev' }),
+      fc.constant<PagerEvent>({ kind: 'next' }),
+      fc.integer({ min: -50, max: 50 }).map((index): PagerEvent => ({ kind: 'set', index })),
+      fc.integer({ min: 1, max: 12 }).map((count): PagerEvent => ({ kind: 'count', count })),
+    ),
+    { maxLength: 60 },
+  ),
+});
