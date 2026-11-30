@@ -359,3 +359,87 @@ export const arbScanFolder: fc.Arbitrary<ScanFolder> = fc
     ).size;
     return { files, maxFiles: small ? Math.max(0, listable + delta) : 5_000 };
   });
+
+// ---------------------------------------------------------------------------
+// UI arbitraries (skeleton-key-ui spec). Neutral words only (domain-free).
+// ---------------------------------------------------------------------------
+
+const fixtureBase = {
+  locales: {},
+  documentFields: [{ id: 'ref', label: 'f.ref', kind: 'text' as const }],
+  theme: {},
+  demoVault: 'demo/manifest.json',
+  folderTemplates: [{ id: 'basic', label: 't.basic', folders: ['01 Group A', '02 Group B'] }],
+} satisfies Partial<AppConfig>;
+
+const fixtureCategories: AppConfig['categories'] = [
+  { id: 'grp-a', label: 'c.a', folderAliases: ['01 Group A', 'group a'], icon: 'i' },
+  { id: 'grp-b', label: 'c.b', folderAliases: ['02 Group B', 'group b'], icon: 'i', memberTypes: ['alpha'] },
+];
+
+/** Fixed, valid, domain-neutral configs: `two-types` has two member types and news; `one-type-no-news` has one and `news: null`. */
+export const fixtureAppConfig: { twoTypes: AppConfig; oneTypeNoNews: AppConfig } = {
+  twoTypes: {
+    ...fixtureBase,
+    id: 'fixture-two',
+    name: 'Fixture Two',
+    memberTypes: [
+      { id: 'alpha', label: 'm.alpha', plural: 'm.alphas', icon: 'u', fields: [{ id: 'tag', label: 'f.tag', kind: 'text' }] },
+      { id: 'beta', label: 'm.beta', plural: 'm.betas', icon: 'u', fields: [] },
+    ],
+    categories: fixtureCategories,
+    dateKinds: [
+      { id: 'expiry', label: 'k.expiry', defaultLeadDays: 30 },
+      { id: 'renewal', label: 'k.renewal', defaultLeadDays: 14, recurringByDefault: true, memberTypes: ['alpha'] },
+    ],
+    dataDir: '_fixture-two',
+    news: { defaultCountry: 'XX', sources: 'config/sources.json' },
+  },
+  oneTypeNoNews: {
+    ...fixtureBase,
+    id: 'fixture-one',
+    name: 'Fixture One',
+    memberTypes: [{ id: 'alpha', label: 'm.alpha', plural: 'm.alphas', icon: 'u', fields: [] }],
+    categories: fixtureCategories.slice(0, 1),
+    folderTemplates: [{ id: 'basic', label: 't.basic', folders: ['01 Group A'] }],
+    dateKinds: [{ id: 'expiry', label: 'k.expiry', defaultLeadDays: 30 }],
+    dataDir: '_fixture-one',
+    news: null,
+  },
+};
+
+export interface VaultWithConfig {
+  config: AppConfig;
+  vault: Vault;
+}
+
+/**
+ * A config paired with a vault whose app id, member types, document categories
+ * and date kinds all exist in that config. Documents use only categories
+ * allowed for their members' types.
+ */
+export function arbVaultWithConfig(opts: VaultOptions = {}): fc.Arbitrary<VaultWithConfig> {
+  return fc
+    .tuple(fc.constantFrom(fixtureAppConfig.twoTypes, fixtureAppConfig.oneTypeNoNews), vault(opts), fc.nat())
+    .map(([config, v, salt]) => {
+      const typeIds = config.memberTypes.map((t) => t.id);
+      const members = v.members.map((m, i) => ({ ...m, type: typeIds[(i + salt) % typeIds.length] ?? 'alpha' }));
+      const typeOf = new Map(members.map((m) => [m.id, m.type]));
+      const documents = v.documents.map((d, i) => {
+        const types = d.memberIds.map((id) => typeOf.get(id));
+        const allowed = config.categories.filter(
+          (c) => !c.memberTypes || types.every((t) => t !== undefined && c.memberTypes?.includes(t)),
+        );
+        const category = allowed[(i + salt) % Math.max(1, allowed.length)]?.id ?? 'uncategorised';
+        return { ...d, category };
+      });
+      const dates = v.dates.map((e, i) => {
+        const types = e.memberIds.map((id) => typeOf.get(id));
+        const allowed = config.dateKinds.filter(
+          (k) => !k.memberTypes || types.every((t) => t !== undefined && k.memberTypes?.includes(t)),
+        );
+        return { ...e, kind: allowed[(i + salt) % Math.max(1, allowed.length)]?.id ?? 'expiry' };
+      });
+      return { config, vault: { ...v, app: config.id, members, documents, dates } };
+    });
+}
