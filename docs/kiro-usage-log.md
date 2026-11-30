@@ -91,3 +91,11 @@ Gaps and decisions (most important first):
 9. **Demo manifest** is app data. *Decision:* `MemoryAdapter.fromManifest(url, fetchFn)` takes an injected `fetch`, so tests never touch the network.
 10. **`addDocuments` ordering (P40).** Files are written, then the vault is saved. *Decision:* on a failed save the session keeps the new documents in memory and returns the error; the next reload shows the files as Unreviewed.
 11. **Open item from spec 1 deviation 9:** marking a recurring date done and advancing it is a spec 3a design task.
+## 2026-11-30 vault-storage progress (tasks 1 to 7, adapters checkpoint)
+- **Kiro features:** spec tasks with a wave graph, property-based tests (P28, P32, P39 so far), steering (`storage.md`) and the foundation guard extended to `storage/` and `platform/`.
+- **Result:** 340 tests pass at `FC_NUM_RUNS=1000`; lint and typecheck clean. Lint fix at the checkpoint: `FileInputAdapter` unsupported methods now declare no unused parameters.
+- **PBT finding P39 (create-only `addFile`).** Two parallel `addFile` calls to the same new path both succeeded on `FsAccessAdapter`. Shrunk counterexample: `[parallelAddFile(c/d/e.txt)]`. The code was wrong: `writeAtomic` checked for existence and then created, so both calls passed the check. Fix: a per-adapter promise queue for `addFile` in `DirectAdapter`, so same-path creates run one after another and the second returns `ALREADY_EXISTS`.
+- **Deviation (backup names):** `nextBackupName` continues after the highest counter used for the newest stamp, instead of the design's "first free" counter, and returns `null` past 999 (mapped to `BACKUP_FAILED`, or `WRITE_FAILED` for conflict copies). Reason: first-free could produce a name that sorts before an older backup, which rotation would then delete.
+- **Deviation (scan cap):** `MemoryStore.walk` ignores the cap. `planScan` decides `FOLDER_TOO_LARGE`.
+- **Decision:** `MemoryAdapter` default `displayName` is `'Demo'`.
+- **Test harness note:** the conformance harness adds a `.keep` dotfile when the seed is empty, because `FileInputAdapter` returns `NOT_FOUND` for an empty file list. The scanner skips dotfiles, so the listing is unchanged.

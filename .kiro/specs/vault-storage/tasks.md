@@ -15,8 +15,8 @@ Conventions:
 
 ## Tasks
 
-- [ ] 1. Scaffolding, shared types and guards
-  - [-] 1.1 Create module scaffolding, error types and the adapter contract
+- [x] 1. Scaffolding, shared types and guards
+  - [x] 1.1 Create module scaffolding, error types and the adapter contract
     - Add `src/storage/{index,errors,types,hash,pool}.ts` and a stub `src/platform/index.ts`; add `./storage` and `./platform` to the `exports` of `packages/skeleton-key/package.json` and to the tsconfig/Vitest path aliases
     - `errors.ts`: `StorageError`, `SessionError` (with structured `INVALID_VAULT`), `errorCode`, `storageErrorKey` (`storage.error.<CODE>`), `mapDomError(e, ctx, permission?)` mapping by `error.name` only, per the design table
     - `types.ts`: `AdapterCapabilities`, `FileEntry`, `FileVersion`, `WriteOutcome`, `VaultAdapter`, `AdapterDeps`, `Hasher`
@@ -25,10 +25,10 @@ Conventions:
     - Add `fake-indexeddb` as a dev dependency (justified in design.md: test-only, MIT, no network)
     - Unit tests: `mapDomError` one example per table row, `storageErrorKey` totality over the union of `StorageError` and `SessionError` codes, `mapLimit` order and limit
     - _Requirements: 1.1, 1.2, 2.1, 2.8, 2.9, 16.9_
-  - [~] 1.2 Add shared test support
+  - [x] 1.2 Add shared test support
     - Create `test/support/stubs.ts` with `stubHasher` (deterministic, not SHA-256), `fixedClock` (settable, can move backwards), `counterIds`, and `testConfig` (a domain-free `AppConfig` with `dataDir: '_testdata'`, two categories with `uploadFolder` and `folderAliases`, one folder template), validated by `defineApp`
     - _Requirements: 16.9_
-  - [~] 1.3 Extend the Foundation_Guard for `storage/` and `platform/`
+  - [x] 1.3 Extend the Foundation_Guard for `storage/` and `platform/`
     - In `test/foundation.test.ts` scan `src/storage/**` and `src/platform/**` for denylist words and hard-coded app or data folder names
     - Forbid `Date.now`, `new Date()` without arguments, `Math.random`, `console.`, `navigator.userAgent`; allow `crypto.subtle` only in `src/storage/hash.ts` and `fetch` only as an injected parameter in `src/storage/memory/adapter.ts`
     - Check imports: core only through `../core` index, `storage` and `platform` import each other only through `index.ts`, and `storage` does not import `platform`
@@ -36,91 +36,91 @@ Conventions:
     - Add self-tests with planted violations and clean fixtures
     - _Requirements: 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.10, 10.2_
 
-- [ ] 2. Pure helpers: scanning and backup names
-  - [~] 2.1 Implement the shared scanning logic
+- [x] 2. Pure helpers: scanning and backup names
+  - [x] 2.1 Implement the shared scanning logic
     - `src/storage/scan.ts`: `DEFAULT_MAX_FILES`, `isJunkName`, `RawEntry`, `PlannedEntry`, `planScan` (drop the data folder case-insensitively, dotfile folders, junk names, invalid `toRelPath`; group by path; `FOLDER_TOO_LARGE` before any metadata read), `resolveEntries` (greatest `lastModified`, then smallest `size`, then smallest raw name; code-point sort)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.10_
-  - [~] 2.2 Write unit tests for scanning
+  - [x] 2.2 Write unit tests for scanning
     - Junk names and case variants, data folder in different case, NFC/NFD collision tie-breaks, invalid names skipped without failing the rest, `maxFiles` boundary (equal passes, one over fails), astral-plane code-point ordering
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7_
-  - [~] 2.3 Implement backup and conflict names
+  - [x] 2.3 Implement backup and conflict names
     - `src/storage/backup-names.ts`: `formatStamp` (UTC, `YYYYMMDDTHHMMSSZ`, takes a ms argument), `backupName(stamp, n)` with the three-digit suffix from `-002`, `parseBackupName` (grammar `vault-\d{8}T\d{6}Z(-\d{3})?\.json`), `compareBackupNames` (key without `.json`), `nextBackupName(nowMs, existing)` using `max(stamp, newest existing stamp)` and returning `null` when 999 names are taken
     - _Requirements: 7.9, 7.11_
-  - [~] 2.4 Write unit tests for backup names
+  - [x] 2.4 Write unit tests for backup names
     - No colons in names, same-second suffix, backwards clock, non-matching names ignored, `null` when exhausted
     - _Requirements: 7.9, 7.11_
-  - [~] 2.5 Write property test for backup name ordering
+  - [x] 2.5 Write property test for backup name ordering
     - **Property 30 (comparator part): `compareBackupNames` is chronological**
     - In `test/storage.backup-rotation.property.test.ts`, test named `storage-P30 backups: name order`: for any two `(stamp, n)` pairs, the comparator agrees with lexicographic order of the pairs and with plain string order of the names without `.json`
     - **Validates: Requirements 7.11**
 
-- [ ] 3. Memory store, DirectAdapter and MemoryAdapter
-  - [~] 3.1 Define `FileStore` and implement `MemoryStore`
+- [x] 3. Memory store, DirectAdapter and MemoryAdapter
+  - [x] 3.1 Define `FileStore` and implement `MemoryStore`
     - `src/storage/file-store.ts` (internal, not exported from the index) and `src/storage/memory/memory-store.ts`: `walk`, `stat`, `read`, `blob`, `writeAtomic` (`replace` and `create-only`, in-flight set for same-path races, `lastModified = max(previous + 1, now())`), `mkdirs`, `list`, `remove`
     - One-shot failure hooks inferred from the target path (`backup`, `write`, `addFile`), plus `touch` and external replace hooks
     - _Requirements: 4.1, 4.7, 4.9, 9.6_
-  - [~] 3.2 Implement `DirectAdapter`
+  - [x] 3.2 Implement `DirectAdapter`
     - `src/storage/direct-adapter.ts`: `listFiles`, `readVault` (one read, hash the same bytes), `writeVault` following the decision table (always hash-compare; backup from the bytes already read; no write if the backup fails; rotate to 10; permission codes pass through), `writeConflictCopy` (create-only with up to 3 name retries), `createFolders`, `addFile` (`UNSUPPORTED` inside the data folder, cleanup of a file it just created on failure)
     - Return `UNSUPPORTED` for `createFolders` and `addFile` when the capability is false
     - `remove` is called only for `<dataDir>/backups/` paths and for cleanup of a path created in the same call
     - _Requirements: 2.6, 2.7, 3.1, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.10, 7.12, 7.13, 7.14, 7.16, 7.17, 7.18, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 5.11_
-  - [~] 3.3 Implement `MemoryAdapter` (`fromFiles` and simulation hooks)
+  - [x] 3.3 Implement `MemoryAdapter` (`fromFiles` and simulation hooks)
     - `src/storage/memory/adapter.ts`: capabilities `{ write: 'memory', createFolders, addFiles, backups: true, reconnect: false }`, `fromFiles`, `simulateExternalEdit`, `simulateTouch`, `simulateFailure(op, code)`, `snapshot()`; `writeVault` returns `{ kind: 'in-memory', version }`
     - _Requirements: 2.5, 4.1, 4.5, 4.6, 4.7, 4.8, 4.9_
-  - [~] 3.4 Implement `MemoryAdapter.fromManifest`
+  - [x] 3.4 Implement `MemoryAdapter.fromManifest`
     - Same-origin check on the manifest URL and every listed file URL before fetching it (`UNSUPPORTED`), hand-written manifest guard, `NOT_FOUND` for failed fetches or bad shape, files fetched with `mapLimit(…, 8)`, injected `fetchFn`
     - _Requirements: 1.6, 4.2, 4.3, 4.4_
-  - [~] 3.5 Write unit tests for `DirectAdapter` on `MemoryAdapter`
+  - [x] 3.5 Write unit tests for `DirectAdapter` on `MemoryAdapter`
     - Every row of the `writeVault` decision table, touch-only save succeeds, same-size same-time external edit conflicts, failed backup leaves `vault.json` untouched, failed write keeps the old content, first save makes no backup, rotation to 10, conflict copy never overwrites, `readVault` missing returns `ok(null)`, `addFile` existing path and Data_Dir path, `createFolders` keeps existing content, no capability returns `UNSUPPORTED`
     - _Requirements: 2.5, 2.6, 2.7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.10, 7.12, 7.13, 7.14, 7.17, 7.18, 8.1, 8.2, 8.4, 9.1, 9.2, 9.3, 9.4_
-  - [~] 3.6 Write unit tests for `fromManifest`
+  - [x] 3.6 Write unit tests for `fromManifest`
     - Same-origin success with a stub fetch, cross-origin manifest and cross-origin file entry return `UNSUPPORTED`, failed fetch, invalid JSON and wrong shape return `NOT_FOUND`, no fetch for a rejected URL
     - _Requirements: 4.2, 4.3, 4.4_
 
-- [ ] 4. FakeDirectoryHandle and FsAccessAdapter
-  - [~] 4.1 Implement `FakeDirectoryHandle`
+- [x] 4. FakeDirectoryHandle and FsAccessAdapter
+  - [x] 4.1 Implement `FakeDirectoryHandle`
     - `test/support/fake-directory-handle.ts`: structural `DirHandleLike` and `FileHandleLike`, `create` option semantics, `createWritable` with swap-then-commit (content replaced only at `close()`, discarded on `abort` or earlier failure), failure injection by operation (`write`, `close`, `rename`, `getFile`, `getFileHandle`, `entries`) and call index with error names `NotAllowedError`, `NotFoundError`, `QuotaExceededError`, `UnknownError`, permission state that leaves `prompt` only through `requestPermission`, and a `requestPermission` call counter
     - Create the structural types first in `src/storage/fs-access/types.ts` (`DirHandleLike`, `FileHandleLike`, `WritableLike`, `FileLike`)
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5_
-  - [~] 4.2 Write unit tests for `FakeDirectoryHandle`
+  - [x] 4.2 Write unit tests for `FakeDirectoryHandle`
     - Swap semantics (original intact until `close`), injected failures at a given call index, permission transitions, call counter, nested folder creation
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5_
-  - [~] 4.3 Implement `FsStore` and `FsAccessAdapter`
+  - [x] 4.3 Implement `FsStore` and `FsAccessAdapter`
     - `src/storage/fs-access/fs-store.ts` and `adapter.ts`: `FsStore` over `DirHandleLike` (recursive walk with early cap, `stat` through `mapLimit(…, 8)`, `writeAtomic` through `createWritable`/`write`/`close` with `abort` on failure and create-only pre-check, removal of an entry it just created if the write fails, `Blob` reads via `getFile()` with no copy)
     - `FsAccessAdapter.pick(appId, deps)` (`UNSUPPORTED`, `ABORTED`, `BLOCKED_FOLDER`) and `fromHandle` (never prompts), capabilities `{ write: 'direct', createFolders: true, addFiles: true, backups: true, reconnect: true }`, `displayName` from `handle.name`
     - Every catch maps through `mapDomError` with the handle's permission state
     - _Requirements: 2.2, 2.3, 3.8, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12_
-  - [~] 4.4 Write unit tests for `FsAccessAdapter`
+  - [x] 4.4 Write unit tests for `FsAccessAdapter`
     - `pick`: cancelled, refused folder, missing picker, picker called with `{ id, mode: 'readwrite' }`; `fromHandle` makes no picker and no `requestPermission` call; permission `prompt` versus `denied` codes; `NotFoundError`, `QuotaExceededError` and unknown write errors; metadata reads never exceed 8 at once; failed `close()` leaves the old `vault.json`; failed `addFile` leaves no file at the path
     - _Requirements: 3.8, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 9.4_
 
-- [ ] 5. FileInputAdapter
-  - [~] 5.1 Implement `FileInputAdapter`
+- [x] 5. FileInputAdapter
+  - [x] 5.1 Implement `FileInputAdapter`
     - `src/storage/file-input/adapter.ts`: `fromFileList(files, deps)` snapshots the list, strips the first `webkitRelativePath` segment and uses it as `displayName`, `NOT_FOUND` for an empty list; scanning through `planScan` and `resolveEntries`; `readFile` returns the `File`; `readVault` reads the snapshot; `writeVault` calls the injected `download('vault.json', text)` and returns `{ kind: 'downloaded' }` with no backup and no conflict check; `writeConflictCopy`, `createFolders` and `addFile` return `UNSUPPORTED`; capabilities `{ write: 'download', createFolders: false, addFiles: false, backups: false, reconnect: false }`
     - _Requirements: 2.2, 2.4, 2.6, 2.7, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
-  - [~] 5.2 Write unit tests for `FileInputAdapter`
+  - [x] 5.2 Write unit tests for `FileInputAdapter`
     - First-segment stripping and `displayName`, empty list, snapshot does not follow later changes, download called once and `readVault` unchanged after it, download throw returns `WRITE_FAILED`, unsupported operations
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
 
-- [ ] 6. Conformance suite and adapter properties
-  - [~] 6.1 Build the conformance harness and storage arbitraries
+- [x] 6. Conformance suite and adapter properties
+  - [x] 6.1 Build the conformance harness and storage arbitraries
     - `test/support/conformance.ts`: factories that build `FsAccessAdapter` (over `FakeDirectoryHandle`), `FileInputAdapter` and `MemoryAdapter` from the same seed, plus a `describe.each` suite running capability-independent behaviour against all three and write behaviour only where capabilities allow
     - Extend `test/arbitraries.ts` with `arbSeededFolder` (nested paths, junk files, dotfile folders, NFC/NFD pairs) and `arbScanFolder` (ordinary, junk, in-data-dir, dotfile-dir, duplicate pairs, plus `maxFiles`)
     - _Requirements: 16.6, 16.7, 16.9_
-  - [~] 6.2 Write property test for adapter conformance
+  - [x] 6.2 Write property test for adapter conformance
     - **Property 28: Conformance: adapters list the same files**
     - File `test/storage.conformance.property.test.ts`, named `storage-P28 conformance: adapters agree`
     - **Validates: Requirements 3.9, 19.1**
-  - [~] 6.3 Write property test for scan hygiene
+  - [x] 6.3 Write property test for scan hygiene
     - **Property 32: Scan hygiene and maxFiles**
     - File `test/storage.scan-hygiene.property.test.ts`, named `storage-P32 scan: hygiene and maxFiles`; check `planScan`/`resolveEntries` and each adapter's `listFiles`
     - **Validates: Requirements 3.2, 3.3, 3.4, 3.7, 19.5**
-  - [~] 6.4 Write property test for create-only `addFile`
+  - [x] 6.4 Write property test for create-only `addFile`
     - **Property 39: `addFile` is create-only**
     - File `test/storage.add-file-create-only.property.test.ts`, named `storage-P39 addFile: create-only`; run with `asyncModelRun` against `MemoryAdapter` and `FsAccessAdapter` over `FakeDirectoryHandle`, including a parallel same-path command where exactly one call succeeds
     - **Validates: Requirements 9.1, 9.2, 9.5, 9.6, 19.8**
 
-- [~] 7. Checkpoint: adapters
+- [-] 7. Checkpoint: adapters
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. VaultSession

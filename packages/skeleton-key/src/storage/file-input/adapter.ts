@@ -87,7 +87,7 @@ class FileInputAdapterImpl implements VaultAdapter {
     }
   }
 
-  async writeVault(text: string, _expected: FileVersion | null): Promise<Result<WriteOutcome, StorageError>> {
+  async writeVault(text: string): Promise<Result<WriteOutcome, StorageError>> {
     try {
       this.deps.download(VAULT_FILE, text);
     } catch {
@@ -96,15 +96,15 @@ class FileInputAdapterImpl implements VaultAdapter {
     return ok({ kind: 'downloaded' });
   }
 
-  async writeConflictCopy(_text: string): Promise<Result<RelPath, StorageError>> {
+  async writeConflictCopy(): Promise<Result<RelPath, StorageError>> {
     return err('UNSUPPORTED');
   }
 
-  async createFolders(_paths: RelPath[]): Promise<Result<void, StorageError>> {
+  async createFolders(): Promise<Result<void, StorageError>> {
     return err('UNSUPPORTED');
   }
 
-  async addFile(_path: RelPath, _data: Blob): Promise<Result<FileEntry, StorageError>> {
+  async addFile(): Promise<Result<FileEntry, StorageError>> {
     return err('UNSUPPORTED');
   }
 }

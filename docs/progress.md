@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` complete (157 tests, all green at 1000 runs). Next: Spec 2 `vault-storage` (new Spec-agent chat).
+**Phase:** Spec 2 `vault-storage`, adapters stage done (tasks 1-7). Spec 1 `skeleton-key-core` complete. 340 tests green at 1000 runs; lint and typecheck clean.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -9,8 +9,10 @@
 - Planning pass for spec 1 recorded in `docs/kiro-usage-log.md`.
 
 ## Spec 2 `vault-storage`
-- Task 1.1 done: `src/storage/{index,errors,types,hash,pool}.ts`, stub `src/platform/index.ts`, `./storage` and `./platform` exports, `fake-indexeddb` dev dependency, unit tests in `test/storage.errors.test.ts`.
-- Next: 1.2 shared test support.
+- Tasks 1 to 6 done: scaffolding and guards, scan and backup-name helpers, MemoryStore, DirectAdapter, MemoryAdapter, FakeDirectoryHandle, FsAccessAdapter, FileInputAdapter, conformance harness, properties P28, P32, P39.
+- Task 7 (checkpoint: adapters) done: full suite, lint, typecheck pass.
+- Next: 8 VaultSession (8.1 `openSession`, `reload`, `createEmptyVault`).
+
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
 

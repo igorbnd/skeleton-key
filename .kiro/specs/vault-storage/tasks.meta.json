@@ -1,5 +1,18 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "6.2 Write property test for adapter conformance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796067695304
+    },
+    "6.3 Write property test for scan hygiene": {
+      "status": "passed",
+      "lastRunTimestamp": 1796067703888
+    },
+    "6.4 Write property test for create-only `addFile`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796067732221
+    }
+  },
   "executionHistory": {
     "1.1 Create module scaffolding, error types and the adapter contract": [
       {
@@ -11,6 +24,11 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066845726
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066943095
       }
     ],
     "1.2 Add shared test support": [
@@ -18,6 +36,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837284
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066949864
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067023884
       }
     ],
     "1.3 Extend the Foundation_Guard for `storage/` and `platform/`": [
@@ -25,6 +53,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837360
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066950052
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067024054
       }
     ],
     "2.1 Implement the shared scanning logic": [
@@ -32,6 +70,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837435
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066950216
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067024376
       }
     ],
     "2.2 Write unit tests for scanning": [
@@ -39,6 +87,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837511
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067029241
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067162370
       }
     ],
     "2.3 Implement backup and conflict names": [
@@ -46,6 +104,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837620
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066950338
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067024540
       }
     ],
     "2.4 Write unit tests for backup names": [
@@ -53,6 +121,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837691
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067029382
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067163136
       }
     ],
     "2.5 Write property test for backup name ordering": [
@@ -60,6 +138,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837763
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067029552
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067163677
       }
     ],
     "3.1 Define `FileStore` and implement `MemoryStore`": [
@@ -67,6 +155,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837874
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067030115
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067164756
       }
     ],
     "3.2 Implement `DirectAdapter`": [
@@ -74,6 +172,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066837949
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067169726
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067243168
       }
     ],
     "3.3 Implement `MemoryAdapter` (`fromFiles` and simulation hooks)": [
@@ -81,6 +189,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838019
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067248245
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067375853
       }
     ],
     "3.4 Implement `MemoryAdapter.fromManifest`": [
@@ -88,6 +206,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838125
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067382683
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067485030
       }
     ],
     "3.5 Write unit tests for `DirectAdapter` on `MemoryAdapter`": [
@@ -95,6 +223,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838200
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067382823
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067485901
       }
     ],
     "3.6 Write unit tests for `fromManifest`": [
@@ -102,6 +240,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838275
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067489511
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067655079
       }
     ],
     "4.1 Implement `FakeDirectoryHandle`": [
@@ -109,6 +257,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838352
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067030454
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067165390
       }
     ],
     "4.2 Write unit tests for `FakeDirectoryHandle`": [
@@ -116,6 +274,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838429
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067169917
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067242347
       }
     ],
     "4.3 Implement `FsStore` and `FsAccessAdapter`": [
@@ -123,6 +291,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838503
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067249775
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067377543
       }
     ],
     "4.4 Write unit tests for `FsAccessAdapter`": [
@@ -130,6 +308,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838598
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067382944
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067486479
       }
     ],
     "5.1 Implement `FileInputAdapter`": [
@@ -137,6 +325,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838677
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067170348
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067243929
       }
     ],
     "5.2 Write unit tests for `FileInputAdapter`": [
@@ -144,6 +342,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838754
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067249959
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067376804
       }
     ],
     "6.1 Build the conformance harness and storage arbitraries": [
@@ -151,6 +359,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838828
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067490337
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067654930
       }
     ],
     "6.2 Write property test for adapter conformance": [
@@ -158,6 +376,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066838935
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067658044
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067745240
       }
     ],
     "6.3 Write property test for scan hygiene": [
@@ -165,6 +393,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066839011
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067658866
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067745559
       }
     ],
     "6.4 Write property test for create-only `addFile`": [
@@ -172,6 +410,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066839084
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067659756
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067746313
       }
     ],
     "7. Checkpoint: adapters": [
@@ -179,6 +427,11 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066839160
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067751487
       }
     ],
     "8.1 Implement `openSession`, `reload` and `createEmptyVault`": [
@@ -361,6 +614,48 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066841432
+      }
+    ],
+    "1. Scaffolding, shared types and guards": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067024208
+      }
+    ],
+    "2. Pure helpers: scanning and backup names": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067163777
+      }
+    ],
+    "5. FileInputAdapter": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067376887
+      }
+    ],
+    "4. FakeDirectoryHandle and FsAccessAdapter": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067486566
+      }
+    ],
+    "3. Memory store, DirectAdapter and MemoryAdapter": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067655235
+      }
+    ],
+    "6. Conformance suite and adapter properties": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796067746430
       }
     ]
   }
