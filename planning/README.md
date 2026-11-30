@@ -4,6 +4,7 @@ This folder holds the **input** this project started from. It was drafted with *
 
 | File | What it is |
 |---|---|
+| `00-START-HERE.md` | **The runbook Kiro follows end to end:** setup, the spec loop, the specs in order, the schedule and the submission kit. |
 | `concept.md` | The original long-term product concept for OpenImmi. |
 | `brief.md` | That concept cut down to a hackathon scope. |
 | `architecture.md` | The proposed architecture, with decision IDs (D-n) and property-based test properties (P-n). |
@@ -22,3 +23,4 @@ These files are **frozen** after the first commit, so they remain a faithful rec
 | # | Date | What changed | Why |
 |---|---|---|---|
 | 1 | 30 Nov 2026 (before Kiro started) | Supported file types (brief 4.4a). Documents with several files. Adding documents from the app (4.4b). A local HEIC converter. No OCR. Architecture: data model, storage `addFile`, preview pipeline, CSP, new properties P35–P40. | A review of the planning docs found that supported file types and multi-page scans were never specified. |
+| 2 | 30 Nov 2026 (before Kiro started) | Added `00-START-HERE.md`, a single runbook so Kiro can run the whole workflow on its own (deciding, logging decisions, stopping only for credentials, destructive actions or fixed constraints). Spec 3 is split into `skeleton-key-ui` and `openimmi-app`. | To keep human supervision to a minimum while making Kiro's decisions visible. |
