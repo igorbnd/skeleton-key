@@ -157,37 +157,37 @@ Conventions for every task:
     - File `test/platform.network-monitor.property.test.ts`. Add `arbResourceEntries` to `test/arbitraries.ts`, including malformed strings.
     - **Validates: Requirements 20.5, 20.6, 20.7**
 
-- [-] 5. Checkpoint: pure layer complete
+- [x] 5. Checkpoint: pure layer complete
   - Run the full suite (including the 451 existing tests), typecheck and lint. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 27.7_
 
-- [ ] 6. React shell and session provider
-  - [~] 6.1 Implement the session provider
+- [x] 6. React shell and session provider
+  - [x] 6.1 Implement the session provider
     - `src/ui/app/session-provider.tsx`: capability report, permission controller, handle store, adapters, `openSession`, `clock`, `nextId`. Picker and `requestPermission` only inside event handlers with `userGesture: true`. Load queries permission and never requests it. Persist once after first open. Demo via `MemoryAdapter.fromManifest`. Forget, `ABORTED` handling, and forwarding of `PERMISSION_*` to the reducer without discarding the session.
     - Branch on capability flags and mode only. No `console` calls.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 23.8_
-  - [~] 6.2 Implement SkeletonKeyApp, the shell and shared primitives
+  - [x] 6.2 Implement SkeletonKeyApp, the shell and shared primitives
     - `SkeletonKeyApp`, `I18nProvider`, `Shell` (skip link, header with `AppConfig.name`, nav with `aria-current`, main heading focus on route change, `not-found` view, protected-route redirect), `useHashRoute`, `DisclaimerFooter`, `html[lang]` updates, live regions (`status` and `alert`), a `Modal` primitive over Radix with the `data-modal-open` scroll-lock, and token and theme application at the root.
     - Wire `src/ui/index.ts` exports. Add the shell keys to both catalogues.
     - Visual loop: shell in light and dark in the harness.
     - _Requirements: 1.1, 4.5, 4.6, 5.1, 5.2, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 22.1, 22.2, 22.3, 22.5, 22.6, 22.8, 22.9, 22.10, 23.6, 23.7_
-  - [~] 6.3 Add the DOM test setup and shell smoke tests
+  - [x] 6.3 Add the DOM test setup and shell smoke tests
     - Test helper that mounts `SkeletonKeyApp` with `MemoryAdapter.fromFiles` fixtures, an injected `fetch`, injected clock and id source, and no network.
     - Smoke tests: Welcome renders with the footer, each route redirects or renders without throwing, `not-found` renders, and the nav marks the current page.
     - _Requirements: 5.5, 5.10, 27.4, 27.5, 27.6_
 
 - [ ] 7. Welcome screen and session states
-  - [~] 7.1 Implement the Welcome screen
+  - [x] 7.1 Implement the Welcome screen
     - Privacy promise, mode and reason, "Open folder" and "Try the demo", read-only and demo-only explanations, blocked-context message, remembered folder name with "Reconnect", loading state for the demo, notice on manifest failure, and a News_Slot only when `AppConfig.news` is not null. No news request.
     - Add "Create recommended folders" in the Library empty state: shown only with `createFolders`, confirmation with the template disclaimer, official link and "check the official guidance", then `createFolders` with `toRelPath` paths and code messages on failure.
     - Visual loop for Welcome.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 6.7_
-  - [~] 7.2 Implement session state screens, banners and the conflict dialog
+  - [x] 7.2 Implement session state screens, banners and the conflict dialog
     - Render `toSessionViewState` for needs-permission, wrong-app, too-large, blocked-folder and invalid-vault. Demo and read-only banners, "Unsaved changes" indicator, save error banners with "Try again", `SESSION_CLOSED` return to Welcome, and `UNSUPPORTED` messages.
     - Conflict dialog with "Reload from disk" and "Keep mine as a copy", edits kept visible, and the dialog staying open on a storage code.
     - Visual loop for every state.
     - _Requirements: 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.14, 8.15, 8.16, 8.17, 8.18, 8.19, 8.20_
-  - [~] 7.3 Add smoke tests for Welcome and session states
+  - [x] 7.3 Add smoke tests for Welcome and session states
     - Demo opens and shows the banner. A failed manifest shows the message and keeps the actions. A `CONFLICT` result opens the dialog with both actions. A `PERMISSION_DENIED` save shows needs-permission and keeps the edit.
     - _Requirements: 6.6, 6.7, 8.12, 8.16, 27.4_
 
