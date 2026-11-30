@@ -1,11 +1,11 @@
 // Library screen (Req 10): category tree, document list, metadata search and filters.
 // Rendering reads no file contents; everything comes from the vault metadata.
-import { FileCheck, FileSearch, FileWarning, FileX, Folder, FolderOpen, Search, X } from 'lucide-react';
+import { Check, FileCheck, FileSearch, FileWarning, FileX, Folder, FolderOpen, Merge, Search, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { documentStatus } from '../../../core';
-import type { AppConfig, Document, DocumentStatus, IsoDate, Vault } from '../../../core';
+import type { AppConfig, Document, DocumentStatus, IsoDate, RelPath, Vault } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import type { SessionResult } from '../../../storage';
 import { useI18n } from '../../app/i18n-provider';
@@ -16,6 +16,7 @@ import { formatIsoDate } from '../../format/date';
 import { resolveIcon } from '../../icons';
 import { StatusChip } from '../../primitives/status-chip';
 import { DocumentDetail } from './document-detail';
+import { MergeDialog, SplitDialog } from './merge-split';
 import { LibraryEmptyState } from './empty-state';
 import { hasActiveFilter, nextIndex, toModelInputs, withFilter } from './filters';
 import { buildLibraryModel } from './model';
@@ -62,11 +63,22 @@ export interface LibraryViewProps {
   onSelect: (id: string | null) => void;
   /** Saves the next vault through the session provider. */
   onSave: (next: Vault) => Promise<SessionResult<void>>;
+  /** Id source for the document a split creates. */
+  nextId: () => string;
 }
 
-export function LibraryView({ vault, config, today, revision, filter, onFilter, selectedId, onSelect, onSave }: LibraryViewProps): ReactNode {
+export function LibraryView({ vault, config, today, revision, filter, onFilter, selectedId, onSelect, onSave, nextId }: LibraryViewProps): ReactNode {
   const { t, tPlural, locale } = useI18n();
   const searchId = useId();
+  const [marked, setMarked] = useState<ReadonlySet<string>>(new Set());
+  const [merging, setMerging] = useState(false);
+  const [splitPath, setSplitPath] = useState<RelPath | null>(null);
+  const toggleMark = (id: string): void =>
+    setMarked((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const noteId = useId();
   const memberName = useMemo(() => new Map(vault.members.map((m) => [m.id, m.displayName])), [vault.members]);
 
@@ -87,6 +99,8 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
     [vault.documents, revision],
   );
 
+  // Marks of documents that no longer exist (after a merge elsewhere or a reload) drop out.
+  const markedIds = vault.documents.filter((d) => marked.has(d.id)).map((d) => d.id);
   const selectedDoc = selectedId === null ? undefined : vault.documents.find((d) => d.id === selectedId);
   const categoryLabel = (id: string): string => {
     const c = config.categories.find((x) => x.id === id);
@@ -263,6 +277,27 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
           ) : null}
         </div>
 
+        <div className="sk-lib-merge">
+          <p className="sk-muted">{t('ui.merge.hint')}</p>
+          {markedIds.length > 0 ? (
+            <div className="sk-lib-toggles">
+              <span>{tPlural('ui.merge.selected', markedIds.length, { n: markedIds.length })}</span>
+              <button
+                type="button"
+                className="sk-button sk-button-primary"
+                disabled={markedIds.length < 2}
+                onClick={() => setMerging(true)}
+              >
+                <Merge size={16} strokeWidth={1.75} aria-hidden="true" />
+                {t('ui.merge.action')}
+              </button>
+              <button type="button" className="sk-button" onClick={() => setMarked(new Set())}>
+                {t('ui.merge.clear')}
+              </button>
+            </div>
+          ) : null}
+        </div>
+
         <p role="status" className="sk-muted">
           {tPlural('ui.library.results', model.filtered.length, { n: model.filtered.length })}
         </p>
@@ -280,6 +315,7 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
         ) : (
           <ul
             role="listbox"
+            aria-multiselectable="true"
             aria-label={t('ui.library.list.label')}
             className="sk-lib-list"
             onKeyDown={(e) => {
@@ -295,6 +331,8 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
                 key={doc.id}
                 doc={doc}
                 selected={doc.id === selectedId}
+                marked={marked.has(doc.id)}
+                onToggle={() => toggleMark(doc.id)}
                 tabbable={selectedId === null ? i === 0 : doc.id === selectedId}
                 categoryLabel={categoryLabel(doc.category)}
                 members={doc.memberIds.map((id) => memberName.get(id)).filter((n) => n !== undefined)}
@@ -308,7 +346,7 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
       </div>
       <section className="sk-lib-detail" aria-label={t('ui.detail.title')}>
         {selectedDoc ? (
-          <DocumentDetail key={selectedDoc.id} doc={selectedDoc} vault={vault} config={config} onSave={onSave} />
+          <DocumentDetail key={selectedDoc.id} doc={selectedDoc} vault={vault} config={config} onSave={onSave} onSplit={setSplitPath} />
         ) : (
           <div className="sk-empty sk-detail-empty">
             <h2 className="sk-subheading">{t('ui.detail.empty.title')}</h2>
@@ -316,6 +354,33 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
           </div>
         )}
       </section>
+      {merging && markedIds.length >= 2 ? (
+        <MergeDialog
+          vault={vault}
+          ids={markedIds}
+          onSave={onSave}
+          onClose={() => setMerging(false)}
+          onDone={(id) => {
+            setMerging(false);
+            setMarked(new Set());
+            onSelect(id);
+          }}
+        />
+      ) : null}
+      {splitPath !== null && selectedDoc ? (
+        <SplitDialog
+          vault={vault}
+          documentId={selectedDoc.id}
+          path={splitPath}
+          newId={nextId}
+          onSave={onSave}
+          onClose={() => setSplitPath(null)}
+          onDone={(id) => {
+            setSplitPath(null);
+            onSelect(id);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -323,6 +388,8 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
 interface RowProps {
   doc: Document;
   selected: boolean;
+  marked: boolean;
+  onToggle: () => void;
   tabbable: boolean;
   categoryLabel: string;
   members: string[];
@@ -331,23 +398,37 @@ interface RowProps {
   onSelect: () => void;
 }
 
-function DocumentRow({ doc, selected, tabbable, categoryLabel, members, expiry, locale, onSelect }: RowProps): ReactNode {
+function DocumentRow({ doc, selected, marked, onToggle, tabbable, categoryLabel, members, expiry, locale, onSelect }: RowProps): ReactNode {
   const { t } = useI18n();
   const { key, Icon } = DOC_STATUS[documentStatus(doc)];
   return (
     <li
       role="option"
-      aria-selected={selected}
+      aria-selected={selected || marked}
       tabIndex={tabbable ? 0 : -1}
       className="sk-lib-row"
-      onClick={onSelect}
+      onClick={(e) => (e.ctrlKey || e.metaKey ? onToggle() : onSelect())}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Enter') {
           e.preventDefault();
           onSelect();
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          onToggle();
         }
       }}
     >
+      <span
+        className="sk-lib-mark"
+        data-marked={marked}
+        aria-hidden="true"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+      >
+        {marked ? <Check size={14} strokeWidth={2.25} /> : null}
+      </span>
       <div className="sk-lib-row-body">
         <p className="sk-lib-row-title">{doc.title}</p>
         <p className="sk-muted">
@@ -376,7 +457,7 @@ function DocumentRow({ doc, selected, tabbable, categoryLabel, members, expiry, 
 
 /** Library route: reads the filter from the hash and keeps the selected row in local state. */
 export function Library({ config }: { config: AppConfig }): ReactNode {
-  const { session, clock, revision, save } = useSession();
+  const { session, clock, revision, save, nextId } = useSession();
   const { route, replace } = useHashRoute();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   if (session === null) return null;
@@ -393,6 +474,7 @@ export function Library({ config }: { config: AppConfig }): ReactNode {
       selectedId={selectedId}
       onSelect={setSelectedId}
       onSave={save}
+      nextId={nextId}
     />
   );
 }

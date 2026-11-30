@@ -282,3 +282,36 @@
   outline: 2px solid var(--sk-color-focus);
   outline-offset: 2px;
 }
+
+.sk-lib-merge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-2);
+}
+.sk-lib-merge p {
+  margin: 0;
+}
+.sk-lib-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 2px;
+  border: 1.5px solid var(--sk-color-text-muted);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-color-surface);
+}
+.sk-lib-mark[data-marked='true'] {
+  border-color: var(--sk-color-accent);
+  background: var(--sk-color-accent);
+  color: var(--sk-color-accent-contrast);
+}
+.sk-lib-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.sk-detail-file .sk-button {
+  justify-self: start;
+}

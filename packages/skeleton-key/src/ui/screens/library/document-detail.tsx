@@ -4,7 +4,7 @@
 import { Eye, EyeOff, FileCheck, FileX } from 'lucide-react';
 import { useId, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import type { AppConfig, Document, FieldDef, Vault } from '../../../core';
+import type { AppConfig, Document, FieldDef, RelPath, Vault } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { errorMessageKey } from '../../app/error-message';
 import { useI18n } from '../../app/i18n-provider';
@@ -28,11 +28,13 @@ export interface DocumentDetailProps {
   config: AppConfig;
   /** Saves the next vault through the session provider (`session.save`). */
   onSave: (next: Vault) => Promise<SessionResult<void>>;
+  /** Asks the Library to confirm splitting the file at this path off into a new document (Req 12.3). */
+  onSplit: (path: RelPath) => void;
 }
 
 type SaveState = 'idle' | 'pending' | 'saved' | { error: MessageKey };
 
-export function DocumentDetail({ doc, vault, config, onSave }: DocumentDetailProps): ReactNode {
+export function DocumentDetail({ doc, vault, config, onSave, onSplit }: DocumentDetailProps): ReactNode {
   const { t } = useI18n();
   const ids = useId();
   const [draft, setDraft] = useState<DocumentDraft>(() => draftFromDocument(doc, config));
@@ -78,6 +80,7 @@ export function DocumentDetail({ doc, vault, config, onSave }: DocumentDetailPro
 
   const errText = (code: DraftErrors[keyof DraftErrors]): string | null => (code ? t(errorMessageKey(code)) : null);
   const number = draft.number.trim();
+  const canSplit = doc.files.length >= 2;
 
   return (
     <form className="sk-detail" aria-labelledby={fid('h')} onSubmit={onSubmit} noValidate aria-busy={pending}>
@@ -245,10 +248,24 @@ export function DocumentDetail({ doc, vault, config, onSave }: DocumentDetailPro
                   <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
                   <span>{t(missing ? 'ui.docStatus.missing' : 'ui.docStatus.linked')}</span>
                 </span>
+                <button
+                  type="button"
+                  className="sk-button"
+                  disabled={pending || !canSplit}
+                  aria-describedby={canSplit ? undefined : `${fid('split')}-why`}
+                  onClick={() => onSplit(f.path)}
+                >
+                  {t('ui.split.action')}
+                </button>
               </li>
             );
           })}
         </ol>
+        {canSplit ? null : (
+          <p id={`${fid('split')}-why`} className="sk-muted sk-detail-hint">
+            {t('ui.split.reason')}
+          </p>
+        )}
       </fieldset>
 
       <DocumentPreviewSlot doc={doc} />

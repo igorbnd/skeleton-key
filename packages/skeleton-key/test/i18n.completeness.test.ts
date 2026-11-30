@@ -48,6 +48,7 @@ describe('i18n catalogue completeness', () => {
       ...[...STORAGE_ERROR_CODES, ...SESSION_ERROR_CODES].map((c) => `storage.error.${c}`),
       ...UI_ERROR_CODES.map((c) => `ui.error.${c}`),
       ...['FS_ACCESS', 'FS_ACCESS_BLOCKED', 'NO_FS_ACCESS', 'NO_DIRECTORY_SUPPORT'].map((r) => `platform.mode.${r}`),
+      ...['DOCUMENT_NOT_FOUND', 'INVALID_MERGE', 'FILE_NOT_FOUND', 'CANNOT_SPLIT_SINGLE_FILE'].map((c) => `core.error.${c}`),
       'ui.disclaimer', 'ui.notFound.title', 'ui.officialNote.check', 'ui.ics.genericTitle',
       ...['needsPermission', 'wrongApp', 'tooLarge', 'blockedFolder', 'invalidVault', 'open', 'welcome'].map((r) => `ui.session.${r}`),
     ];
