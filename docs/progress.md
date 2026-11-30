@@ -46,3 +46,4 @@
 - 3.5 done: `src/ui/app/route.ts` (`Route`, `LibraryFilterState`, `TimelineFilterState`, `parseHash`, `serializeHash`). Total switch with `not-found` default; `''`, `#`, `#/` and `#/welcome` parse to `welcome`; filters use keys `query`, `member`, `category`, `status` (invalid status dropped, first duplicate key wins). An empty `filter: {}` serialises with no query, so it parses back without `filter`: the P56 arbitrary (task 3.6) should not generate `filter: {}`.
 
 - skeleton-key-ui 3.7: design tokens (tokens.css, tokens.dark.css), theme/applyTheme, contrast helpers and STATUS_TOKEN_PAIRS done; test/ui.theme.test.ts passes.
+- Task 5 (checkpoint: pure layer) done: 499 tests in 72 files pass at `FC_NUM_RUNS=1000`; typecheck and lint clean. Fixes were test-only type errors: `isoDate` arbitrary now returns branded `IsoDate`, `exactOptionalPropertyTypes` fixes in `ui.library`/`ui.timeline` tests, and a `cat` variable renamed (D-13 guard). No property weakened.

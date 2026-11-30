@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { compareIso, deriveDates, documentStatus, type DateEntry } from '../src/core';
+import { compareIso, deriveDates, documentStatus, type DateEntry, type IsoDate } from '../src/core';
 import { buildDashboardModel } from '../src/ui/screens/dashboard/model';
 import { arbVaultWithConfig, fixtureAppConfig, isoDate, numRuns } from './arbitraries';
 
@@ -66,7 +66,7 @@ describe('ui-P41 dashboard model', () => {
       ],
       settings: { discreetCalendarTitles: true, locale: 'en' },
     } as unknown as Parameters<typeof buildDashboardModel>[0];
-    const m = buildDashboardModel(vault, config, '2026-03-01');
+    const m = buildDashboardModel(vault, config, '2026-03-01' as IsoDate);
     expect(m.next.map((e) => e.id)).toEqual(['b']);
     expect(m.counts.overdue).toBe(1);
   });

@@ -23,7 +23,8 @@ describe('ui-P49 library model', () => {
             filters.memberId = vault.members[mi % vault.members.length]?.id ?? 'none';
           }
           if (ci % 3 === 0) {
-            filters.category = docs.length > 0 ? docs[ci % docs.length]?.category : config.categories[0]?.id;
+            const catId = docs.length > 0 ? docs[ci % docs.length]?.category : config.categories[0]?.id;
+            if (catId !== undefined) filters.category = catId;
           }
           if (si % 3 === 0 && docs.length > 0) {
             const d = docs[si % docs.length];

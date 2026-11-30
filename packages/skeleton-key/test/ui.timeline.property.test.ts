@@ -21,7 +21,7 @@ describe('ui-P42 timeline model', () => {
   it('ui-P42 timeline: partitions every filtered date exactly once, in order', () => {
     fc.assert(
       fc.property(arbInput, ({ config, vault, today, showDone, memberId }) => {
-        const groups = buildTimelineModel(vault, config, today, { showDone, memberId });
+        const groups = buildTimelineModel(vault, config, today, { showDone, ...(memberId === undefined ? {} : { memberId }) });
 
         // Fixed group order (16.3)
         expect(groups.map((g) => g.period)).toEqual(['past', 'today-and-later']);
