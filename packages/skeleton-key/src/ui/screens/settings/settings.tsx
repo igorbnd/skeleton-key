@@ -27,6 +27,8 @@ import {
 } from '../../forms/settings';
 import type { ColorScheme, ExportScope } from '../../forms/settings';
 import type { UiErrorCode } from '../../errors';
+import { NewsSlot } from '../../app/news-slot';
+import { ForgetFolder, VaultData } from './vault-data';
 import './settings.css';
 
 /** Downloads text as a file through a Blob URL that is revoked at once (Req 19.5). */
@@ -340,8 +342,18 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
               </div>
             ) : null}
           </section>
+          <VaultData config={config} />
         </>
       )}
+
+      {config.news !== null ? (
+        <section className="sk-set-section" aria-labelledby="sk-set-news">
+          <h2 id="sk-set-news" className="sk-subheading">
+            {t('ui.settings.news.heading')}
+          </h2>
+          <NewsSlot config={config} />
+        </section>
+      ) : null}
 
       <section className="sk-set-section" aria-labelledby="sk-set-persist">
         <h2 id="sk-set-persist" className="sk-subheading">
@@ -349,6 +361,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
         </h2>
         <p>{t(persistKey)}</p>
       </section>
+      <ForgetFolder />
     </div>
   );
 }
