@@ -99,3 +99,12 @@ Gaps and decisions (most important first):
 - **Deviation (scan cap):** `MemoryStore.walk` ignores the cap. `planScan` decides `FOLDER_TOO_LARGE`.
 - **Decision:** `MemoryAdapter` default `displayName` is `'Demo'`.
 - **Test harness note:** the conformance harness adds a `.keep` dotfile when the seed is empty, because `FileInputAdapter` returns `NOT_FOUND` for an empty file list. The scanner skips dotfiles, so the listing is unchanged.
+## 2026-11-30 vault-storage progress (tasks 8 to 9, session checkpoint)
+- **Result:** 384 tests pass at `FC_NUM_RUNS=1000`; lint and typecheck clean; no fixes needed at the checkpoint.
+- **PBT finding P29 (no lost writes), the property was wrong.** Shrunk counterexample: `[externalEdit(""), reload()]`. `reload` returned a non-ok result because the external text is not a valid vault, and the property asserted that `reload` succeeds. What matters is that saved data stays recoverable, not that reload accepts any disk content. Fix: the property now checks recoverability of the last saved text (on disk, in `backups/` or in `conflicts/`) and no longer requires `reload` to be ok. No code change.
+- **Bug found by unit test 8.6 (not by a property).** `addDocuments` ran its file writes outside the save queue, so a concurrent `reload` could reconcile in between and produce a path that belonged to two documents (breaks core P6 and D-23). Fix: the whole `addDocuments` body now runs as one queue job. A regression test was added.
+- **P34 note.** An injected `BACKUP_FAILED` fires only when a `vault.json` already exists, so on the first save the injection stays queued until a later save.
+- **Deviations:**
+  - 8.11 defines `arbAddDocumentsCall` locally in the test file instead of in `test/arbitraries.ts`.
+  - 8.1 added `readonly dataDir` to `VaultAdapter`, needed for the config `dataDir` check.
+  - `preserveLastSaved` does one extra `readVault` in `reload` and `resolveConflict` to learn the hash on disk.

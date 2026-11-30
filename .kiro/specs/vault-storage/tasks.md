@@ -120,50 +120,50 @@ Conventions:
     - File `test/storage.add-file-create-only.property.test.ts`, named `storage-P39 addFile: create-only`; run with `asyncModelRun` against `MemoryAdapter` and `FsAccessAdapter` over `FakeDirectoryHandle`, including a parallel same-path command where exactly one call succeeds
     - **Validates: Requirements 9.1, 9.2, 9.5, 9.6, 19.8**
 
-- [-] 7. Checkpoint: adapters
+- [x] 7. Checkpoint: adapters
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. VaultSession
-  - [~] 8.1 Implement `openSession`, `reload` and `createEmptyVault`
+- [x] 8. VaultSession
+  - [x] 8.1 Implement `openSession`, `reload` and `createEmptyVault`
     - `src/storage/session/{session,empty-vault}.ts`: the shared `load` routine in the order `readVault`, parse and migrate (verify whether core `parseVault` already migrates; call `migrate` first if not), `WRONG_APP`, `listFiles`, `reconcile` with `ctx.nextId`; empty vault from config when no file exists (no write); `INVALID_VAULT` carrying only the core code and pointer; adapter `dataDir` must equal `config.dataDir`; `capabilities`, `expectedVersion`, `hasUnsavedChanges`, no automatic save after reconcile
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 14.12, 14.15_
-  - [~] 8.2 Implement save queue, conflict handling and `close`
+  - [x] 8.2 Implement save queue, conflict handling and `close`
     - In `session.ts`: FIFO `enqueue` (later jobs run after a failed one, `expected` read at job start), `save` (serialise, `writeVault`, update `expected` and `vault` per outcome kind, `pendingVault` on `CONFLICT`), `preserveLastSaved` (write a conflict copy of the last saved text when the disk hash differs, clear it on success), `resolveConflict('reload' | 'keep-copy')` (`NOT_FOUND` when nothing is pending, keep `pendingVault` and `expected` if the copy fails), `reload` using `preserveLastSaved`, `SESSION_CLOSED` after `close()`
     - _Requirements: 7.19, 7.20, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 14.11, 14.13_
-  - [~] 8.3 Implement `addDocuments`
+  - [x] 8.3 Implement `addDocuments`
     - `src/storage/session/add-documents.ts` and wiring in `session.ts`: check order `UNSUPPORTED`, `NO_FILES`, `NO_CATEGORY`; folder from `uploadFolder` or first `folderAliases` through `toRelPath`; one `listFiles` and a case-insensitive name set kept current across the drop; `createFolders`; `sanitizeFileName`, `uniqueName`, `addFile` with up to 3 retries on `ALREADY_EXISTS`; build `DocFile`s from the returned `FileEntry`; `one-document` and `separate` modes; ids from `ctx.nextId`; on a mid-way error keep documents for files already written; add documents to the in-memory vault and then `save`; on save failure keep the documents in memory, set `hasUnsavedChanges`, return the save error; never modify the source `File` objects
     - _Requirements: 9.1, 9.2, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16_
-  - [~] 8.4 Write unit tests for opening and reloading
+  - [x] 8.4 Write unit tests for opening and reloading
     - Empty folder creates an empty vault and writes nothing, invalid JSON returns `INVALID_VAULT` with the core code, `WRONG_APP` modifies nothing, `FOLDER_TOO_LARGE` passes through, `dataDir` mismatch, reconcile changes are not auto-saved, `expected` equals the read version, `readFile` passes through unchanged
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 14.12, 14.15_
-  - [~] 8.5 Write unit tests for saving and conflict resolution
+  - [x] 8.5 Write unit tests for saving and conflict resolution
     - Queue order with a failing job in the middle, `expected` read at job start, `downloaded` outcome leaves `expected`, `pendingVault` set on `CONFLICT`, `resolveConflict` both choices, failed conflict copy keeps state, `NOT_FOUND` with nothing pending, `SESSION_CLOSED`, `preserveLastSaved` writes one copy and not repeated copies
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 14.11, 14.13, 7.19_
-  - [~] 8.6 Write unit tests for `addDocuments`
+  - [x] 8.6 Write unit tests for `addDocuments`
     - Check order of `UNSUPPORTED`, `NO_FILES`, `NO_CATEGORY`; missing folder created; same name twice in one drop gets a suffix; `ALREADY_EXISTS` retry then give-up after 3; mid-way `addFile` error keeps documents for written files; both modes; vault save failure keeps documents in memory; source files untouched; read-only adapter returns `UNSUPPORTED`
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.15, 15.16_
-  - [~] 8.7 Write property test for conflict accuracy
+  - [x] 8.7 Write property test for conflict accuracy
     - **Property 31: `CONFLICT` if and only if content differs**
     - File `test/storage.conflict-accuracy.property.test.ts`, named `storage-P31 conflict: iff content differs`; `asyncModelRun` with `save`, `simulateExternalEdit` (including a same-text branch) and `simulateTouch`
     - **Validates: Requirements 7.5, 7.6, 7.7, 14.14, 19.4**
-  - [~] 8.8 Write property test for failure safety
+  - [x] 8.8 Write property test for failure safety
     - **Property 34: `vault.json` and `expected` unchanged on failure**
     - File `test/storage.failure-safety.property.test.ts`, named `storage-P34 failure: vault.json and expected unchanged`; inject `BACKUP_FAILED`, `WRITE_FAILED` and `QUOTA_EXCEEDED` before each save
     - **Validates: Requirements 7.12, 7.13, 7.20, 14.5, 19.7**
-  - [~] 8.9 Write property test for no lost writes
+  - [x] 8.9 Write property test for no lost writes
     - **Property 29: No lost writes**
     - File `test/storage.session.no-lost-writes.property.test.ts`, named `storage-P29 session: no lost writes`; commands `save`, `simulateExternalEdit`, `simulateTouch`, `reload`; check the last saved text after every command that reads the disk and always finish with `reload`; if it fails, decide between a code bug and the observation-point wording in design Deviation 16, and log it
     - **Validates: Requirements 7.19, 14.9, 19.2**
-  - [~] 8.10 Write property test for backup rotation
+  - [x] 8.10 Write property test for backup rotation
     - **Property 30: Backup rotation**
     - In `test/storage.backup-rotation.property.test.ts`, test named `storage-P30 backups: rotation`: stateful saves with a repeating or backwards clock; at most 10 backups, valid names in creation order, newest equals the content before the last save (checked from the second save on)
     - **Validates: Requirements 7.8, 7.9, 7.10, 7.11, 7.15, 19.3**
-  - [~] 8.11 Write property test for add-then-fail safety
+  - [x] 8.11 Write property test for add-then-fail safety
     - **Property 40: `addDocuments` add-then-fail safety**
     - File `test/storage.add-then-fail.property.test.ts`, named `storage-P40 addDocuments: add-then-fail safety`; add `arbAddDocumentsCall` to `test/arbitraries.ts`; inject a one-shot or persistent `WRITE_FAILED` on the vault save; every written file is linked in memory and, after `reload`, linked or unreviewed with unchanged bytes
     - **Validates: Requirements 15.13, 15.14, 19.9**
 
-- [~] 9. Checkpoint: session
+- [-] 9. Checkpoint: session
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 10. Platform module

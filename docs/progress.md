@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 2 `vault-storage`, adapters stage done (tasks 1-7). Spec 1 `skeleton-key-core` complete. 340 tests green at 1000 runs; lint and typecheck clean.
+**Phase:** Spec 2 `vault-storage`, tasks 1-9 done (session checkpoint passed). Spec 1 `skeleton-key-core` complete. 384 tests green at 1000 runs; lint and typecheck clean.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -13,7 +13,9 @@
 - Task 7 (checkpoint: adapters) done: full suite, lint, typecheck pass.
 - 8.1 done: `openSession`, `reload`, `createEmptyVault` in `src/storage/session/`. Core `parseVault` already runs `migrate`, so no extra call. Added `dataDir` to `VaultAdapter` so the config check works.
 - 8.2 done: `save`, `resolveConflict`, `preserveLastSaved`, `close` in `session.ts` (FIFO queue, `pendingVault` on `CONFLICT`, `SESSION_CLOSED`). Tests in `test/storage.session-save.test.ts`.
-- Next: 8.2 save queue, conflict handling and `close`.
+- Tasks 8.3 to 8.11 done: `addDocuments`, session unit tests, properties P29, P30, P31, P34, P40.
+- Task 9 (checkpoint: session) done: 384 tests at `FC_NUM_RUNS=1000`, lint and typecheck pass.
+- Next: task 10 (platform module: capabilities, handle store, permission reducer and controller, P33).
 
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
