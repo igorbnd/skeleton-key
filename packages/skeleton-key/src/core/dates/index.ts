@@ -1,7 +1,7 @@
 // ISO date arithmetic on integer day counts (days-from-civil). No Date object.
 import { err, ok } from '../result';
 import type { CoreError, Result } from '../result';
-import type { IsoDate } from '../schema/types';
+import type { DateEntry, IsoDate, Status, Vault, VaultSettings } from '../schema';
 
 export type { IsoDate };
 
@@ -103,4 +103,70 @@ export function addMonths(date: IsoDate, n: number): Result<IsoDate, DateError> 
 /** -1, 0 or 1. Lexicographic order equals calendar order for valid ISO dates. */
 export function compareIso(a: IsoDate, b: IsoDate): number {
   return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/** The part of a configured date kind that lead-day resolution needs. */
+export interface LeadDayKind {
+  id: string;
+  defaultLeadDays: number;
+}
+
+/** Stored dates followed by one derived `exp:<docId>` expiry per document with `expiresOn`. */
+export function deriveDates(vault: Vault): DateEntry[] {
+  const derived: DateEntry[] = [];
+  for (const doc of vault.documents) {
+    if (!doc.expiresOn) continue;
+    derived.push({
+      id: `exp:${doc.id}`,
+      kind: 'expiry',
+      date: doc.expiresOn,
+      title: doc.title,
+      memberIds: [...doc.memberIds],
+      documentIds: [doc.id],
+      recurrence: null,
+      done: false,
+    });
+  }
+  return [...vault.dates, ...derived];
+}
+
+/**
+ * done wins; date < today is overdue; today <= date <= today + leadDays is due-soon
+ * (date == today is never overdue, even with leadDays 0); later is upcoming.
+ */
+export function statusOf(entry: DateEntry, today: IsoDate, leadDays: number): Status {
+  if (entry.done) return 'done';
+  if (compareIso(entry.date, today) < 0) return 'overdue';
+  const lead = Number.isSafeInteger(leadDays) && leadDays > 0 ? leadDays : 0;
+  const limit = addDays(today, lead);
+  // Past the representable range every later date is within the window.
+  if (!limit.ok) return 'due-soon';
+  return compareIso(entry.date, limit.value) <= 0 ? 'due-soon' : 'upcoming';
+}
+
+/** Entry value, then per-kind vault setting, then the kind's configured default, then 0. */
+export function resolveLeadDays(
+  entry: DateEntry,
+  settings: VaultSettings,
+  dateKinds: readonly LeadDayKind[],
+): number {
+  return (
+    entry.leadDays ??
+    settings.leadDaysByKind?.[entry.kind] ??
+    dateKinds.find((k) => k.id === entry.kind)?.defaultLeadDays ??
+    0
+  );
+}
+
+/** New array ordered by (date, id) in code-point order. */
+export function sortDates(entries: readonly DateEntry[]): DateEntry[] {
+  return [...entries].sort(
+    (a, b) => compareIso(a.date, b.date) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+}
+
+/** Not-done entries dated today or later, sorted, at most `limit`. */
+export function upcoming(entries: readonly DateEntry[], today: IsoDate, limit: number): DateEntry[] {
+  const n = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 0;
+  return sortDates(entries.filter((e) => !e.done && compareIso(e.date, today) >= 0)).slice(0, n);
 }
