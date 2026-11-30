@@ -37,6 +37,8 @@ export interface VaultSession {
   reload(): Promise<SessionResult<void>>;
   resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
   readFile(path: RelPath): Promise<Result<Blob, StorageError>>;
+  /** Creates folders only. Never writes, moves or removes a file. `UNSUPPORTED` without `createFolders`. */
+  createFolders(paths: RelPath[]): Promise<SessionResult<void>>;
   addDocuments(
     files: readonly FileLike[],
     opts: AddOptions,
@@ -239,6 +241,10 @@ export async function openSession(
         return applyLoad();
       }),
     readFile: (path) => adapter.readFile(path),
+    createFolders: async (paths) => {
+      if (closed) return err('SESSION_CLOSED');
+      return adapter.createFolders(paths);
+    },
     close() {
       closed = true;
     },

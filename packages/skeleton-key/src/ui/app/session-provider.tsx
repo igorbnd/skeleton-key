@@ -4,7 +4,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { err } from '../../core';
-import type { AppConfig, Result, Vault } from '../../core';
+import type { AppConfig, RelPath, Result, Vault } from '../../core';
 import type { MessageKey as CoreMessageKey } from '../../core';
 import {
   chooseMode,
@@ -60,9 +60,12 @@ export interface SessionProviderValue {
   /** Bumped after every session operation, so consumers re-read the mutable session. */
   revision: number;
   lastError: SessionLastError | null;
+  /** Display name (never a path) of the remembered folder, or null (Req 7.6). */
+  rememberedName: string | null;
   clock: Clock;
   nextId: () => string;
-  openDemo(): Promise<void>;
+  /** Resolves true when the demo session opened. */
+  openDemo(): Promise<boolean>;
   /** Call from a click, key or drop handler only. */
   openFolder(gesture: true): Promise<void>;
   /** Call from a click, key or drop handler only. */
@@ -71,6 +74,7 @@ export interface SessionProviderValue {
   save(next: Vault): Promise<SessionResult<void>>;
   reload(): Promise<SessionResult<void>>;
   resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
+  createFolders(paths: RelPath[]): Promise<SessionResult<void>>;
   addDocuments(
     files: readonly FileLike[],
     opts: AddOptions,
@@ -177,6 +181,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
   const [session, setSession] = useState<VaultSession | null>(null);
   const [revision, setRevision] = useState(0);
   const [lastError, setLastError] = useState<SessionLastError | null>(null);
+  const [rememberedName, setRememberedName] = useState<string | null>(null);
 
   const sessionRef = useRef<VaultSession | null>(null);
   const controllerRef = useRef<PermissionController | null>(null);
@@ -280,6 +285,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
         const saved = await store.saveHandle(config.id, { handle, displayName: adapter.displayName });
         if (!saved.ok) setLastError(saved.error);
         handleRef.current = handle;
+        if (saved.ok) setRememberedName(adapter.displayName);
       }
       if (capabilityReport.persistentStorage && env.storage) await persistOnce({ storage: env.storage });
     },
@@ -301,6 +307,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       }
       if (loaded.value === null) return;
       handleRef.current = loaded.value.handle as DirHandleLike;
+      setRememberedName(loaded.value.displayName);
       await c.handleFound();
       if (cancelled || controllerRef.current !== c) return;
       if (c.state === 'open') {
@@ -323,10 +330,10 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     [],
   );
 
-  const openDemo = useCallback(async (): Promise<void> => {
+  const openDemo = useCallback(async (): Promise<boolean> => {
     if (!env.fetch) {
       setLastError('UNSUPPORTED');
-      return;
+      return false;
     }
     const demo = await MemoryAdapter.fromManifest(config.demoVault, env.fetch, {
       ...adapterDeps,
@@ -334,9 +341,9 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     });
     if (!demo.ok) {
       setLastError(demo.error);
-      return;
+      return false;
     }
-    await openOn(demo.value);
+    return openOn(demo.value);
   }, [env, config.demoVault, adapterDeps, openOn]);
 
   const openFolder = useCallback(
@@ -379,6 +386,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     pickedHandleRef.current = null;
     setSession(null);
     setLastError(null);
+    setRememberedName(null);
     const old = controllerRef.current;
     if (old) await old.forget();
     if (store) {
@@ -419,6 +427,11 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       sessionRef.current ? settle(sessionRef.current.resolveConflict(choice)) : Promise.resolve(noSession<void>()),
     [settle],
   );
+  const createFolders = useCallback(
+    (paths: RelPath[]) =>
+      sessionRef.current ? settle(sessionRef.current.createFolders(paths)) : Promise.resolve(noSession<void>()),
+    [settle],
+  );
   const addDocuments = useCallback(
     (files: readonly FileLike[], opts: AddOptions) =>
       sessionRef.current
@@ -435,6 +448,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       session,
       revision,
       lastError,
+      rememberedName,
       clock,
       nextId: env.randomId,
       openDemo,
@@ -444,11 +458,12 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       save,
       reload,
       resolveConflict,
+      createFolders,
       addDocuments,
     }),
     [
-      capabilityReport, mode, permissionState, session, revision, lastError, clock, env,
-      openDemo, openFolder, reconnect, forgetFolder, save, reload, resolveConflict, addDocuments,
+      capabilityReport, mode, permissionState, session, revision, lastError, rememberedName, clock, env,
+      openDemo, openFolder, reconnect, forgetFolder, save, reload, resolveConflict, createFolders, addDocuments,
     ],
   );
 

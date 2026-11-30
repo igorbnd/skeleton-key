@@ -51,6 +51,8 @@ export interface MountOptions {
   fixtures?: DemoFixtures;
   /** Receives every URL the injected fetch was asked for. */
   requested?: string[];
+  /** Replaces the default fetch, for example to fail the demo manifest. */
+  fetch?: FetchLike;
 }
 
 export interface Mounted extends RenderResult {
@@ -63,7 +65,7 @@ export function mountApp(opts: MountOptions): Mounted {
   const env: SessionEnv = {
     // No picker, no directory input, no document: the app is in demo-only mode.
     capabilityEnv: { isSecureContext: true },
-    fetch: fakeFetch(opts.fixtures ?? defaultDemoFixtures, requested),
+    fetch: opts.fetch ?? fakeFetch(opts.fixtures ?? defaultDemoFixtures, requested),
     baseUrl: TEST_BASE_URL,
     clock: { now: () => Date.parse(`${TEST_TODAY}T12:00:00Z`), today: () => TEST_TODAY as never },
     randomId: counterIds('t'),

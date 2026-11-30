@@ -1,10 +1,12 @@
 // App shell (Req 5): skip link, header with the app name, navigation, main region and footer.
-import { CalendarDays, FolderOpen, LayoutDashboard, Library, ShieldCheck, Settings, Users } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Library, ShieldCheck, Settings, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
+import { LibraryEmptyState } from '../screens/library/empty-state';
+import { Welcome } from '../screens/welcome/welcome';
 import { DisclaimerFooter } from './disclaimer-footer';
 import { useI18n } from './i18n-provider';
 import { serializeHash } from './route';
@@ -39,7 +41,7 @@ const HEADING_KEY: Record<Screen, MessageKey> = {
 
 export function Shell({ config }: { config: AppConfig }): ReactNode {
   const { t } = useI18n();
-  const { session, mode, openDemo, openFolder } = useSession();
+  const { session } = useSession();
   const { route, navigate } = useHashRoute();
   // The demo leaves permissionState at idle, so an open session is what counts as open.
   const isOpen = session !== null;
@@ -104,21 +106,9 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         <h1 ref={headingRef} tabIndex={-1} className="sk-heading">
           {t(HEADING_KEY[screen])}
         </h1>
-        {screen === 'welcome' ? (
-          <section className="sk-stack">
-            <p>{t('ui.welcome.promise')}</p>
-            <div className="sk-actions">
-              {mode.mode === 'demo-only' ? null : (
-                <button type="button" className="sk-button sk-button-primary" onClick={() => void openFolder(true)}>
-                  <FolderOpen size={16} strokeWidth={1.75} aria-hidden="true" />
-                  {t('ui.welcome.openFolder')}
-                </button>
-              )}
-              <button type="button" className="sk-button" onClick={() => void openDemo()}>
-                {t('ui.welcome.tryDemo')}
-              </button>
-            </div>
-          </section>
+        {screen === 'welcome' ? <Welcome config={config} /> : null}
+        {screen === 'library' && session !== null && session.vault.documents.length === 0 ? (
+          <LibraryEmptyState config={config} />
         ) : null}
         {screen === 'not-found' ? (
           <p>
