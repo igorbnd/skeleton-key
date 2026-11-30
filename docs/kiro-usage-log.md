@@ -111,3 +111,17 @@ Gaps and decisions (most important first):
 ## 2026-11-30 vault-storage 13.1 (full verification)
 - **Result:** 51 test files, 451 tests pass at `FC_NUM_RUNS=1000` (about 39 s) and at the default (100 runs, about 4 s). `pnpm lint` and `pnpm typecheck` (kit plus playground) are clean. The foundation guard (`foundation.test.ts`) is part of the suite and passes. `numRuns` in `test/arbitraries.ts` reads `FC_NUM_RUNS` with a default of 100.
 - **PBT findings:** no new counterexamples. The three earlier findings stand: P39 `FsAccessAdapter.addFile` race, the P29 property fix, and the 8.6 `addDocuments` queue race.
+
+## 2026-12 vault-storage 13.2: privacy-auditor on the spec diff
+
+Feature: custom agent (`.kiro/agents/privacy-auditor.json`). It could not be invoked directly from the task subagent, so its checklist was applied by hand to `git diff b101ce1^..HEAD -- packages docs` (61 files).
+
+Verdict: **no blockers, no warnings.**
+
+Checked:
+- Network: no `fetch`, XHR, WebSocket or beacon in `src/storage` or `src/platform`. The demo manifest loader takes an injected `fetchFn` and rejects any file URL whose origin differs from the manifest's. Tests never touch the network.
+- Logging: no `console.*` in the kit or the playground. The playground shows result codes and counts only. Error values are codes.
+- IndexedDB: `handle-store.ts` writes a record with exactly `handle`, `displayName`, `lastOpenedAt`, plus preference values in a separate store.
+- User files: no delete or overwrite API is exposed. `addFile` is create-only. The only `removeEntry` calls remove (a) backups beyond the newest 10 inside the data folder and (b) an entry the same call just created after a failed write.
+- Permissions: `requestPermission` is gated by a user-gesture flag in the reducer.
+- Dependencies: runtime deps unchanged (`fast-check`, `zod`). New devDependencies `fake-indexeddb` (test only) and `vite` (playground only, no build script, nothing imports it) are acceptable. No change to `_headers` or the CSP.
