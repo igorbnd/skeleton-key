@@ -62,10 +62,29 @@ The initial audience is **Ukrainians in the UK**: families with several people, 
 - Pet date kinds: `rabies-booster-due` (recurring; the user enters the interval from the vet record), `health-certificate-issued`, `ahc-return-by`, `tapeworm-treatment`, `blood-test-sample`. Each shows a short quote of the GOV.UK rule with a link, for example "a pet must enter GB within 10 days of issue". The app never turns these rules into computed deadlines or eligibility. The Ukraine pet guidance page was last updated in March 2023, so the UI flags it as possibly out of date.
 
 ### 4.4 Document library
-- A tree by category or folder, plus a list with search across file name, title, tags and notes, and filters by member, category and expiry status.
-- **Preview** for PDF, images (JPG, PNG, WebP, GIF) and text. Other types show metadata and a "Save a copy / open" link (a blob URL).
+- A tree by category or folder, plus a list with search across file name, title, tags and notes, and filters by member, category and expiry status. **Search covers metadata only, never the contents of files.** The UI says so.
+- **A document can have several files.** For example: a passport photo page and back, a BRP front and back, or a letter scanned as several images. Files keep their order and can be labelled (for example "front", "back", "page 2"). "Merge into one document" and "Split off this file" are explicit actions.
+- **Preview** in a viewer that pages through all of a document's files (see 4.4a).
 - A **detail panel** to edit title, category, member, document number (masked by default), issue date, expiry date, tags and notes.
-- **Reconciliation** on every open. New files appear as "Unreviewed". Files that disappear are marked "Missing", never deleted silently. Renamed or moved files are re-linked when name, size and last-modified time match.
+- **Reconciliation** on every open. New files appear as "Unreviewed". Files that disappear are marked "Missing", never deleted silently. Renamed or moved files are re-linked when name, size and last-modified time match. All of this works per file, so a document with one missing page keeps its other pages.
+
+### 4.4a Supported files
+| Type | Examples | In the app |
+|---|---|---|
+| PDF | Digital PDFs, **scanned PDFs**, password-protected PDFs | Full preview in the browser's built-in viewer. The browser asks for the password itself. |
+| Images | JPG, PNG, WebP, GIF | Full preview, plus a thumbnail in the library. Phone photos display the right way up. |
+| **iPhone photos** | **HEIC / HEIF** | **Full preview in every browser.** Safari displays them natively. Elsewhere a converter runs locally in the browser and makes a temporary preview in memory. The original file is never changed, and nothing is uploaded. |
+| Text | TXT, MD | Preview as plain text. |
+| Everything else | Email (`.eml`, `.msg`), Word (`.docx`, `.odt`), spreadsheets and others | Listed and organised like any other document, with its details and an "Open / save a copy" link. No preview. |
+
+No OCR: the app never reads the text inside scans or photos.
+
+### 4.4b Add documents from the app
+- In read-write mode (Chromium), the user can **drag files onto the app or click "Add documents"**. They choose the member, category and title, and the app **copies** the files into that category's folder in the vault. If the folder doesn't exist yet, the app creates it.
+- Several files dropped together can become **one document** (pages) or **separate documents**. The user chooses.
+- **The app never overwrites or deletes a file.** On a name clash it adds a suffix ("letter (2).pdf"). It cleans file names so they're valid on Windows, macOS and Linux, and by default keeps the original name.
+- The original stays where it was, because the app copies rather than moves. The UI says so.
+- In the **demo vault**, adding works in memory, so judges can try it in any browser. In **read-only mode** (Firefox, Safari) the button explains that adding files needs Chrome or Edge, or copying the file into the folder by hand.
 
 ### 4.5 Key dates
 - Date kinds: `expiry`, `application`, `appointment`, `decision`, `renewal-window`, `custom`.
@@ -111,14 +130,16 @@ The initial audience is **Ukrainians in the UK**: families with several people, 
 - General pet health records (vet visits, medication, weight). OpenImmi covers only a pet's travel and residence papers.
 - Direct Google Drive or OneDrive API integration. Synced folders are used instead, and the roadmap describes why that is the privacy-preserving default.
 - Encryption at rest inside the app. This is delegated to OS disk encryption and the user's storage provider. Documented, with guidance.
-- OCR, MRZ or passport parsing. A possible stretch is extracting dates from PDF text, done fully locally.
+- OCR, MRZ or passport parsing, and searching inside file contents. **No OCR at this stage.**
+- PDF thumbnails in the library (stretch). PDFs show a type icon until then.
+- Previews for email and Word files.
 - Mobile folder access. Mobile browsers don't support directory handles, so mobile gets the demo and read-only modes only.
 - Push notifications, accounts, sync servers and multi-user sharing.
 - A packaged desktop or local server. An **installable PWA** covers "OpenImmi Local" for the MVP, because it works offline from the user's machine. A `npx` local runner is on the roadmap.
 
 ## 6. Success criteria for the demo
 1. A judge opens the URL in any browser, clicks **Try the demo vault**, and within 30 seconds sees the dashboard with overdue, due-soon and upcoming items for a fictional family of three and their dog.
-2. In Chrome, the presenter opens a real local folder, creates the recommended structure, drops in a file, sees it appear as Unreviewed, sets an expiry date, and watches the dashboard update.
+2. In Chrome, the presenter opens a real local folder and creates the recommended structure. They then **drag an iPhone photo of a passport's front and back (HEIC) onto the app**, add them as one document for a family member, and see the file copied into `01 Identity`. The HEIC photos preview in Chrome. The presenter sets an expiry date and watches the dashboard update. A file added to the folder outside the app also appears, as Unreviewed.
 3. The presenter exports `.ics`, imports it into a calendar app, and the reminder is there.
 4. The welcome page shows today's official UK immigration headlines, with "Showing news for United Kingdom · Change". The privacy panel shows 0 third-party requests, and its only same-origin call is `/api/news?country=GB`. DevTools confirms it.
 5. The README and the video show the split: Skeleton Key at about 90% of the code, each app at about 5–10%, a test proving the kit contains no domain words, and `pnpm create-app` producing a working third app in a minute.

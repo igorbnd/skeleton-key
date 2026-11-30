@@ -13,7 +13,7 @@
 │        ▼                                                                                  │
 │  packages/skeleton-key                                                                    │
 │   ├─ core/      pure TypeScript, no DOM, no I/O  ← most logic + property-based tests      │
-│   │    schema · migrations · reconcile · dates · recurrence · ics · search · templates    │
+│   │    schema · reconcile · dates · recurrence · ics · search · files · templates          │
 │   ├─ storage/   VaultAdapter + 3 adapters, VaultSession (core ⇄ storage glue)            │
 │   │    FsAccessAdapter (rw) · FileInputAdapter (ro) · MemoryAdapter (demo, tests)         │
 │   ├─ ui/        shared shell: layout, library, detail panel, dashboard, timeline,         │
@@ -62,13 +62,13 @@ Example `apps/openimmi/wrangler.jsonc` (Glovebox omits `main`, `kv_namespaces` a
 `public/_headers`:
 ```
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin
 ```
-`connect-src 'self'` means the browser itself blocks any attempt to send data elsewhere. Fonts are self-hosted. No third-party script or CDN is allowed.
+`connect-src 'self'` means the browser itself blocks any attempt to send data elsewhere. `'wasm-unsafe-eval'` lets the self-hosted HEIC decoder (WebAssembly) run. It allows compiling WebAssembly only, not JavaScript `eval`. Fonts are self-hosted. No third-party script or CDN is allowed.
 
 **D-4: "OpenImmi Local" is the installable PWA** for the MVP (vite-plugin-pwa, precache everything). Once installed, it runs offline from the user's machine and gets better persistent-permission behaviour in Chromium. A `npx openimmi` static server is on the roadmap. It is cheap to add later because the build is plain static files.
 
@@ -78,11 +78,13 @@ Example `apps/openimmi/wrangler.jsonc` (Glovebox omits `main`, `kv_namespaces` a
 ```ts
 type StorageError =
   | 'UNSUPPORTED' | 'ABORTED' | 'BLOCKED_FOLDER' | 'PERMISSION_PROMPT_NEEDED' | 'PERMISSION_DENIED'
-  | 'NOT_FOUND' | 'CONFLICT' | 'BACKUP_FAILED' | 'WRITE_FAILED' | 'QUOTA_EXCEEDED' | 'FOLDER_TOO_LARGE';
+  | 'NOT_FOUND' | 'CONFLICT' | 'BACKUP_FAILED' | 'WRITE_FAILED' | 'QUOTA_EXCEEDED' | 'FOLDER_TOO_LARGE'
+  | 'ALREADY_EXISTS';
 
 interface AdapterCapabilities {
   write: 'direct' | 'download' | 'memory';   // how a save is delivered
   createFolders: boolean;
+  addFiles: boolean;                          // the app can copy new user files into the vault (fs-access, memory)
   backups: boolean;
   reconnect: boolean;                         // can re-request permission on a remembered handle
 }
@@ -97,6 +99,7 @@ interface VaultAdapter {
   writeVault(text: string, expected: FileVersion | null): Promise<Result<WriteOutcome, StorageError>>;
   writeConflictCopy(text: string): Promise<Result<RelPath, StorageError>>;
   createFolders(paths: RelPath[]): Promise<Result<void, StorageError>>;   // returns UNSUPPORTED when capabilities.createFolders is false
+  addFile(path: RelPath, data: Blob): Promise<Result<FileEntry, StorageError>>; // create-only: ALREADY_EXISTS if anything is at path; UNSUPPORTED without addFiles
 }
 type FileEntry    = { path: RelPath; name: string; size: number; lastModified: number; type: string };
 type FileVersion  = { lastModified: number; size: number; sha256: string };
@@ -147,6 +150,12 @@ The UI responds to `CONFLICT` with "Reload from disk", or "Keep mine as a copy" 
 
 `save` serialises (core), calls `writeVault` with the session's current version, and updates the version on success. The session serialises its saves into a queue, so two quick edits never race each other.
 
+**D-22: Adding user files is create-only.** `session.addDocuments(files, { memberIds, category, title, mode: 'one-document' | 'separate' })`:
+1. Resolve the target folder: the category's `uploadFolder` from AppConfig, or else its first `folderAliases` entry. Create it if it's missing.
+2. For each file, `sanitizeFileName` (core), then `uniqueName` against the folder's current listing (case-insensitive), then `addFile`. If `addFile` returns `ALREADY_EXISTS` (a race), pick the next unique name and retry up to 3 times.
+3. Add the document records (with `status: linked`) and **then** save the vault.
+4. If the vault save fails after the files were written, nothing is lost: the next reconcile shows the files as Unreviewed. The kit never deletes or overwrites a user file. The original stays where it was, because the app copies it.
+
 **Testing:**
 - `FakeDirectoryHandle` is an in-memory implementation of the subset of FileSystemHandle used. It supports permissions, `createWritable` with swap-then-commit semantics, and injectable failures. `FsAccessAdapter` runs against it in Vitest.
 - One **adapter conformance suite** runs against all three adapters.
@@ -160,6 +169,8 @@ The UI responds to `CONFLICT` with "Reload from disk", or "Keep mine as a copy" 
 - **P32 Scan hygiene:** `listFiles` never returns a path inside the data folder, a junk file or a duplicate path, and every path passes `toRelPath`. Above `maxFiles` it returns `FOLDER_TOO_LARGE` rather than a partial list.
 - **P33 Permission state machine:** for any sequence of events, only the transitions listed in D-21 occur. `requestPermission` is never invoked unless the event is marked as a user gesture.
 - **P34 Failure safety:** when `BACKUP_FAILED`, `WRITE_FAILED` or `QUOTA_EXCEEDED` is injected at any step, `vault.json` still holds its previous content, and the session's `expected` version does not change.
+- **P39 Create-only:** for any sequence of `addFile` calls on any adapter with `addFiles`, an existing file's bytes and `lastModified` never change, and a successful `addFile` produces a file with exactly the given bytes.
+- **P40 Add-then-fail safety:** when a vault save fails after `addDocuments` has written files, every written file is either linked in the in-memory vault or appears as Unreviewed after the next reconcile, and none is lost.
 
 **D-6: Path safety.** `RelPath` is a branded string: forward slashes, no leading `/`, no `.` or `..` segments, NFC-normalised. It is built only through `toRelPath()`.
 
@@ -179,9 +190,15 @@ The UI responds to `CONFLICT` with "Reload from disk", or "Keep mine as a copy" 
   "documents": [
     {
       "id": "d1",
-      "path": "01 Identity/passport-olena.pdf",
-      "fingerprint": { "name": "passport-olena.pdf", "size": 182344, "lastModified": 1764496800000 },
-      "status": "linked",                  // linked | missing | unreviewed
+      "files": [                           // ordered. A document has 1..n files (D-23)
+        { "path": "01 Identity/passport-olena-front.heic", "label": "front",
+          "fingerprint": { "name": "passport-olena-front.heic", "size": 2182344, "lastModified": 1764496800000 },
+          "status": "linked" },             // linked | missing (per file)
+        { "path": "01 Identity/passport-olena-back.heic", "label": "back",
+          "fingerprint": { "name": "passport-olena-back.heic", "size": 2034511, "lastModified": 1764496800000 },
+          "status": "linked" }
+      ],
+      "reviewed": true,                    // false = created automatically from an unknown file (shown as "Unreviewed")
       "title": "Ukrainian passport",
       "category": "identity",
       "memberIds": ["m1"],
@@ -209,6 +226,8 @@ The UI responds to `CONFLICT` with "Reload from disk", or "Keep mine as a copy" 
 }
 ```
 
+**D-23: A document has one or more files.** Each file has its own path, fingerprint and status. A document's display status is derived: *missing* if all its files are missing, *partly missing* if some are, and *unreviewed* if `reviewed` is false. A file path belongs to at most one document. The core provides `mergeDocuments(target, sources)` (moves the files across, keeps the target's metadata, unions the tags, appends the notes) and `splitFile(doc, path)` (creates a new unreviewed document for that file).
+
 **D-8: Calendar dates are `YYYY-MM-DD` strings,** compared as dates with no timezone conversion. "Today" is computed once from the local clock and passed into core functions as a parameter. Core never calls `Date.now()`. This avoids the classic off-by-one-day error around midnight, DST and timezones.
 
 **D-9: Derived dates are not stored.** `deriveDates(vault)` = `vault.dates` ∪ { an expiry date for each document with `expiresOn` }. Derived IDs are deterministic (`exp:<docId>`).
@@ -221,7 +240,9 @@ PBT uses **fast-check** with Vitest. Each property below should become a require
 |---|---|---|
 | `schema` | Zod schema, `parseVault(text) → Result<Vault, VaultError>`, `serializeVault(v) → string` | P1: `parseVault(serializeVault(v))` deep-equals `v` for any valid `v`. P2: `parseVault` never throws on arbitrary strings or JSON. P3: `serializeVault` output is byte-stable (serialising twice gives the same string). |
 | `migrations` | `migrate(unknownVersion) → latest` | P4: for any generated v0 or v1 document, the result passes the latest schema, and migration is idempotent. |
-| `reconcile` | `reconcile(vault, files) → { vault, report }` | P5 **No metadata loss**: every document ID in the input is in the output. P6 **Coverage**: every file maps to exactly one document. P7 **Idempotent**: reconcile(reconcile(x)) = reconcile(x). P8 **Rename tracking**: a file moved to a new path with the same fingerprint keeps its ID and metadata. P9: a document whose file is absent becomes `missing` and is never deleted. |
+| `reconcile` | `reconcile(vault, files) → { vault, report }` | P5 **No metadata loss**: every document ID in the input is in the output. P6 **Coverage**: every file on disk belongs to exactly one document file entry, and no path appears in two documents. P7 **Idempotent**: reconcile(reconcile(x)) = reconcile(x). P8 **Rename tracking**: a file moved to a new path with the same fingerprint keeps its document, position and label. P9: a file that is absent becomes `missing`, and is never removed from its document. |
+| `documents` | `mergeDocuments`, `splitFile`, `documentStatus` | P35: merge and split never lose or duplicate a file (the multiset of file paths is unchanged), and never drop the target's metadata. |
+| `files` | `classifyFile(name, firstBytes) → 'pdf' \| 'image' \| 'heic' \| 'text' \| 'other'`, `sanitizeFileName`, `uniqueName` | P36: `sanitizeFileName` output is non-empty, idempotent, keeps the extension, is ≤ 255 UTF-8 bytes, and is valid on Windows, macOS and Linux (no `<>:"/\\\|?*` or control characters, no trailing dot or space, no reserved names like `CON` or `NUL`). P37: `uniqueName(name, existing)` is never in `existing`, comparing case-insensitively after NFC, and is deterministic. P38: `classifyFile` never throws, is deterministic, and recognises HEIC by its signature (`ftypheic`, `ftypheix`, `ftypmif1`, `ftypmsf1`) even when the extension is wrong. |
 | `paths` | `toRelPath`, category inference from top-level folder | P10: output never contains `..`, a leading `/` or a backslash. P11: inference is deterministic, and unknown folders map to `uncategorised`. |
 | `dates` | `deriveDates`, `statusOf(date, today, leadDays)`, `upcoming(…)`, sorting | P12 **Monotonic**: as `today` advances, status only moves along upcoming → due-soon → overdue (`done` is fixed). P13: sort is total and stable, with ties broken by ID. P14: ISO date arithmetic matches a reference implementation over the years 1900–2100, including 29 Feb. |
 | `recurrence` | `nextOccurrence(date, rule, today)` | P15: the result is ≥ today and is congruent with the rule. P16: month-end clamping (31 Jan + 1 month = 28 or 29 Feb) never skips a period. |
@@ -242,7 +263,7 @@ The **submission is the template**. OpenImmi and Glovebox are evidence that it w
 | Optional **news module**: pure normalise, filter and merge, `createNewsWorker()` | `skeleton-key/news` | GOV.UK sources config | not enabled (`news: null`) |
 | Domain | `apps/*/src/config.ts` | person and pet member types, immigration categories, pet travel date kinds, folder template | vehicle and property member types, MOT, insurance, tax and service kinds, annual recurrence |
 | Look | `apps/*/src/theme.css` | calm, document-like theme | its own theme |
-| Demo | `apps/*/public/demo-vault/` | a family of three and a dog | a car and a flat |
+| Demo | `apps/*/public/demo-vault/` | a family of three and a dog, including one two-page HEIC document (passport front and back) and one scanned PDF | a car and a flat |
 
 **D-13: Domain-free foundation.** `packages/skeleton-key` contains **no domain vocabulary**. A test (`foundation.test.ts`) fails if the kit source contains any word from a denylist: `passport`, `visa`, `immigration`, `pet`, `rabies`, `vehicle`, `MOT`, `boiler` and so on. Domain words appear only in app configs and locale files.
 
@@ -268,7 +289,7 @@ interface AppConfig {
     id: string; label: MessageKey; plural: MessageKey; icon: string;
     fields: FieldDef[];                         // e.g. species and microchip for pet, registration for vehicle
   }[];
-  categories: { id: string; label: MessageKey; folderAliases: string[]; icon: string; memberTypes?: string[] }[]; // memberTypes limits where a category is offered
+  categories: { id: string; label: MessageKey; folderAliases: string[]; uploadFolder?: string; icon: string; memberTypes?: string[] }[]; // memberTypes limits where a category is offered. uploadFolder defaults to folderAliases[0] (D-22)
   dateKinds: { id: string; label: MessageKey; defaultLeadDays: number; recurringByDefault?: boolean; memberTypes?: string[] }[];
   documentFields: FieldDef[];                   // extra document fields, e.g. document number
   dataDir: `_${string}`;                         // D-20: '_openimmi' | '_glovebox'
@@ -326,7 +347,13 @@ The news functions are pure and tested with PBT:
 
 - **Stack:** React with TypeScript (strict), Vite, Tailwind CSS v4, Radix or shadcn primitives (accessible dialogs, menus and comboboxes), React Router (hash routes are fine), and a tiny custom i18n layer with typed keys. No i18n framework is needed.
 - **Screens:** Welcome/Onboarding (capability check, privacy summary, "Open folder", "Try demo") → Dashboard → Library (tree, list and detail panel with preview) → Timeline → Members (people and pets) → Settings (language, news country, lead times, discreet titles, export and import, forget folder) → Privacy panel. The **public welcome page** works without a vault and shows the news panel, the privacy promise, "Open folder" and "Try demo".
-- **Preview:** PDFs use `<iframe src=blobURL>` (the browser's built-in viewer, so no pdf.js). Images use `<img>`. Text uses `<pre>`. Blob URLs are revoked when the preview closes.
+- **Preview pipeline (D-24),** in `skeleton-key/ui/preview`. It is chosen by `classifyFile`, and pages through all of a document's files.
+  - PDFs use `<iframe src=blobURL>` (the browser's built-in viewer, so no pdf.js, which also handles password prompts). Images use `<img>`, and browsers apply EXIF orientation by default. Text uses `<pre>` with the first 1 MB only. Everything else shows an icon, the file details and "Open / save a copy".
+  - **HEIC:** first check whether the browser decodes HEIC natively (Safari) by test-decoding a tiny bundled HEIC sample once. If it doesn't, lazy-load a **self-hosted WebAssembly build of libheif** in a Web Worker. Decode to a JPEG or PNG blob in memory, downscaled to at most 2560 px. Cache up to 20 previews per session (LRU) and never write them to disk. Show a spinner while decoding, because a 12 MP photo takes a second or two.
+  - The decoder is about 1–2 MB and is loaded only when the first HEIC preview is needed. The PWA caches it for offline use.
+  - **Licence:** libheif is LGPL-3.0. Ship the decoder as a separate, unmodified, replaceable file with its licence notice in `THIRD_PARTY_LICENSES.md`. Kiro must confirm the exact package (for example `libheif-js`), its licence and its version before adding it.
+  - Blob URLs are revoked when the preview closes.
+- **Add documents (D-22):** a drop zone covering the whole Library, plus an "Add documents" button (`<input type=file multiple>`). A dialog then collects member, category, title and "one document / separate documents". It appears only when `capabilities.addFiles` is true; otherwise an explanation is shown.
 - **Accessibility:** keyboard navigable, visible focus, WCAG AA contrast in both themes, and status shown as text and icon as well as colour.
 - **Sensitive display:** document numbers are masked (`FX••••56`) with click to reveal. File names are never written to the console, and errors are logged as codes only.
 
@@ -360,6 +387,8 @@ skeleton-key/                  (public GitHub repo, MIT LICENSE. The repo name i
 | Server or host reads documents | Never transmitted (D-1). CSP `connect-src 'self'` | — |
 | News service learns who reads what | The service has no user data. Responses depend only on the country, and are cached and identical for everyone. `/api/where` is used only until the user chooses, and is never logged. Worker observability is off | — |
 | Malicious markup in feed content | Summaries become plain text on the server. The UI renders text only. URL host allowlist (P24, P27) | — |
+| Malicious or malformed user files (for example a crafted HEIC) | Decoded in a Web Worker inside the WebAssembly sandbox, never executed. PDFs are rendered by the browser's own viewer | Keep the decoder updated |
+| The app damaging the user's files | The kit has no delete or overwrite API for user files. `addFile` is create-only (D-22, P39) | — |
 | Third-party script exfiltration | No third-party scripts, fonts or CDNs. CSP `script-src 'self'`. Dependencies reviewed by hook | SRI and reproducible builds |
 | Supply-chain compromise of our static bundle | Open source, CI builds from a tagged commit | Signed releases |
 | Someone else with access to the device or drive account | Documented: rely on OS disk encryption and account 2FA | Optional passphrase encryption of `vault.json` |
@@ -369,9 +398,9 @@ skeleton-key/                  (public GitHub repo, MIT LICENSE. The repo name i
 
 ## 10. Spec breakdown for Kiro (one spec per feature, in this order)
 
-1. **`skeleton-key-core`**: §4, §5 and D-13/D-14 (the domain-free and import-boundary checks start here). Pure TS and PBT. No UI. *Largest test value, cheapest credits.*
-2. **`vault-storage`**: §3 (D-5, D-18 to D-21): the adapter contract, the three adapters, scanning rules, backups and conflicts, capability detection, the handle store, the permission state machine and VaultSession. Includes P28–P34 with FakeDirectoryHandle and the conformance suite, plus the manual browser checklist.
-3. **`openimmi-app`**: §6 (OpenImmi config with person and pet member types), §7 UI, i18n en/uk, the privacy panel with network monitor, PWA, `_headers`, Cloudflare deploy, demo vault.
+1. **`skeleton-key-core`**: §4 (including D-23 multi-file documents), §5 (P1–P23, P35–P38: documents and files modules) and D-13/D-14 (the domain-free and import-boundary checks start here). Pure TS and PBT. No UI. *Largest test value, cheapest credits.*
+2. **`vault-storage`**: §3 (D-5, D-18 to D-22): the adapter contract including create-only `addFile`, `addDocuments`, the three adapters, scanning rules, backups and conflicts, capability detection, the handle store, the permission state machine and VaultSession. Includes P28–P34, P39 and P40 with FakeDirectoryHandle and the conformance suite, plus the manual browser checklist.
+3. **`openimmi-app`**: §6 (OpenImmi config with person and pet member types), §7 UI including the preview pipeline with the HEIC decoder (D-24) and the add-documents flow, i18n en/uk, the privacy panel with network monitor, PWA, `_headers`, Cloudflare deploy, demo vault.
 4. **`news-feed`**: §6a, built as a kit module (`skeleton-key/news`) and enabled by OpenImmi. Pure normalise, filter and merge with PBT (P24–P27), the Worker cron and KV, `/api/news` and `/api/where`, the welcome-page and dashboard panels, country picker, and privacy panel text. Use a recorded Atom fixture in tests, never live GOV.UK.
 5. **`glovebox-app-and-starter`**: the second AppConfig (vehicles and property), theme, demo vault and deploy, plus `templates/starter`, `pnpm create-app`, `pnpm foundation:stats`, `docs/foundation.md` and the README foundation section (D-16).
-6. *(stretch)* origin-country (UA) news sources, local PDF text date suggestions, `npx` local runner, Playwright e2e.
+6. *(stretch)* origin-country (UA) news sources, PDF thumbnails (self-hosted pdf.js), `npx` local runner, Playwright e2e.
