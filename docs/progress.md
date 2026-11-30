@@ -28,3 +28,6 @@
 
 ## Live URLs
 - None yet.
+
+## Spec 3a `skeleton-key-ui`
+- 1.1 done: dependencies pinned (react 19.3.1, Radix, lucide-react, Source Sans 3, jsdom, testing-library, Tailwind v4, jsx-a11y, react-hooks), `./ui` and `./i18n` exports with empty entries, `react-jsx`, Vitest `node` and `dom` (jsdom) projects, ESLint clock and a11y rules, `THIRD_PARTY_LICENSES.md`. 452 tests, lint and typecheck pass.

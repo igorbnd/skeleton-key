@@ -145,3 +145,7 @@ Gaps and decisions (most important first):
 10. **Demo vault belongs to the app (spec 3b).** *Decision:* spec 3a tests use `MemoryAdapter.fromFiles` fixtures; "Try demo" reads `config.demoVault`.
 11. **Boundaries.** *Decision:* no "you must" wording in kit strings; the disclaimer footer takes the app name from config; official notes render as quote, link and "check the official guidance".
 12. **Visual loop and CSP.** Browser MCP screenshots need a dev harness. *Decision:* a minimal test config in the kit's dev harness (not an `apps/` folder) drives checks until spec 3b. `style-src 'self'` forbids inline styles, so theming uses CSS variables in stylesheets only.
+
+## 2026-12 Spec 3a `skeleton-key-ui`: requirements drafted
+- **Kiro feature:** spec (requirements-first). 27 requirements, properties ui-P41 to ui-P59, applying planning-pass items 1 to 12.
+- **Decisions:** see "Deviations from planning" in `.kiro/specs/skeleton-key-ui/requirements.md` (new entry points `./ui` and `./i18n`, recurring mark-done advances the date, ICS uid and product id derived from `config.id`, harness under `packages/skeleton-key/harness/`, HEIC last in task order).

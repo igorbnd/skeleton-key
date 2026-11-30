@@ -1,4 +1,6 @@
 import tseslint from 'typescript-eslint';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
   { ignores: ['**/dist/**', '**/node_modules/**', '**/.wrangler/**', 'planning/**'] },
@@ -15,7 +17,29 @@ export default tseslint.config(
     },
   },
   {
+    // Accessibility and hooks rules for kit UI code.
+    files: ['packages/skeleton-key/{src,harness}/**/*.tsx'],
+    plugins: { 'jsx-a11y': jsxA11y, 'react-hooks': reactHooks },
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+    },
+  },
+  {
+    // Core takes `today` as a parameter. The UI reads the system clock in exactly one place: src/ui/clock.ts.
+    files: ['packages/skeleton-key/src/ui/**/*.{ts,tsx}'],
+    ignores: ['packages/skeleton-key/src/ui/clock.ts'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'Read the clock only through src/ui/clock.ts.' },
+        { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: 'Read the clock only through src/ui/clock.ts.' },
+      ],
+    },
+  },
+  {
     // D-14: apps import only public entry points of the kit, and never each other.
+    // Public entry points: core, storage, platform, ui, i18n (and news later). `@skeleton-key/kit/ui` and `/i18n` are one segment, so the deep-path pattern below allows them.
     files: ['apps/*/src/**/*.{ts,tsx}', 'apps/*/worker/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', {

@@ -1,10 +1,29 @@
 import { defineConfig } from 'vitest/config';
 
+const shared = { testTimeout: 60_000, setupFiles: ['./vitest.setup.ts'] };
+
 export default defineConfig({
   test: {
-    include: ['packages/*/{src,test}/**/*.test.ts', 'apps/*/{src,test}/**/*.test.ts', 'scripts/**/*.test.ts'],
-    environment: 'node',
-    testTimeout: 60_000,
-    setupFiles: ['./vitest.setup.ts'],
+    projects: [
+      {
+        extends: false,
+        test: {
+          ...shared,
+          name: 'node',
+          environment: 'node',
+          include: ['packages/*/{src,test}/**/*.test.ts', 'apps/*/{src,test}/**/*.test.ts', 'scripts/**/*.test.ts'],
+        },
+      },
+      {
+        // DOM smoke tests (`*.test.tsx`) run under jsdom. JSX uses tsconfig's `react-jsx`.
+        extends: false,
+        test: {
+          ...shared,
+          name: 'dom',
+          environment: 'jsdom',
+          include: ['packages/*/{src,test}/**/*.test.tsx', 'apps/*/{src,test}/**/*.test.tsx'],
+        },
+      },
+    ],
   },
 });

@@ -1,0 +1,563 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add dependencies, entry points and tooling config": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072839850
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072853625
+      }
+    ],
+    "1.2 Add the shared error-code exports": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840035
+      }
+    ],
+    "1.3 Add shared fixtures and arbitraries": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840158
+      }
+    ],
+    "1.4 Create the dev harness skeleton with the architecture CSP": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840295
+      }
+    ],
+    "2.1 Implement the i18n engine": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840402
+      }
+    ],
+    "2.2 Write property test for plural selection": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840517
+      }
+    ],
+    "2.3 Write property test for interpolation": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840630
+      }
+    ],
+    "2.4 Create the kit catalogues and the completeness test": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840776
+      }
+    ],
+    "3.1 Implement the clock and date formatting": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072840900
+      }
+    ],
+    "3.2 Write property test for date formatting": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841011
+      }
+    ],
+    "3.3 Implement number masking": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841111
+      }
+    ],
+    "3.4 Write property test for masking": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841236
+      }
+    ],
+    "3.5 Implement the hash route codec": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841333
+      }
+    ],
+    "3.6 Write property test for the route codec": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841430
+      }
+    ],
+    "3.7 Implement design tokens, theme application and contrast helpers": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841534
+      }
+    ],
+    "3.8 Write property test for status contrast": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841652
+      }
+    ],
+    "3.9 Implement the icon registry": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841797
+      }
+    ],
+    "4.1 Implement the dashboard model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072841908
+      }
+    ],
+    "4.2 Write property test for the dashboard model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842014
+      }
+    ],
+    "4.3 Implement the timeline model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842116
+      }
+    ],
+    "4.4 Write property test for the timeline model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842263
+      }
+    ],
+    "4.5 Implement the library model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842367
+      }
+    ],
+    "4.6 Write property test for the library model": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842478
+      }
+    ],
+    "4.7 Implement the session view-state mapper": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842584
+      }
+    ],
+    "4.8 Write property test for the session view-state mapper": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842743
+      }
+    ],
+    "4.9 Implement category intersection and the add plan": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842860
+      }
+    ],
+    "4.10 Write property tests for category intersection and the add plan": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072842949
+      }
+    ],
+    "4.11 Implement mark-done": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843050
+      }
+    ],
+    "4.12 Write property test for mark-done": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843200
+      }
+    ],
+    "4.13 Implement member removal": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843296
+      }
+    ],
+    "4.14 Write property test for member removal": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843409
+      }
+    ],
+    "4.15 Implement the export and import helpers": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843498
+      }
+    ],
+    "4.16 Write property test for export and import": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843632
+      }
+    ],
+    "4.17 Implement the network monitor in platform": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843747
+      }
+    ],
+    "4.18 Write property test for origin grouping": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843850
+      }
+    ],
+    "5. Checkpoint: pure layer complete": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072843963
+      }
+    ],
+    "6.1 Implement the session provider": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844096
+      }
+    ],
+    "6.2 Implement SkeletonKeyApp, the shell and shared primitives": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844203
+      }
+    ],
+    "6.3 Add the DOM test setup and shell smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844311
+      }
+    ],
+    "7.1 Implement the Welcome screen": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844396
+      }
+    ],
+    "7.2 Implement session state screens, banners and the conflict dialog": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844543
+      }
+    ],
+    "7.3 Add smoke tests for Welcome and session states": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844629
+      }
+    ],
+    "8.1 Implement the Dashboard screen": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844728
+      }
+    ],
+    "8.2 Add Dashboard smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844814
+      }
+    ],
+    "9.1 Implement the Library tree, list, search and filters": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072844917
+      }
+    ],
+    "9.2 Implement the document detail panel and form": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845014
+      }
+    ],
+    "9.3 Implement merge and split": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845113
+      }
+    ],
+    "9.4 Add Library smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845251
+      }
+    ],
+    "10.1 Implement the Timeline screen": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845365
+      }
+    ],
+    "10.2 Implement the date form and mark-done wiring": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845464
+      }
+    ],
+    "10.3 Add Timeline and date form smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845575
+      }
+    ],
+    "11.1 Implement the Members screen and form": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845696
+      }
+    ],
+    "11.2 Add Members smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845802
+      }
+    ],
+    "12.1 Implement language, theme, lead times and calendar export": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072845899
+      }
+    ],
+    "12.2 Implement vault export, import and forget": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846063
+      }
+    ],
+    "12.3 Add Settings smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846165
+      }
+    ],
+    "13.1 Implement the Privacy panel with the live monitor": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846261
+      }
+    ],
+    "13.2 Add Privacy panel smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846367
+      }
+    ],
+    "14. Checkpoint: screens complete": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846467
+      }
+    ],
+    "15.1 Implement the Drop_Zone, Add dialog and explanation": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846568
+      }
+    ],
+    "15.2 Add smoke tests for adding documents": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846680
+      }
+    ],
+    "16.1 Implement pure preview helpers": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846784
+      }
+    ],
+    "16.2 Write property test for UTF-8 truncation": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072846910
+      }
+    ],
+    "16.3 Write property test for the pager": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847012
+      }
+    ],
+    "16.4 Implement the preview components": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847114
+      }
+    ],
+    "16.5 Add preview smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847216
+      }
+    ],
+    "17.1 Implement downscale and the preview cache": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847329
+      }
+    ],
+    "17.2 Write property test for downscale": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847432
+      }
+    ],
+    "17.3 Write property test for the preview cache": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847582
+      }
+    ],
+    "17.4 Add the decoder, native check and HEIC rendering": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847698
+      }
+    ],
+    "17.5 Add HEIC smoke tests": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847796
+      }
+    ],
+    "18. Checkpoint: preview and add flows complete": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072847894
+      }
+    ],
+    "19.1 Extend the foundation and UI guards": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848009
+      }
+    ],
+    "19.2 Add the two-config mount test": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848095
+      }
+    ],
+    "19.3 Final visual and CSP pass over all routes": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848206
+      }
+    ],
+    "20.1 Run the full verification": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848315
+      }
+    ],
+    "20.2 Run the privacy-auditor on the spec's diff": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848412
+      }
+    ],
+    "20.3 Update steering for new conventions": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848515
+      }
+    ],
+    "20.4 Update the usage log and progress": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796072848680
+      }
+    ]
+  }
+}
