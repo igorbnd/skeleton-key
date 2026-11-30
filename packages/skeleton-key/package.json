@@ -15,8 +15,9 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p playground/tsconfig.json",
-    "playground": "vite --config playground/vite.config.ts"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p playground/tsconfig.json && tsc --noEmit -p harness/tsconfig.json",
+    "playground": "vite --config playground/vite.config.ts",
+    "harness": "vite --config harness/vite.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "5.3.1",
