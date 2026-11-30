@@ -443,3 +443,31 @@ export function arbVaultWithConfig(opts: VaultOptions = {}): fc.Arbitrary<VaultW
       return { config, vault: { ...v, app: config.id, members, documents, dates } };
     });
 }
+
+/** Resource-timing-like entries: URLs from a small origin x path x query set, plus malformed strings. */
+export const resourceOrigins = [
+  'https://app.example',
+  'http://localhost:5173',
+  'https://other.example',
+  'https://cdn.example:8443',
+] as const;
+export const arbResourceEntries: fc.Arbitrary<{ name: string; initiatorType: string }[]> = fc.array(
+  fc.record({
+    name: fc.oneof(
+      {
+        weight: 8,
+        arbitrary: fc
+          .tuple(
+            fc.constantFrom(...resourceOrigins),
+            fc.constantFrom('', '/', '/a.js', '/api/news', '/x/y/z.png'),
+            fc.constantFrom('', '?q=1', '?a=b&c=d'),
+            fc.constantFrom('', '#frag', '#a/b'),
+          )
+          .map(([o, p, q, h]) => `${o}${p}${q}${h}`),
+      },
+      { weight: 2, arbitrary: fc.constantFrom('', 'not a url', '/relative/path', '://x', 'http://', 'a b c') },
+    ),
+    initiatorType: fc.constantFrom('script', 'img', 'fetch', 'link', 'css', ''),
+  }),
+  { maxLength: 40 },
+);
