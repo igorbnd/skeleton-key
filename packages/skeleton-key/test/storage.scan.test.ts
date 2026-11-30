@@ -34,7 +34,7 @@ describe('scan: isJunkName', () => {
     expect(isJunkName(name)).toBe(true);
   });
 
-  it.each(['passport.pdf', 'thumbs.db.pdf', 'my~$file.txt', 'gdoc', 'notes.crswap.txt'])(
+  it.each(['report.pdf', 'thumbs.db.pdf', 'my~$file.txt', 'gdoc', 'notes.crswap.txt'])(
     'keeps %s',
     (name) => {
       expect(isJunkName(name)).toBe(false);
