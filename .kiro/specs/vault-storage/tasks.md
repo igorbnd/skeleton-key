@@ -209,7 +209,7 @@ Conventions:
 - [x] 12. Checkpoint: spec complete before wrap-up
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Spec wrap-up
+- [x] 13. Spec wrap-up
   - [x] 13.1 Run the full verification
     - Run the full suite with `FC_NUM_RUNS=1000 pnpm test`, then `pnpm lint`, `pnpm typecheck` and the foundation guard; confirm all ten properties run 100 runs by default and 1000 with the variable set
     - Fix failures; for each property failure record the shrunk counterexample, the decision and the fix under "PBT findings" in `docs/kiro-usage-log.md`
@@ -218,7 +218,7 @@ Conventions:
     - Review `src/storage`, `src/platform`, the playground and `package.json`/lockfile changes against `privacy.md`, `storage.md` and the threat model (architecture §9): no network calls apart from the injected same-origin fetch, no logging, IndexedDB holds only handle and preferences, no delete or overwrite of user files, `fake-indexeddb` is dev-only
     - Fix every violation it reports and record the result in the usage log
     - _Requirements: 1.4, 1.6, 1.8, 2.10, 11.3_
-  - [-] 13.3 Update steering, usage log and progress, then push
+  - [x] 13.3 Update steering, usage log and progress, then push
     - Update `.kiro/steering/tech.md` and `structure.md` for the new modules, test naming (`storage-P<n>`), `test/support/` and the playground script
     - Append a dated entry to `docs/kiro-usage-log.md` (features used, decisions and deviations, PBT findings, surprises); update `docs/progress.md`
     - Run the planning pass for the next spec (`skeleton-key-ui`), log it, commit as `vault-storage: 13.3 wrap-up`, push, and give the human the next-spec prompt from `planning/00-START-HERE.md` §2
