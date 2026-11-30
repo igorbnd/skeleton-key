@@ -162,3 +162,6 @@ Gaps and decisions (most important first):
 ## skeleton-key-ui 4.4 (ui-P42 timeline)
 - **Kiro features:** spec task, property-based testing. Test: `packages/skeleton-key/test/ui.timeline.property.test.ts` (arbitrary: `arbVaultWithConfig` plus `today`, `showDone` and an optional member filter, including an id that names no member).
 - **PBT findings:** no counterexample against `buildTimelineModel`. Passes at the default numRuns.
+## skeleton-key-ui 4.12 (ui-P51 mark-done)
+- **Kiro features:** spec task, property-based testing. Test: `packages/skeleton-key/test/ui.mark-done.property.test.ts`.
+- **PBT findings:** counterexample `date 1970-01-01, recurrence every 1 month, today 1970-01-01`. Core `nextOccurrence` returns the anchor when anchor >= today, so `markDone` returned the same date and "mark done" did nothing. Decision (code is wrong, property kept as written: result strictly later than the previous date): `markDone` now calls `nextOccurrence` with `max(today, entry.date + 1 day)`. Passes at the default numRuns and at FC_NUM_RUNS=1000.
