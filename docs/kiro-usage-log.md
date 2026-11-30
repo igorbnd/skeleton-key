@@ -108,3 +108,6 @@ Gaps and decisions (most important first):
   - 8.11 defines `arbAddDocumentsCall` locally in the test file instead of in `test/arbitraries.ts`.
   - 8.1 added `readonly dataDir` to `VaultAdapter`, needed for the config `dataDir` check.
   - `preserveLastSaved` does one extra `readVault` in `reload` and `resolveConflict` to learn the hash on disk.
+## 2026-11-30 vault-storage 13.1 (full verification)
+- **Result:** 51 test files, 451 tests pass at `FC_NUM_RUNS=1000` (about 39 s) and at the default (100 runs, about 4 s). `pnpm lint` and `pnpm typecheck` (kit plus playground) are clean. The foundation guard (`foundation.test.ts`) is part of the suite and passes. `numRuns` in `test/arbitraries.ts` reads `FC_NUM_RUNS` with a default of 100.
+- **PBT findings:** no new counterexamples. The three earlier findings stand: P39 `FsAccessAdapter.addFile` race, the P29 property fix, and the 8.6 `addDocuments` queue race.
