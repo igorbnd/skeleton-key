@@ -22,7 +22,7 @@ describe('ui-P59 pager: index stays in range and tracks a changing file count', 
           expect(index).toBeLessThanOrEqual(count - 1);
         }
       }),
-      { numRuns: numRuns() },
+      { numRuns },
     );
   });
   it('returns 0 when there are no files', () => {
