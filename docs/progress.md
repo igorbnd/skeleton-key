@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 2 `vault-storage`, tasks 1-9 done (session checkpoint passed). Spec 1 `skeleton-key-core` complete. 384 tests green at 1000 runs; lint and typecheck clean.
+**Phase:** Spec 2 `vault-storage` complete. Spec 1 `skeleton-key-core` complete. Next: spec 3a `skeleton-key-ui`. 451 tests green at 1000 runs; lint and typecheck clean.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -18,13 +18,13 @@
 - Task 10 done (platform module, P33). 11.1 done.
 - 11.2 done: dev-only playground in `packages/skeleton-key/playground/` (`pnpm --filter @skeleton-key/kit playground`). `vite` added as kit devDependency (already in the tree through vitest). `files: ["src"]` added, no `build` script. Guard tests in `test/foundation.test.ts`. 451 tests, lint, typecheck pass.
 - Task 12 (checkpoint: spec complete) done: 451 tests in 51 files pass at `FC_NUM_RUNS=1000`; lint and typecheck clean; storage-P28 to P34, P39, P40 all present and passing.
-- Next: 13 (wrap-up: full verification log, privacy-auditor, steering, push).
+- Task 13 done: full verification (13.1), privacy-auditor checklist with no violations (13.2), steering, usage log and progress (13.3). Push pending (see Blockers).
 
 ## Next
-- New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
+- New Spec-agent chat for `skeleton-key-ui` (spec 3a). The planning pass is in `docs/kiro-usage-log.md`.
 
 ## Blockers
-- None. MCP servers may need enabling in Kiro's MCP panel on first use.
+- `git push` of the vault-storage commits was blocked by the permission layer; the human runs `git push`. MCP servers may need enabling in Kiro's MCP panel on first use.
 
 ## Live URLs
 - None yet.

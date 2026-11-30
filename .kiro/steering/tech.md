@@ -15,9 +15,11 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - Build: `pnpm build`
 - Deploy: `pnpm --filter openimmi deploy` (`wrangler deploy`)
 - CI-strength properties: `FC_NUM_RUNS=1000 pnpm test`
+- Storage playground (dev only): `pnpm --filter @skeleton-key/kit playground`
 
 ## Property-based testing conventions
 - Name tests by property ID: `P5 reconcile: no metadata loss`. Where numbers collide across specs, prefix the spec (`core-P13 reconcile: no metadata loss`); the mapping lives in the spec's design.md.
+- Storage and platform properties use `storage-P<n> <module>: <property>`. Shared test stubs (`stubHasher`, `fixedClock`, `counterIds`, `testConfig`) and `FakeDirectoryHandle` live in `packages/skeleton-key/test/support/`. Tests never touch the clock, random ids or the network.
 - Shared arbitraries live in `packages/skeleton-key/test/arbitraries.ts`.
 - `numRuns`: 100 locally, 1000 in CI and at spec end (read from `FC_NUM_RUNS`).
 - When a property fails: record the shrunk counterexample, decide whether code or property is wrong, fix, log under "PBT findings". Never weaken a property without saying why.
