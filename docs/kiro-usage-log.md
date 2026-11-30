@@ -156,3 +156,6 @@ Gaps and decisions (most important first):
 
 ### PBT findings: skeleton-key-ui task 3.2 (ui-P55)
 - First run failed on `["1970-01-01","uk"]`: `format()` emitted a plain space before `р.` while `formatToParts()` joined with U+202F. This is an ICU whitespace difference, not a wrong day. The property was wrong in comparing exact text, so the test now normalises whitespace before comparing. The year, month and day assertions are unchanged. Passes at `FC_NUM_RUNS=1000`.
+
+## skeleton-key-ui 4.2 (ui-P41 dashboard)
+- **PBT findings:** no counterexamples against the implementation. Requirement 9.3 mismatch: it says `next` contains no date later than a left-out not-done date. `buildDashboardModel` uses `upcoming`, which drops dates before `today`, so an overdue not-done date is left out while later dates are listed. The property is stated over not-done dates on or after `today`, and a unit test pins the overdue case. Suggested requirement wording: "...no date later than a not-done date that is today or later and left out of the list." No code change made.
