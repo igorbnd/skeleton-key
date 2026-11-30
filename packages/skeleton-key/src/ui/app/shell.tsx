@@ -5,8 +5,10 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
+import { applyColorScheme, COLOR_SCHEME_PREF, LOCALE_PREF, parseColorScheme } from '../forms/settings';
 import { Dashboard } from '../screens/dashboard/dashboard';
 import { Library } from '../screens/library/library';
+import { Settings as SettingsScreen } from '../screens/settings/settings';
 import { Members } from '../screens/members/members';
 import { Timeline } from '../screens/timeline/timeline';
 import { Welcome } from '../screens/welcome/welcome';
@@ -46,8 +48,8 @@ const HEADING_KEY: Record<Screen, MessageKey> = {
 };
 
 export function Shell({ config }: { config: AppConfig }): ReactNode {
-  const { t } = useI18n();
-  const { session, permissionState, mode, lastError, rememberedName, capabilityReport } = useSession();
+  const { t, setLocale, availableLocales } = useI18n();
+  const { getPreference, session, permissionState, mode, lastError, rememberedName, capabilityReport } = useSession();
   const { route, navigate } = useHashRoute();
   // The demo leaves permissionState at idle, so an open session is what counts as open.
   const isOpen = session !== null;
@@ -81,6 +83,28 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
     if (!isOpen && wasOpen.current && route.screen !== 'welcome') navigate({ screen: 'welcome' });
     wasOpen.current = isOpen;
   }, [isOpen, screen, route.screen, navigate]);
+
+  // Stored preferences: colour scheme and, before a vault opens, the language (Req 19.1).
+  useEffect(() => {
+    let live = true;
+    void getPreference(COLOR_SCHEME_PREF).then((v) => {
+      if (live) applyColorScheme(document.documentElement, parseColorScheme(v));
+    });
+    void getPreference(LOCALE_PREF).then((v) => {
+      if (live && v !== null && availableLocales.includes(v)) setLocale(v);
+    });
+    return () => {
+      live = false;
+    };
+    // Once per mount: later choices are applied by the Settings screen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // A vault's own language wins while it is open.
+  const vaultLocale = session?.vault.settings.locale;
+  useEffect(() => {
+    if (vaultLocale !== undefined && availableLocales.includes(vaultLocale)) setLocale(vaultLocale);
+  }, [session, vaultLocale, availableLocales, setLocale]);
 
   useEffect(() => {
     document.title = config.name;
@@ -131,6 +155,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {screen === 'library' && isOpen && !replaceRoute ? <Library config={config} /> : null}
         {screen === 'timeline' && isOpen && !replaceRoute ? <Timeline config={config} /> : null}
         {screen === 'members' && isOpen && !replaceRoute ? <Members config={config} /> : null}
+        {screen === 'settings' && !replaceRoute ? <SettingsScreen config={config} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>

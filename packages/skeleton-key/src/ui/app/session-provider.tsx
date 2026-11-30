@@ -71,6 +71,10 @@ export interface SessionProviderValue {
   /** Call from a click, key or drop handler only. */
   reconnect(gesture: true): Promise<void>;
   forgetFolder(): Promise<void>;
+  /** Preferences live in the Handle_Store only (Req 19.1). Null when unavailable. */
+  getPreference(key: string): Promise<string | null>;
+  /** Resolves false when the browser keeps no preferences (no IndexedDB). */
+  setPreference(key: string, value: string): Promise<boolean>;
   save(next: Vault): Promise<SessionResult<void>>;
   reload(): Promise<SessionResult<void>>;
   resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
@@ -407,6 +411,23 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     setRevision((n) => n + 1);
   }, [store, config.id, attach, makeController]);
 
+  const getPreference = useCallback(
+    async (key: string): Promise<string | null> => {
+      if (!store) return null;
+      const r = await store.getPreference(config.id, key);
+      return r.ok && typeof r.value === 'string' ? r.value : null;
+    },
+    [store, config.id],
+  );
+  const setPreference = useCallback(
+    async (key: string, value: string): Promise<boolean> => {
+      if (!store) return false;
+      const r = await store.setPreference(config.id, key, value);
+      return r.ok;
+    },
+    [store, config.id],
+  );
+
   /** Records the outcome and forwards PERMISSION_* to the reducer. The session is kept (Req 6.8). */
   const settle = useCallback(async <T,>(p: Promise<SessionResult<T>>): Promise<SessionResult<T>> => {
     const res = await p;
@@ -487,6 +508,8 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       openFolder,
       reconnect,
       forgetFolder,
+      getPreference,
+      setPreference,
       save,
       reload,
       resolveConflict,
@@ -498,7 +521,7 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     }),
     [
       capabilityReport, mode, permissionState, session, revision, lastError, rememberedName, clock, env,
-      openDemo, openFolder, reconnect, forgetFolder, save, reload, resolveConflict, retrySave, dismissError,
+      openDemo, openFolder, reconnect, forgetFolder, getPreference, setPreference, save, reload, resolveConflict, retrySave, dismissError,
       downloadedNotice, createFolders, addDocuments,
     ],
   );
