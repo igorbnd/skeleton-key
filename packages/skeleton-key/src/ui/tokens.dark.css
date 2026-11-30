@@ -19,6 +19,14 @@
     --sk-color-status-done-fg: #8fcb9b;
     --sk-color-status-done-bg: #15291a;
 
+    --sk-color-member-amber: #e0a63c;
+    --sk-color-member-teal: #4fc3c3;
+    --sk-color-member-rose: #f08098;
+    --sk-color-member-blue: #7da7ea;
+    --sk-color-member-green: #79c58a;
+    --sk-color-member-violet: #a98ae6;
+    --sk-color-member-slate: #98a4b3;
+
     --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
 
     color-scheme: dark;
@@ -44,6 +52,14 @@
   --sk-color-status-upcoming-bg: #14263a;
   --sk-color-status-done-fg: #8fcb9b;
   --sk-color-status-done-bg: #15291a;
+
+  --sk-color-member-amber: #e0a63c;
+  --sk-color-member-teal: #4fc3c3;
+  --sk-color-member-rose: #f08098;
+  --sk-color-member-blue: #7da7ea;
+  --sk-color-member-green: #79c58a;
+  --sk-color-member-violet: #a98ae6;
+  --sk-color-member-slate: #98a4b3;
 
   --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
 

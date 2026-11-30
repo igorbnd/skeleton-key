@@ -21,6 +21,14 @@
   --sk-color-status-done-fg: #2f6b3c;
   --sk-color-status-done-bg: #e9f5ec;
 
+  --sk-color-member-amber: #b7791f;
+  --sk-color-member-teal: #1a8a8a;
+  --sk-color-member-rose: #c2415d;
+  --sk-color-member-blue: #3b6fc4;
+  --sk-color-member-green: #3f8a4f;
+  --sk-color-member-violet: #7a55c2;
+  --sk-color-member-slate: #6b7685;
+
   --sk-space-1: 4px;
   --sk-space-2: 8px;
   --sk-space-3: 12px;

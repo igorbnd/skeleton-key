@@ -1,0 +1,105 @@
+.sk-mem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-5);
+}
+.sk-mem-state {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sk-space-2);
+}
+.sk-mem-notice {
+  margin: 0;
+  min-height: 1.5em;
+}
+.sk-mem-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sk-space-3);
+  padding: var(--sk-space-5);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface);
+}
+.sk-mem-empty p {
+  margin: 0;
+}
+.sk-mem-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+}
+.sk-mem-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-mem-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-3);
+  padding: var(--sk-space-3) var(--sk-space-4);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface);
+}
+.sk-mem-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-3);
+}
+.sk-mem-text {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.sk-mem-text p {
+  margin: 0;
+}
+.sk-mem-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sk-mem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-2);
+}
+.sk-mem-swatch {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--sk-color-surface);
+  box-shadow: 0 0 0 1px var(--sk-color-text-muted);
+  background: var(--sk-color-member-slate);
+}
+.sk-mem-swatch[data-color='amber'] { background: var(--sk-color-member-amber); }
+.sk-mem-swatch[data-color='teal'] { background: var(--sk-color-member-teal); }
+.sk-mem-swatch[data-color='rose'] { background: var(--sk-color-member-rose); }
+.sk-mem-swatch[data-color='blue'] { background: var(--sk-color-member-blue); }
+.sk-mem-swatch[data-color='green'] { background: var(--sk-color-member-green); }
+.sk-mem-swatch[data-color='violet'] { background: var(--sk-color-member-violet); }
+.sk-mem-blocked p {
+  margin: 0;
+}
+.sk-mem-uses {
+  margin: var(--sk-space-2) 0 0;
+  padding-left: var(--sk-space-5);
+}
+.sk-mem-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-2) var(--sk-space-4);
+}
+.sk-mem-color {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: 40px;
+}
