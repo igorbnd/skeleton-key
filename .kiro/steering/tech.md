@@ -17,7 +17,7 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - CI-strength properties: `FC_NUM_RUNS=1000 pnpm test`
 
 ## Property-based testing conventions
-- Name tests by property ID: `P5 reconcile: no metadata loss`.
+- Name tests by property ID: `P5 reconcile: no metadata loss`. Where numbers collide across specs, prefix the spec (`core-P13 reconcile: no metadata loss`); the mapping lives in the spec's design.md.
 - Shared arbitraries live in `packages/skeleton-key/test/arbitraries.ts`.
 - `numRuns`: 100 locally, 1000 in CI and at spec end (read from `FC_NUM_RUNS`).
 - When a property fails: record the shrunk counterexample, decide whether code or property is wrong, fix, log under "PBT findings". Never weaken a property without saying why.
