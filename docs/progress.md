@@ -15,7 +15,9 @@
 - 8.2 done: `save`, `resolveConflict`, `preserveLastSaved`, `close` in `session.ts` (FIFO queue, `pendingVault` on `CONFLICT`, `SESSION_CLOSED`). Tests in `test/storage.session-save.test.ts`.
 - Tasks 8.3 to 8.11 done: `addDocuments`, session unit tests, properties P29, P30, P31, P34, P40.
 - Task 9 (checkpoint: session) done: 384 tests at `FC_NUM_RUNS=1000`, lint and typecheck pass.
-- Next: task 10 (platform module: capabilities, handle store, permission reducer and controller, P33).
+- Task 10 done (platform module, P33). 11.1 done.
+- 11.2 done: dev-only playground in `packages/skeleton-key/playground/` (`pnpm --filter @skeleton-key/kit playground`). `vite` added as kit devDependency (already in the tree through vitest). `files: ["src"]` added, no `build` script. Guard tests in `test/foundation.test.ts`. 451 tests, lint, typecheck pass.
+- Next: 12 (checkpoint), then 13.
 
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.

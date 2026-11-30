@@ -409,3 +409,54 @@ describe('vault-storage foundation guard: storage/ and platform/', () => {
     expect(findMutatingExports('export const addFile = 1;\nexport type { A, B };')).toEqual([]);
   });
 });
+
+// ---- Playground guard (vault-storage Requirements 17.1, 17.4, 17.5, 1.8) ----
+
+describe('vault-storage guard: the dev-only playground stays out of the package and builds', () => {
+  const pkg = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8')) as {
+    exports: Record<string, string>;
+    files?: string[];
+    scripts: Record<string, string>;
+  };
+  const playgroundFiles = walk(join(pkgRoot, 'playground'));
+
+  it('has playground sources', () => {
+    expect(playgroundFiles.some((f) => f.endsWith('index.html'))).toBe(true);
+    expect(playgroundFiles.some((f) => f.endsWith('main.ts'))).toBe(true);
+  });
+
+  it('is absent from `exports` and the published `files`', () => {
+    expect(Object.values(pkg.exports).filter((p) => /playground/i.test(p))).toEqual([]);
+    expect(pkg.files).toEqual(['src']);
+  });
+
+  it('has no build script, and only the dev script mentions it', () => {
+    expect(Object.keys(pkg.scripts)).not.toContain('build');
+    const mentions = Object.entries(pkg.scripts).filter(([, v]) => /playground/.test(v)).map(([k]) => k);
+    expect(mentions.sort()).toEqual(['playground', 'typecheck']);
+    expect(pkg.scripts.playground).toMatch(/^vite --config playground\/vite\.config\.ts$/);
+  });
+
+  it('is not imported from src, so no build of the kit can reach it', () => {
+    const hits = walk(join(pkgRoot, 'src'))
+      .filter((f) => /\.tsx?$/.test(f))
+      .filter((f) => /playground/i.test(readFileSync(f, 'utf8')))
+      .map((f) => relative(pkgRoot, f));
+    expect(hits).toEqual([]);
+  });
+
+  it('shows no console output and no domain words, and calls the picker only from click handlers', () => {
+    const src = readFileSync(join(pkgRoot, 'playground', 'main.ts'), 'utf8');
+    expect(stripSource(src, true)).not.toMatch(/\bconsole\./);
+    // Only the controller's `pick()` and `reconnect()` (called inside `handlers`) may prompt.
+    const code = stripSource(src, true);
+    expect(code.match(/controller\.(pick|reconnect)\(\)/g)?.length).toBe(2);
+    // The one real picker call sits behind the controller's gesture gate.
+    expect(code.match(/\.showDirectoryPicker\(/g)?.length).toBe(1);
+    expect(code.indexOf('if (!gesture) return')).toBeGreaterThan(-1);
+    expect(code.indexOf('if (!gesture) return')).toBeLessThan(code.indexOf('.showDirectoryPicker('));
+    expect(code).not.toMatch(/requestPermission\s*\(\s*\)/);
+    const onLoad = code.slice(code.indexOf('loadHandle'));
+    expect(onLoad).not.toMatch(/controller\.(pick|reconnect)\(/);
+  });
+});
