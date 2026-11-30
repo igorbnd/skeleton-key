@@ -62,6 +62,54 @@ describe('MemoryAdapter.fromManifest', () => {
     expect(await MemoryAdapter.fromManifest(BASE, missing, deps)).toEqual({ ok: false, error: 'NOT_FOUND' });
   });
 
+  it('makes no fetch at all for a rejected manifest URL', async () => {
+    const log: string[] = [];
+    const r = await MemoryAdapter.fromManifest('manifest.json', stub({}, log), deps);
+    expect(r).toEqual({ ok: false, error: 'UNSUPPORTED' });
+    expect(log).toEqual([]);
+  });
+
+  it('fetches no file when any entry is cross-origin', async () => {
+    const log: string[] = [];
+    const fetchFn = stub(
+      {
+        [BASE]: { files: [{ path: 'ok.txt' }, { path: 'https://evil.test/x.txt' }] },
+        'https://app.test/demo/ok.txt': 'ok',
+      },
+      log,
+    );
+    const r = await MemoryAdapter.fromManifest(BASE, fetchFn, deps);
+    expect(r).toEqual({ ok: false, error: 'UNSUPPORTED' });
+    expect(log).toEqual([BASE]);
+  });
+
+  it('resolves a relative manifest URL against baseUrl', async () => {
+    const log: string[] = [];
+    const fetchFn = stub({ [BASE]: { files: [{ path: 'a.txt' }] }, 'https://app.test/demo/a.txt': 'abc' }, log);
+    const r = await MemoryAdapter.fromManifest('manifest.json', fetchFn, { ...deps, baseUrl: BASE });
+    if (!r.ok) throw new Error(r.error);
+    expect(log).toEqual([BASE, 'https://app.test/demo/a.txt']);
+    const list = await r.value.listFiles();
+    expect(list.ok && list.value.map((f) => f.size)).toEqual([3]);
+  });
+
+  it('returns NOT_FOUND for a manifest that is not valid JSON', async () => {
+    const fetchFn: FetchLike = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => JSON.parse('{nope'),
+      arrayBuffer: async () => new ArrayBuffer(0),
+    });
+    expect(await MemoryAdapter.fromManifest(BASE, fetchFn, deps)).toEqual({ ok: false, error: 'NOT_FOUND' });
+  });
+
+  it('returns NOT_FOUND for entries that are not objects with a string path', async () => {
+    for (const files of [[1], [{}], [{ path: 5 }], null]) {
+      const r = await MemoryAdapter.fromManifest(BASE, stub({ [BASE]: { files } }), deps);
+      expect(r).toEqual({ ok: false, error: 'NOT_FOUND' });
+    }
+  });
+
   it('returns NOT_FOUND when fetchFn throws', async () => {
     const r = await MemoryAdapter.fromManifest(
       BASE,
