@@ -14,7 +14,7 @@ const anyName = fc.oneof(
 );
 const utf8 = (s: string) => new TextEncoder().encode(s).length;
 const FORBIDDEN = /[<>:"/\\|?*]/;
-// eslint-disable-next-line no-control-regex
+ 
 const CONTROL = /[\u0000-\u001f\u007f]/;
 const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
@@ -64,7 +64,7 @@ describe('files properties', () => {
     // A plain extension is kept. A stem that ends in a dot or space makes the split ambiguous, so the whole name stays the stem.
     fc.assert(
       fc.property(anyName, fc.stringMatching(/^[a-z0-9]{1,8}$/), (stem, ext) => {
-        // eslint-disable-next-line no-control-regex
+         
         fc.pre(!/[\u0000-\u001f\u007f. ]$/.test(stem.normalize('NFC')));
         expect(sanitizeFileName(`${stem}.${ext}`).endsWith(`.${ext}`)).toBe(true);
       }),

@@ -72,7 +72,7 @@ function splitName(name: string): { stem: string; ext: string } {
 export function sanitizeFileName(name: string): string {
   const cleaned = name
     .normalize('NFC')
-    // eslint-disable-next-line no-control-regex
+     
     .replace(/[\u0000-\u001f\u007f]/g, '')
     .replace(/[<>:"/\\|?*]/g, '_');
   const parts = splitName(trimEnd(cleaned));

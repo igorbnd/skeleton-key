@@ -1,5 +1,6 @@
 // Shared fast-check arbitraries. Populated by the skeleton-key-core spec.
 import fc from 'fast-check';
+import type { AppConfig } from '../src/core/config';
 import type { DateEntry, DiskFile, Document, IsoDate, Member, RelPath, Vault } from '../src/core/schema';
 
 export const numRuns = Number(process.env['FC_NUM_RUNS'] ?? 100);
@@ -175,3 +176,62 @@ export function diskFile(share?: { size: number; lastModified: number }): fc.Arb
     })
     .map((f) => ({ ...f, name: f.path.split('/').pop() ?? f.path }));
 }
+
+/** A valid, domain-neutral AppConfig. Folder templates only list aliases of existing categories. */
+export const appConfig: fc.Arbitrary<AppConfig> = fc
+  .tuple(
+    fc.uniqueArray(fc.constantFrom('ma', 'mb', 'mc', 'md'), { minLength: 1, maxLength: 3 }),
+    fc.integer({ min: 1, max: 4 }),
+    fc.integer({ min: 0, max: 4 }),
+  )
+  .chain(([types, nCats, nKinds]) => {
+    const typeSubset = fc.option(fc.subarray(types, { minLength: 1 }), { nil: undefined });
+    const category = (i: number) =>
+      fc.record(
+        {
+          id: fc.constant(`grp${i}`),
+          label: fc.constant(`c.${i}`),
+          folderAliases: fc.constant([`${String(i + 1).padStart(2, '0')} grp${i}`, `alias${i}`]),
+          icon: fc.constant('i'),
+          memberTypes: typeSubset,
+        },
+        { requiredKeys: ['id', 'label', 'folderAliases', 'icon'] },
+      );
+    const kind = (i: number) =>
+      fc.record(
+        {
+          id: fc.constant(`kind${i}`),
+          label: fc.constant(`k.${i}`),
+          defaultLeadDays: fc.nat({ max: 90 }),
+          memberTypes: typeSubset,
+          officialLink: fc.constant('https://example.invalid/x'),
+        },
+        { requiredKeys: ['id', 'label', 'defaultLeadDays'] },
+      );
+    return fc.tuple(
+      fc.constant(types),
+      fc.tuple(...Array.from({ length: nCats }, (_, i) => category(i))),
+      fc.tuple(...Array.from({ length: nKinds }, (_, i) => kind(i))),
+      fc.constantFrom(null, { defaultCountry: 'GB', sources: 's.json' }),
+      fc.stringMatching(/^_[a-z0-9-]{1,8}$/),
+    );
+  })
+  .chain(([types, cats, kinds, news, dataDir]) => {
+    const aliases = cats.flatMap((c) => c.folderAliases);
+    return fc.array(fc.subarray(aliases, { minLength: 0 }), { maxLength: 3 }).map(
+      (folderSets): AppConfig => ({
+        id: 'generated',
+        name: 'Generated',
+        locales: {},
+        memberTypes: types.map((id) => ({ id, label: `m.${id}`, plural: `m.${id}s`, icon: 'u', fields: [] })),
+        categories: cats as AppConfig['categories'],
+        dateKinds: kinds as AppConfig['dateKinds'],
+        documentFields: [],
+        dataDir: dataDir as AppConfig['dataDir'],
+        news,
+        folderTemplates: folderSets.map((folders, i) => ({ id: `t${i}`, label: `t.${i}`, folders })),
+        theme: {},
+        demoVault: 'demo/manifest.json',
+      }),
+    );
+  });

@@ -57,7 +57,7 @@ function stamp(now: string): string {
   return compact.endsWith('Z') ? compact : `${compact}Z`;
 }
 
-// eslint-disable-next-line no-control-regex
+ 
 const safeUid = (s: string): string => s.replace(/[\u0000-\u001f\u007f]/g, '_');
 
 /** Build an RFC 5545 calendar of all-day events with a reminder each. Recurring entries export one occurrence. */
