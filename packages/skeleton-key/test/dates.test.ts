@@ -1,6 +1,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { addDays, diffDays } from '../src/core/dates';
+import { addDays, addMonths, diffDays, isValidIsoDate, sortDates, upcoming } from '../src/core/dates';
+import type { DateEntry } from '../src/core/schema';
 import type { IsoDate } from '../src/core/dates';
 import { isoDate, numRuns } from './arbitraries';
 
@@ -36,5 +37,34 @@ describe('dates properties', () => {
       }),
       { numRuns },
     );
+  });
+});
+
+describe('dates errors and clamping', () => {
+  it('rejects an impossible date', () => {
+    expect(addDays('2026-02-30' as IsoDate, 1)).toEqual({ ok: false, error: { code: 'INVALID_DATE' } });
+    expect(diffDays('2026-02-30' as IsoDate, '2026-03-01' as IsoDate).ok).toBe(false);
+    expect(addMonths('2026-13-01' as IsoDate, 1).ok).toBe(false);
+    expect(isValidIsoDate('2026-02-29')).toBe(false);
+    expect(isValidIsoDate('2028-02-29')).toBe(true);
+  });
+  it('rejects non-integer offsets', () => {
+    expect(addDays('2026-01-01' as IsoDate, 1.5).ok).toBe(false);
+    expect(addMonths('2026-01-01' as IsoDate, Number.NaN).ok).toBe(false);
+  });
+  it('clamps 31 January plus one month to the end of February', () => {
+    expect(addMonths('2027-01-31' as IsoDate, 1)).toEqual({ ok: true, value: '2027-02-28' });
+    expect(addMonths('2028-01-31' as IsoDate, 1)).toEqual({ ok: true, value: '2028-02-29' });
+    expect(addMonths('2027-01-31' as IsoDate, 2)).toEqual({ ok: true, value: '2027-03-31' });
+  });
+  it('does not mutate input arrays', () => {
+    const entries = [
+      { id: 'b', kind: 'k', date: '2026-01-02', title: '', memberIds: [], documentIds: [], recurrence: null, done: false },
+      { id: 'a', kind: 'k', date: '2026-01-01', title: '', memberIds: [], documentIds: [], recurrence: null, done: false },
+    ] as DateEntry[];
+    const before = JSON.stringify(entries);
+    sortDates(entries);
+    upcoming(entries, '2026-01-01' as IsoDate, 5);
+    expect(JSON.stringify(entries)).toBe(before);
   });
 });
