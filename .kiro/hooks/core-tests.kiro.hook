@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Core tests",
+  "description": "Run the edited core module's tests, including property tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "packages/skeleton-key/src/core/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A core file was edited. Run the tests for that module (for example: pnpm vitest run packages/skeleton-key/src/core/<module>), including its property tests. If a property fails, show the shrunk counterexample, say whether the bug is in the code or the property, and propose a fix. Never weaken a property without saying why. Log notable findings under 'PBT findings' in docs/kiro-usage-log.md."
+  }
+}

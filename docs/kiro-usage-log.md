@@ -1,3 +1,56 @@
 # Kiro usage log
 
 Notes on how Kiro was used, kept as I go. This is the source material for the Kiro write-up.
+
+## 2026-11-30 · Phase 0: setup (Default agent)
+
+**Kiro features used:** steering, agent hooks, MCP config, custom agent, plain shell for the scaffold.
+
+**Produced**
+- `.kiro/steering/`: 7 always-on files (`planning-input`, `product`, `tech`, `structure`, `privacy`, `boundaries`, `foundation`) and 4 fileMatch files (`dates`, `storage`, `ui`, `news`) plus `design.md` (fileMatch on kit UI and app themes). Planning docs are linked with `#[[file:...]]`, not copied.
+- `.kiro/hooks/`: `core-tests`, `storage-tests`, `foundation-guard`, `ui-guard`, `i18n-sync`, `privacy-audit` (file-triggered); `usage-log`, `visual-check` (manual).
+- `.kiro/settings/mcp.json`: `chrome-devtools` (`npx chrome-devtools-mcp@latest`) and `cloudflare-docs` (`https://docs.mcp.cloudflare.com/mcp`).
+- `.kiro/agents/privacy-auditor.json`: read-only reviewer against `privacy.md`, `storage.md`, `foundation.md` and the threat model.
+- Scaffold: pnpm workspace, `@skeleton-key/kit`, `tsconfig.base.json`, Vitest, fast-check, ESLint (`no-restricted-imports` for D-14), `foundation.denylist.json` and `foundation.test.ts` (D-13, D-14).
+
+**Decisions and deviations**
+- **TypeScript pinned to 6.0.x**, not the latest 7.0.2, because `typescript-eslint` 8.74 refuses TS 7 (peer range `<6.1.0`). Revisit when typescript-eslint supports 7.
+- **pnpm** was not installed. Enabled it with `corepack enable` (ships with Node, no system install). `packageManager` is pinned to `pnpm@12.23.0`.
+- **Design steering:** Source Sans 3 Variable (OFL, Cyrillic), Lucide icons, single teal accent on warm paper, status colours checked for AA by a future unit test.
+- **Hook format:** `.kiro/hooks/*.kiro.hook` JSON (`fileEdited` / `userTriggered`, `askAgent`). The `privacy-audit` hook delegates to the agent in its prompt; it cannot invoke an agent directly.
+- The i18n-sync hook writes new Ukrainian keys to `locales/uk.review.json` so human review is explicit.
+- `.gitignore` explicitly keeps `.kiro/` and `planning/` out of the ignore list.
+
+**Self-check: 12 rules for writing core code**
+1. Core is pure: no DOM, I/O, `Math.random`, `Date.now()` (`dates.md`, D-2).
+2. `today` and `now` are parameters, never read from a clock (`dates.md`, D-8).
+3. Calendar dates are `YYYY-MM-DD` strings, with integer day arithmetic (`dates.md`).
+4. Expected failures return `Result` with a code, and never throw (`storage.md` D-18, spec 1 convention).
+5. Error values carry codes only, never file names, paths or titles (`privacy.md`).
+6. Paths are built only through `toRelPath` (NFC, no `..`, no backslash) (D-6, `storage.md`).
+7. No domain words in the kit. Run the denylist test (`foundation.md`, D-13).
+8. Nothing imports from apps (D-14, ESLint).
+9. A missing file is marked `missing` and never deleted. Reconcile loses no metadata (P5, P9, brief 4.4).
+10. Derived dates are not stored. Derived IDs are deterministic (`exp:<docId>`) (D-9).
+11. Serialisation is byte-stable with a stable key order (D-7, P3).
+12. Every property test is named by its ID, uses shared arbitraries and `FC_NUM_RUNS` (`tech.md`).
+Gap found while checking: no rule on `Result` shape or error-code naming. Added to the spec 1 planning pass (item 7).
+
+## 2026-11-30 · Kiro planning pass: `skeleton-key-core`
+
+Gaps and risks found in planning, with decisions (most important first):
+1. **Rename tracking is under-specified.** Architecture says "name, size and last-modified match", but a renamed file has a new name. *Decision:* a missing file is re-linked to an unlinked new file when `size` and `lastModified` match and the match is **unique on both sides**. If a new file could match two missing entries (or two new files match one), nothing is re-linked: the originals are marked `missing` and the new files are `Unreviewed`. P8 states the uniqueness precondition. Same name is used only as a tie-breaker when the pair is unique anyway.
+2. **`statusOf` edge days.** *Decision:* `done` wins. `date < today` is overdue. `date == today` is **due-soon** (still actionable). `today < date ≤ today + leadDays` is due-soon. Later is upcoming. `leadDays` may be 0, which gives due-soon only on the day itself. P12 fixes `leadDays` and `date` and varies `today`.
+3. **DTSTAMP in ICS needs a clock.** RFC 5545 requires `DTSTAMP`, but core cannot call `Date.now()`. *Decision:* `toIcs(dates, { now, discreet, ... })` takes `now` as a parameter. P19 (stable UIDs) holds across different `now` values.
+4. **Recurring dates in ICS.** `RRULE` with a month-end anchor skips short months, contradicting P16. *Decision:* export only the **next occurrence** (single event, no `RRULE`), computed by `nextOccurrence`.
+5. **Dangling `memberIds` (P23) makes a vault unopenable.** *Decision:* keep the planned rejection (`MEMBER_NOT_FOUND`), because silently dropping references loses data. The UI spec must never let a member be removed while referenced.
+6. **`parseVault(text)` has no AppConfig, but category checks need one.** *Decision:* `parseVault` is structural (Zod). Unknown category or date-kind ids are tolerated at parse time (an app may evolve) and `validateAgainstConfig(vault, config)` reports them as warnings. `categoriesFor(config, memberType)` backs the second half of P23.
+7. **No `Result` and error-code convention.** *Decision:* `type Result<T, E> = { ok: true; value: T } | { ok: false; error: E }`. Error codes are upper snake case strings (`INVALID_JSON`, `INVALID_SCHEMA`, `UNSUPPORTED_VERSION`, `MEMBER_NOT_FOUND`, `DUPLICATE_ID`, `DUPLICATE_PATH`, `INVALID_PATH`). Errors may include a JSON pointer to the field, never a value.
+8. **v0 is not defined anywhere.** *Decision:* v0 = no `schemaVersion`; documents have a single `path`, `fingerprint` and `status` instead of `files[]`, and `expires` instead of `expiresOn`. A `schemaVersion` greater than the latest returns `UNSUPPORTED_VERSION` and is never rewritten.
+9. **"Never drop the target's metadata" (P35) conflicts with merging notes and tags.** *Decision:* merge keeps every target field except `tags` (union, order-preserving) and `notes` (target's notes, then sources' notes separated by a blank line, empty ones skipped). The property checks the file-path multiset, the target `id` and all other fields.
+10. **Category inference rule is vague** ("top-level folder name"). *Decision:* normalise the folder name (NFC, case-fold, strip a leading number prefix like `01 ` or `02-`, trim) and match against normalised `folderAliases`. First category in config order wins. No match gives `uncategorised`.
+11. **ICS line folding can split a UTF-8 character** (Ukrainian text, 2 bytes each). *Decision:* fold on code point boundaries, at most 75 octets per line, continuation lines begin with one space (counted in the 75). P17 uses Cyrillic and emoji in its arbitraries.
+12. **`sanitizeFileName` edge cases.** *Decision:* NFC, replace forbidden characters with `_`, strip control characters, trim trailing dots and spaces, prefix reserved Windows names (also when followed by an extension, such as `CON.txt`) with `_`, truncate the stem so the whole name is ≤ 255 UTF-8 bytes without splitting a code point and while keeping the extension, and fall back to `file` for an empty stem. Idempotent by construction.
+13. **Search and Cyrillic.** *Decision:* case-fold and NFC both sides, fold Latin diacritics only (NFD then strip combining marks after Latin letters), so `й` stays `й`. Tokens are whitespace-separated and ANDed.
+14. **Kit entry points.** *Decision:* spec 1 exposes `@skeleton-key/kit/core` (and re-exports from the root). Later specs add `storage`, `ui`, `news`. All cross-module imports go through `index.ts`.
+15. **Tooling versions.** TypeScript is pinned to 6.0.x (see Phase 0). Zod 4 is used. Property tests read `FC_NUM_RUNS`.

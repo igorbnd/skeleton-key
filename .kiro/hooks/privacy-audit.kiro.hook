@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Privacy audit",
+  "description": "Audit dependency and CSP changes for privacy regressions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/package.json",
+      "pnpm-lock.yaml",
+      "**/public/_headers"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "package.json, pnpm-lock.yaml or public/_headers changed. Delegate to the privacy-auditor agent if available, otherwise review yourself against .kiro/steering/privacy.md: look at newly added dependencies for anything that can make network calls (telemetry, remote fonts, CDNs, analytics, error reporting), check licence compatibility with MIT, and confirm the CSP in _headers still has connect-src 'self' and no loosened directives. Report violations with fixes."
+  }
+}

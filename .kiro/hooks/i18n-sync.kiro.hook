@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "i18n sync",
+  "description": "Keep uk.json in step with en.json.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/locales/en.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A locales/en.json file was edited. Compare it with the sibling uk.json. Add any missing keys to uk.json with a natural (not literal) Ukrainian translation, using correct plural forms (one/few/many/other) and the terminology glossary in the spec. Mark new translations for review by listing their keys in locales/uk.review.json. Report keys that were removed from en.json and remove them from uk.json."
+  }
+}

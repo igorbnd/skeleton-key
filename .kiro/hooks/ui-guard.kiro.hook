@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "UI guard",
+  "description": "Check kit UI files for hard-coded strings, domain words, hard-coded colours, logging.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "packages/skeleton-key/src/ui/**/*.ts",
+      "packages/skeleton-key/src/ui/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A kit UI file was edited. Check it against .kiro/steering/ui.md and design.md: no hard-coded user-facing strings (use typed i18n), no domain words, no hard-coded colours (use CSS variables), no console logging or logging of file names, paths or metadata, blob URLs revoked, status shown as text plus icon. Report violations with line numbers and fixes."
+  }
+}

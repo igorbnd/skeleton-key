@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Storage tests",
+  "description": "Run the adapter conformance suite and storage properties.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "packages/skeleton-key/src/storage/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A storage file was edited. Run the adapter conformance suite and the storage property tests (pnpm vitest run packages/skeleton-key/src/storage). On failure show the shrunk counterexample and propose a fix. Never weaken a property without saying why."
+  }
+}

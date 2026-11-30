@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Usage log",
+  "description": "Summarise the session into docs/kiro-usage-log.md.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Summarise this session in 3 to 5 bullets and append them as a dated entry to docs/kiro-usage-log.md. Cover: which Kiro feature was used, what it produced, decisions and deviations from planning with reasons, PBT findings (shrunk counterexamples and fixes), and anything surprising."
+  }
+}

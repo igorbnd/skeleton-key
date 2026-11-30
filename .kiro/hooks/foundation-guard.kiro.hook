@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Foundation guard",
+  "description": "Check kit files against the domain denylist and import rules.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "packages/skeleton-key/**/*.ts",
+      "packages/skeleton-key/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A kit file was edited. Check it against packages/skeleton-key/foundation.denylist.json (no domain words) and the one-way import rules (kit must not import from apps; apps must not import each other). Run the foundation guard test and ESLint on the file, then report any violation with the exact line and a generic replacement."
+  }
+}

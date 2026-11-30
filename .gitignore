@@ -1,1 +1,10 @@
-# Never ignore /.kiro/ (steering, specs, hooks). The hackathon rules require it in the repo.
+# Never ignore /.kiro/ or /planning/ (steering, specs, hooks, input). The hackathon rules require them in the repo.
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+coverage/
+*.tsbuildinfo
+.DS_Store
+.vite/
+test-results/

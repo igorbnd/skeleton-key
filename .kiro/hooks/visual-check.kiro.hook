@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Visual check",
+  "description": "Screenshot every route in light and dark mode and review against design.md.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Start the dev server if needed, then using the chrome-devtools MCP server open the app, load the demo vault, visit every route in light and dark mode, take screenshots, and list issues against .kiro/steering/design.md (contrast, spacing, empty and error states, focus visibility, status shown as text plus icon). Fix issues in kit UI or app theme as appropriate."
+  }
+}

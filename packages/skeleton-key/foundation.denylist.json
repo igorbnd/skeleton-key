@@ -1,0 +1,9 @@
+{
+  "comment": "D-13: words that must never appear in packages/skeleton-key source. Matched case-insensitively on word boundaries. Domain words belong in apps/*/src/config.ts and locale files.",
+  "words": [
+    "passport", "visa", "visas", "immigration", "immigrant", "biometrics", "brp", "evisa", "ukvi", "gov.uk",
+    "openimmi", "glovebox", "ukraine", "ukrainian", "homeoffice",
+    "pet", "pets", "dog", "cat", "microchip", "rabies", "tapeworm", "vaccination",
+    "vehicle", "car", "mot", "insurance", "boiler", "tenancy", "mortgage", "warranty", "odometer"
+  ]
+}
