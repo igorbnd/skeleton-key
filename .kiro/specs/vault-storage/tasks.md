@@ -163,50 +163,50 @@ Conventions:
     - File `test/storage.add-then-fail.property.test.ts`, named `storage-P40 addDocuments: add-then-fail safety`; add `arbAddDocumentsCall` to `test/arbitraries.ts`; inject a one-shot or persistent `WRITE_FAILED` on the vault save; every written file is linked in memory and, after `reload`, linked or unreviewed with unchanged bytes
     - **Validates: Requirements 15.13, 15.14, 19.9**
 
-- [-] 9. Checkpoint: session
+- [x] 9. Checkpoint: session
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Platform module
-  - [~] 10.1 Implement capability detection and `chooseMode`
+- [x] 10. Platform module
+  - [x] 10.1 Implement capability detection and `chooseMode`
     - `src/platform/capabilities.ts`: `detectCapabilities(env)` by feature detection only, every probe in `try/catch`, `fsAccess` false when insecure or in a cross-origin frame, all false for `{}`; `chooseMode` returning mode, reason and key `platform.mode.<REASON>`
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8_
-  - [~] 10.2 Implement the handle store
+  - [x] 10.2 Implement the handle store
     - `src/platform/handle-store.ts`: `createHandleStore({ indexedDB, now })` with database `skeleton-key`, stores `handles` and `preferences`; `saveHandle` stores exactly `{ handle, displayName, lastOpenedAt }`; `loadHandle` returns `ok(null)` when absent; preferences limited to string, number or boolean (`UNSUPPORTED` otherwise); `forget` removes the handle and the app's preferences in one transaction; failures return `WRITE_FAILED` or `NOT_FOUND`; `persistOnce(env)`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [~] 10.3 Implement the permission reducer and controller
+  - [x] 10.3 Implement the permission reducer and controller
     - `src/platform/permissions.ts`: pure `permissionReducer` following the transition table (anything not listed, and `pick` or `reconnect` without `userGesture: true`, returns the same state and no effects); `createPermissionController` that sets `userGesture: true` only inside `pick()` and `reconnect()`, never on load, and exposes `reportFailure`, `forget` and `subscribe`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 12.15, 12.16_
-  - [~] 10.4 Write unit tests for capabilities
+  - [x] 10.4 Write unit tests for capabilities
     - One example per combination of the three booleans that matter, empty env, throwing probes, cross-origin `top` access throwing, no user-agent read, `chooseMode` reason codes
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8_
-  - [~] 10.5 Write unit tests for the handle store
+  - [x] 10.5 Write unit tests for the handle store
     - Round trip on `fake-indexeddb`, exact stored shape, `lastOpenedAt` from the injected clock, `forget` clears handle and preferences, bad preference value type, closed or missing database returns codes without throwing, `persistOnce` calls once and ignores `false`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [~] 10.6 Write unit tests for the reducer and controller
+  - [x] 10.6 Write unit tests for the reducer and controller
     - Every row of the transition table, a check over the table that only `pick` and `reconnect` produce prompting effects, controller never calls the deps on construction, `reportFailure` with `PERMISSION_*`, `forget` clears the store
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 12.15, 12.16_
-  - [~] 10.7 Write property test for the permission state machine
+  - [x] 10.7 Write property test for the permission state machine
     - **Property 33: Only listed transitions and gesture-only prompts**
     - File `test/platform.permission-reducer.property.test.ts`, named `storage-P33 permissions: only listed transitions and gesture-only prompts`; add `arbPermissionEvent` to `test/arbitraries.ts`; a single-shot property checks the reducer against the literal table, and an `asyncModelRun` half drives a `PermissionController` wired to a `FakeDirectoryHandle` and asserts its `requestPermission` call count
     - **Validates: Requirements 12.2, 12.8, 12.13, 12.14, 12.15, 12.16, 16.5, 19.6**
 
-- [ ] 11. Public API, playground and manual checklist
-  - [~] 11.1 Finalise the public entry points
+- [x] 11. Public API, playground and manual checklist
+  - [x] 11.1 Finalise the public entry points
     - Complete `src/storage/index.ts` and `src/platform/index.ts` exports (adapters, `openSession`, types, error keys, `detectCapabilities`, `chooseMode`, handle store, reducer and controller; no internal `FileStore`, no removal functions); re-export from `src/index.ts` only if spec 1 does the same for core
     - Extend `test/public-api.test.ts` to pin the export lists and check the `@skeleton-key/kit/storage` and `/platform` subpaths resolve
     - _Requirements: 1.1, 1.2, 1.3, 2.10_
-  - [~] 11.2 Build the dev-only storage playground
+  - [x] 11.2 Build the dev-only storage playground
     - `packages/skeleton-key/playground/` with its own `index.html` and entry, started by a `pnpm --filter @skeleton-key/kit playground` script, excluded from `exports`, the package `files` and every production build
     - Buttons: pick folder (read-write), open folder (read-only), memory demo, reconnect, save, simulate external edit (memory only), add test file, forget folder; show the capability report, permission state, adapter capabilities and result codes and counts only
     - Call the picker and `reconnect()` only from click handlers; use `testConfig` with no domain words; no file names, paths or vault values on screen or in the console
     - Extend the guard test to confirm the playground is absent from the build output and from `exports`
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 1.8_
-  - [~] 11.3 Write the manual browser checklist
+  - [x] 11.3 Write the manual browser checklist
     - `docs/testing/storage-manual.md`: steps and expected result codes for the native picker (accept, cancel, blocked system folder), re-grant after a browser restart, a Google Drive for desktop folder, an external edit by a sync client, a touch-only change, a full disk, and a Firefox or Safari read-only open
     - State the check-then-write race and the in-process-only guard for same-path creates; per item, empty fields for browser, version and date of last run
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 7.21_
 
-- [~] 12. Checkpoint: spec complete before wrap-up
+- [-] 12. Checkpoint: spec complete before wrap-up
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 13. Spec wrap-up

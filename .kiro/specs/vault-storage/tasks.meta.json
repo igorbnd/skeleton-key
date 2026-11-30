@@ -31,6 +31,10 @@
     "8.10 Write property test for backup rotation": {
       "status": "passed",
       "lastRunTimestamp": 1796068485116
+    },
+    "10.7 Write property test for the permission state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796068759285
     }
   },
   "executionHistory": {
@@ -666,6 +670,11 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796068502982
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068573902
       }
     ],
     "10.1 Implement capability detection and `chooseMode`": [
@@ -673,6 +682,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840330
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068577266
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068662559
       }
     ],
     "10.2 Implement the handle store": [
@@ -680,6 +699,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840406
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068578298
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068663401
       }
     ],
     "10.3 Implement the permission reducer and controller": [
@@ -687,6 +716,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840482
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068579203
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068664448
       }
     ],
     "10.4 Write unit tests for capabilities": [
@@ -694,6 +733,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840563
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068667887
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068802464
       }
     ],
     "10.5 Write unit tests for the handle store": [
@@ -701,6 +750,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840672
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068668894
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068802593
       }
     ],
     "10.6 Write unit tests for the reducer and controller": [
@@ -708,6 +767,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840754
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068669945
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068803540
       }
     ],
     "10.7 Write property test for the permission state machine": [
@@ -715,6 +784,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840842
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068670787
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068804651
       }
     ],
     "11.1 Finalise the public entry points": [
@@ -722,6 +801,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066840924
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068809189
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068897992
       }
     ],
     "11.2 Build the dev-only storage playground": [
@@ -729,6 +818,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066841009
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068902726
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796069176687
       }
     ],
     "11.3 Write the manual browser checklist": [
@@ -736,6 +835,16 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066841089
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068809897
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068899037
       }
     ],
     "12. Checkpoint: spec complete before wrap-up": [
@@ -743,6 +852,11 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796066841176
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796069179710
       }
     ],
     "13.1 Run the full verification": [
@@ -813,6 +927,20 @@
         "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
         "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
         "timestamp": 1796068500061
+      }
+    ],
+    "10. Platform module": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796068804740
+      }
+    ],
+    "11. Public API, playground and manual checklist": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796069176793
       }
     ]
   }

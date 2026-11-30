@@ -17,7 +17,8 @@
 - Task 9 (checkpoint: session) done: 384 tests at `FC_NUM_RUNS=1000`, lint and typecheck pass.
 - Task 10 done (platform module, P33). 11.1 done.
 - 11.2 done: dev-only playground in `packages/skeleton-key/playground/` (`pnpm --filter @skeleton-key/kit playground`). `vite` added as kit devDependency (already in the tree through vitest). `files: ["src"]` added, no `build` script. Guard tests in `test/foundation.test.ts`. 451 tests, lint, typecheck pass.
-- Next: 12 (checkpoint), then 13.
+- Task 12 (checkpoint: spec complete) done: 451 tests in 51 files pass at `FC_NUM_RUNS=1000`; lint and typecheck clean; storage-P28 to P34, P39, P40 all present and passing.
+- Next: 13 (wrap-up: full verification log, privacy-auditor, steering, push).
 
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
