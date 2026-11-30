@@ -41,3 +41,6 @@
 - 3.3 done: `src/ui/format/mask.ts` `maskNumber` (keeps last two code points, masks the rest with `•`, masks everything for two or fewer). Note: a longer input whose leading code points are all `•` maps to itself, so the "always differs" clause of Req 11.5 needs the P45 test to exclude such inputs (task 3.4).
 
 - 3.9 done: `src/ui/icons.ts` (`resolveIcon`, `GENERIC_ICON`, `ICON_NAMES`; 25 neutral Lucide names, own-property lookup, fallback `CircleHelp`), `test/ui.icons.test.ts`. Typecheck and lint clean.
+
+- skeleton-key-ui 3.1: clock + date formatting + ui.relative.days.* keys done.
+- 3.5 done: `src/ui/app/route.ts` (`Route`, `LibraryFilterState`, `TimelineFilterState`, `parseHash`, `serializeHash`). Total switch with `not-found` default; `''`, `#`, `#/` and `#/welcome` parse to `welcome`; filters use keys `query`, `member`, `category`, `status` (invalid status dropped, first duplicate key wins). An empty `filter: {}` serialises with no query, so it parses back without `filter`: the P56 arbitrary (task 3.6) should not generate `filter: {}`.
