@@ -5,7 +5,10 @@ export interface LibraryFilterState {
   query?: string;
   memberId?: string;
   category?: string;
-  status?: Status;
+  /** Expiry status of the document's `expiresOn`; `none` means no expiry date. */
+  status?: Status | 'none';
+  /** Only documents still unreviewed. Serialised as `unreviewed=1`. */
+  unreviewed?: true;
   /** Only documents without an expiry date. Serialised as `missingExpiry=1`. */
   missingExpiry?: true;
   /** Only documents with a missing file. Serialised as `missingFiles=1`. */
@@ -39,6 +42,7 @@ const LIBRARY_KEYS = [
 const LIBRARY_FLAGS = [
   ['missingExpiry', 'missingExpiry'],
   ['missingFiles', 'missingFiles'],
+  ['unreviewed', 'unreviewed'],
 ] as const;
 const TIMELINE_KEYS = [['memberId', 'member']] as const;
 
@@ -67,8 +71,8 @@ function parseQuery(q: string): Map<string, string> {
   return out;
 }
 
-function isStatus(v: string): v is Status {
-  return (STATUSES as readonly string[]).includes(v);
+function isStatus(v: string): v is Status | 'none' {
+  return v === 'none' || (STATUSES as readonly string[]).includes(v);
 }
 
 function libraryFilter(q: Map<string, string>): LibraryFilterState | undefined {
@@ -83,6 +87,7 @@ function libraryFilter(q: Map<string, string>): LibraryFilterState | undefined {
   if (status !== undefined && isStatus(status)) f.status = status;
   if (q.get('missingExpiry') === '1') f.missingExpiry = true;
   if (q.get('missingFiles') === '1') f.missingFiles = true;
+  if (q.get('unreviewed') === '1') f.unreviewed = true;
   return Object.keys(f).length > 0 ? f : undefined;
 }
 

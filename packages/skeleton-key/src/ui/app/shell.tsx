@@ -1,12 +1,12 @@
 // App shell (Req 5): skip link, header with the app name, navigation, main region and footer.
-import { CalendarDays, LayoutDashboard, Library, ShieldCheck, Settings, Users } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Library as LibraryIcon, ShieldCheck, Settings, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
 import { Dashboard } from '../screens/dashboard/dashboard';
-import { LibraryEmptyState } from '../screens/library/empty-state';
+import { Library } from '../screens/library/library';
 import { Welcome } from '../screens/welcome/welcome';
 import { DisclaimerFooter } from './disclaimer-footer';
 import { openTimeError, REMEMBERED_CAPABILITIES } from './error-class';
@@ -22,7 +22,7 @@ type Screen = Route['screen'];
 
 const NAV: readonly { screen: Exclude<Screen, 'welcome' | 'not-found'>; key: MessageKey; Icon: LucideIcon }[] = [
   { screen: 'dashboard', key: 'ui.nav.dashboard', Icon: LayoutDashboard },
-  { screen: 'library', key: 'ui.nav.library', Icon: Library },
+  { screen: 'library', key: 'ui.nav.library', Icon: LibraryIcon },
   { screen: 'timeline', key: 'ui.nav.timeline', Icon: CalendarDays },
   { screen: 'members', key: 'ui.nav.members', Icon: Users },
   { screen: 'settings', key: 'ui.nav.settings', Icon: Settings },
@@ -126,9 +126,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {blocking ? <SessionStateScreen view={view} /> : null}
         {screen === 'welcome' && !replaceRoute ? <Welcome config={config} /> : null}
         {screen === 'dashboard' && isOpen && !replaceRoute ? <Dashboard config={config} /> : null}
-        {screen === 'library' && session !== null && session.vault.documents.length === 0 ? (
-          <LibraryEmptyState config={config} />
-        ) : null}
+        {screen === 'library' && isOpen && !replaceRoute ? <Library config={config} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>
