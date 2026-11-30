@@ -198,26 +198,26 @@ export async function openSession(
         if (closed) return err('SESSION_CLOSED');
         return saveNow(next);
       }),
-    addDocuments: async (files, opts) => {
-      if (closed) return err('SESSION_CLOSED');
-      const added = await writeAddedFiles(adapter, config, ctx.nextId, files, opts);
-      if (!added.ok) return err(added.error);
-      const { documents, error } = added.value;
-      const documentIds = documents.map((d) => d.id);
-      if (documents.length === 0) return error === null ? ok({ documentIds }) : err(error);
-      const saved = await enqueue(async (): Promise<SessionResult<void>> => {
+    // The whole job (file writes, record building, save) is one queue entry, so a reload or
+    // another save cannot run between the file writes and the save (D-23, P6).
+    addDocuments: (files, opts) =>
+      enqueue(async (): Promise<SessionResult<{ documentIds: string[] }>> => {
+        if (closed) return err('SESSION_CLOSED');
+        const added = await writeAddedFiles(adapter, config, ctx.nextId, files, opts);
+        if (!added.ok) return err(added.error);
+        const { documents, error } = added.value;
+        const documentIds = documents.map((d) => d.id);
+        if (documents.length === 0) return error === null ? ok({ documentIds }) : err(error);
         const next: Vault = { ...state.vault, documents: [...state.vault.documents, ...documents] };
-        const r = await saveNow(next);
-        if (!r.ok) {
+        const saved = await saveNow(next);
+        if (!saved.ok) {
           // Keep the new documents in memory so the written files stay linked (Req 15.13).
           state = { ...state, vault: next };
           hasUnsavedChanges = true;
+          return err(saved.error);
         }
-        return r;
-      });
-      if (!saved.ok) return err(saved.error);
-      return error === null ? ok({ documentIds }) : err(error);
-    },
+        return error === null ? ok({ documentIds }) : err(error);
+      }),
     reload: () =>
       enqueue(async (): Promise<SessionResult<void>> => {
         if (closed) return err('SESSION_CLOSED');

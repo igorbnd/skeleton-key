@@ -156,6 +156,25 @@ describe('VaultSession.addDocuments', () => {
     expect(await src.text()).toBe('content');
   });
 
+  it('runs the whole job in the queue, so a concurrent reload cannot put a path in two documents', async () => {
+    const { session, memory } = await setup();
+    const real = memory.addFile.bind(memory);
+    let reloading: Promise<unknown> = Promise.resolve();
+    memory.addFile = async (p, d) => {
+      const r = await real(p, d);
+      // A reload requested right after the file is written, before the save.
+      reloading = session.reload();
+      return r;
+    };
+    const added = await session.addDocuments([file('p1.txt', 'aa'), file('p2.txt', 'bbb')], opts);
+    await reloading;
+    expect(added.ok).toBe(true);
+    const paths = session.vault.documents.flatMap((d) => d.files.map((f) => f.path));
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths.sort()).toEqual(['01 Identity/p1.txt', '01 Identity/p2.txt']);
+    expect(session.vault.documents.flatMap((d) => d.files).every((f) => f.status === 'linked')).toBe(true);
+  });
+
   it('returns SESSION_CLOSED after close', async () => {
     const { session, keys } = await setup();
     session.close();
