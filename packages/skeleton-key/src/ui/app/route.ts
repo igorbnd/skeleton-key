@@ -6,6 +6,10 @@ export interface LibraryFilterState {
   memberId?: string;
   category?: string;
   status?: Status;
+  /** Only documents without an expiry date. Serialised as `missingExpiry=1`. */
+  missingExpiry?: true;
+  /** Only documents with a missing file. Serialised as `missingFiles=1`. */
+  missingFiles?: true;
 }
 
 export interface TimelineFilterState {
@@ -30,6 +34,11 @@ const LIBRARY_KEYS = [
   ['memberId', 'member'],
   ['category', 'category'],
   ['status', 'status'],
+] as const;
+/** Boolean flags: present as `key=1` when true, anything else is dropped. */
+const LIBRARY_FLAGS = [
+  ['missingExpiry', 'missingExpiry'],
+  ['missingFiles', 'missingFiles'],
 ] as const;
 const TIMELINE_KEYS = [['memberId', 'member']] as const;
 
@@ -72,6 +81,8 @@ function libraryFilter(q: Map<string, string>): LibraryFilterState | undefined {
   if (member !== undefined) f.memberId = member;
   if (category !== undefined) f.category = category;
   if (status !== undefined && isStatus(status)) f.status = status;
+  if (q.get('missingExpiry') === '1') f.missingExpiry = true;
+  if (q.get('missingFiles') === '1') f.missingFiles = true;
   return Object.keys(f).length > 0 ? f : undefined;
 }
 
@@ -134,6 +145,9 @@ export function serializeHash(route: Route): string {
       for (const [field, key] of LIBRARY_KEYS) {
         const v = f?.[field];
         if (v !== undefined) pairs.push(`${key}=${enc(v)}`);
+      }
+      for (const [field, key] of LIBRARY_FLAGS) {
+        if (f?.[field] === true) pairs.push(`${key}=1`);
       }
       return withQuery('#/library', pairs);
     }

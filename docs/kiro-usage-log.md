@@ -165,3 +165,9 @@ Gaps and decisions (most important first):
 ## skeleton-key-ui 4.12 (ui-P51 mark-done)
 - **Kiro features:** spec task, property-based testing. Test: `packages/skeleton-key/test/ui.mark-done.property.test.ts`.
 - **PBT findings:** counterexample `date 1970-01-01, recurrence every 1 month, today 1970-01-01`. Core `nextOccurrence` returns the anchor when anchor >= today, so `markDone` returned the same date and "mark done" did nothing. Decision (code is wrong, property kept as written: result strictly later than the previous date): `markDone` now calls `nextOccurrence` with `max(today, entry.date + 1 day)`. Passes at the default numRuns and at FC_NUM_RUNS=1000.
+
+## 2026-12-01 skeleton-key-ui 8.2: Dashboard smoke tests
+- Feature: spec task execution, property test update.
+- Decision: added `missingExpiry` and `missingFiles` boolean filters to the hash route codec instead of keeping the unfiltered Library link. Reason: the warnings otherwise land on a list that does not show the counted documents. Cost is small: two optional `true` fields, serialised as `key=1`, and P56's arbitrary gained two constant-true keys; all P56 properties still pass. Library filtering for them is deferred to task 9.1.
+- Surprise: a demo fixture that lists files the vault does not link gets Unreviewed documents from reconcile, which changes the warning counts. Test fixtures derive file lists from the vault.
+- PBT findings: none.

@@ -159,7 +159,7 @@ export function DashboardView({ vault, config, today, addFiles, model }: Dashboa
               <ul className="sk-dash-warnings">
                 {model.missingExpiryCount > 0 ? (
                   <li>
-                    <a className="sk-dash-warning" href={serializeHash({ screen: 'library' })}>
+                    <a className="sk-dash-warning" href={serializeHash({ screen: 'library', filter: { missingExpiry: true } })}>
                       <AlertTriangle size={16} strokeWidth={1.75} aria-hidden="true" />
                       {tPlural('ui.dashboard.warn.noExpiry', model.missingExpiryCount, {
                         n: model.missingExpiryCount,
@@ -169,7 +169,7 @@ export function DashboardView({ vault, config, today, addFiles, model }: Dashboa
                 ) : null}
                 {model.missingFilesCount > 0 ? (
                   <li>
-                    <a className="sk-dash-warning" href={serializeHash({ screen: 'library' })}>
+                    <a className="sk-dash-warning" href={serializeHash({ screen: 'library', filter: { missingFiles: true } })}>
                       <FileWarning size={16} strokeWidth={1.75} aria-hidden="true" />
                       {tPlural('ui.dashboard.warn.missingFiles', model.missingFilesCount, {
                         n: model.missingFilesCount,
