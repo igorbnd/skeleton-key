@@ -1,0 +1,5 @@
+{
+  "ui.app.loading": "Loading…",
+  "ui.count.items.one": "{n} item",
+  "ui.count.items.other": "{n} items"
+}

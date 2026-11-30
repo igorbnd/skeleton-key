@@ -1,0 +1,7 @@
+{
+  "ui.app.loading": "Завантаження…",
+  "ui.count.items.one": "{n} елемент",
+  "ui.count.items.few": "{n} елементи",
+  "ui.count.items.many": "{n} елементів",
+  "ui.count.items.other": "{n} елемента"
+}
