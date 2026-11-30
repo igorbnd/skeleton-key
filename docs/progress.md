@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 8 (paths, dates, recurrence, migrations, schema, with property tests; 96 tests pass at FC_NUM_RUNS=1000). Next: 9 (reconcile), 10 (documents), 11 (search), 12 (files), 13+ (ICS, config, guards).
+**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 10 (reconcile, documents added). Next: 11 (search), 12 (files), 13+ (ICS, AppConfig, guards).
 **Last updated:** 2026-11-30
 
 ## Done

@@ -152,52 +152,52 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
 - [x] 8. Checkpoint - Ensure all tests pass
   - Run the full suite, lint and typecheck. Fix failures. Stop and ask only for the conditions in `.kiro/steering/planning-input.md`.
 
-- [ ] 9. Reconciler
-  - [~] 9.1 Implement `reconcile`
+- [x] 9. Reconciler
+  - [x] 9.1 Implement `reconcile`
     - Add `src/core/reconcile/index.ts` with exact-path match, unique `size:lastModified` rename detection, ambiguity rule, missing marking, new Documents (id from `options.nextId`, category from `inferCategory`), and the report (`added`, `relinked`, `newlyMissing`, `restored`); never mutate inputs
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.8, 5.13_
-  - [~] 9.2 Write property test for document preservation
+  - [x] 9.2 Write property test for document preservation
     - **Property 13: Reconciliation preserves every existing document**
     - **Validates: Requirements 5.7**
-  - [~] 9.3 Write property test for disk coverage
+  - [x] 9.3 Write property test for disk coverage
     - **Property 14: Reconciliation covers disk files exactly once**
     - **Validates: Requirements 5.9**
-  - [~] 9.4 Write property test for idempotence
+  - [x] 9.4 Write property test for idempotence
     - **Property 15: Reconciliation is idempotent**
     - **Validates: Requirements 5.10**
-  - [~] 9.5 Write property test for rename tracking
+  - [x] 9.5 Write property test for rename tracking
     - **Property 16: Unique fingerprint matches are tracked as renames**
     - **Validates: Requirements 5.3, 5.11**
-  - [~] 9.6 Write property test for ambiguous matches
+  - [x] 9.6 Write property test for ambiguous matches
     - **Property 17: Ambiguous fingerprint matches relink nothing**
     - **Validates: Requirements 5.4**
-  - [~] 9.7 Write property test for missing files
+  - [x] 9.7 Write property test for missing files
     - **Property 18: Missing files are never dropped**
     - **Validates: Requirements 5.5, 5.12**
-  - [~] 9.8 Write unit test for the report shape
+  - [x] 9.8 Write unit test for the report shape
     - One scenario exercising `added`, `relinked`, `newlyMissing` and `restored` together; `members`, `dates`, `settings` unchanged
     - _Requirements: 5.8, 5.13_
 
-- [ ] 10. Document module
-  - [~] 10.1 Implement `mergeDocuments`, `splitFile`, `documentStatus`
+- [x] 10. Document module
+  - [x] 10.1 Implement `mergeDocuments`, `splitFile`, `documentStatus`
     - Add `src/core/documents/index.ts` per design, with errors `DOCUMENT_NOT_FOUND`, `INVALID_MERGE`, `FILE_NOT_FOUND`, `CANNOT_SPLIT_SINGLE_FILE`; merge re-points and de-duplicates `documentIds` in dates
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.13_
-  - [~] 10.2 Write property test for path multiset and target metadata
+  - [x] 10.2 Write property test for path multiset and target metadata
     - **Property 19: Merge and split preserve the file-path multiset and target metadata**
     - **Validates: Requirements 6.2, 6.12**
-  - [~] 10.3 Write property test for tag union
+  - [x] 10.3 Write property test for tag union
     - **Property 20: Merge unions tags in order, preserving first occurrence**
     - **Validates: Requirements 6.3**
-  - [~] 10.4 Write property test for notes concatenation
+  - [x] 10.4 Write property test for notes concatenation
     - **Property 21: Merge concatenates non-empty notes**
     - **Validates: Requirements 6.4**
-  - [~] 10.5 Write property test for date re-pointing
+  - [x] 10.5 Write property test for date re-pointing
     - **Property 22: Merge re-points date references without duplication**
     - **Validates: Requirements 6.5**
-  - [~] 10.6 Write property test for `documentStatus`
+  - [x] 10.6 Write property test for `documentStatus`
     - **Property 23: `documentStatus` follows the precedence rule**
     - **Validates: Requirements 6.13**
-  - [~] 10.7 Write unit tests for document error codes
+  - [x] 10.7 Write unit tests for document error codes
     - Each of the four error codes plus empty and self-referencing source lists
     - _Requirements: 6.6, 6.7, 6.9, 6.10, 6.11_
 
