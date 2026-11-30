@@ -216,7 +216,7 @@ Conventions for every task:
     - Search and filter update the list, an edit changes the derived expiry date shown elsewhere, masking and reveal, merge and split keep the file path multiset.
     - _Requirements: 10.7, 11.4, 11.9, 12.5, 27.4_
 
-- [ ] 10. Timeline and key dates
+- [x] 10. Timeline and key dates
   - [x] 10.1 Implement the Timeline screen
     - Two groups, member filter, "Show done" toggle off by default, item rows with status text and icon and member names, official note with link and the "check the official guidance" phrase, link to the document for `exp:<docId>`, and empty state with "Add a date".
     - Visual loop.
@@ -225,16 +225,16 @@ Conventions for every task:
     - Kinds allowed for the selected members' types, default lead days, optional recurrence (pre-filled for `recurringByDefault`), validation (`TITLE_REQUIRED`, `INVALID_DATE`, `INVALID_RECURRENCE`, `NO_MEMBER_SELECTED`), read-only derived expiry entries with an edit-document link, official note quote, and follow-up reminders only as user-confirmed suggestions labelled as not a deadline. Mark-done uses `markDone` and saves.
     - Visual loop.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.12, 17.13, 17.14, 21.4_
-  - [-] 10.3 Add Timeline and date form smoke tests
+  - [x] 10.3 Add Timeline and date form smoke tests
     - Past and later grouping renders, a recurring date advances on done, validation errors show their codes' messages.
     - _Requirements: 16.4, 17.4, 17.9, 27.4_
 
 - [ ] 11. Members
-  - [~] 11.1 Implement the Members screen and form
+  - [x] 11.1 Implement the Members screen and form
     - Groups by member type `plural` key, colour plus icon and text, form with field kinds and options from `FieldDef`, `MEMBER_NAME_REQUIRED`, ids from `nextId`, removal via `removeMember` with the `MEMBER_IN_USE` counts and "Edit those items" links, and empty state.
     - Visual loop.
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.7, 18.8, 18.9_
-  - [~] 11.2 Add Members smoke tests
+  - [x] 11.2 Add Members smoke tests
     - Create a member, refuse an empty name, refuse removal of a member in use with counts shown.
     - _Requirements: 18.3, 18.7, 27.4_
 
