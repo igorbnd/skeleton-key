@@ -1,0 +1,224 @@
+/* Shell and shared primitives. Token variables only; no colour literals. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sk-color-bg);
+  color: var(--sk-color-text);
+}
+
+.sk-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sk-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sk-skip-link {
+  position: absolute;
+  inset-inline-start: var(--sk-space-3);
+  top: var(--sk-space-3);
+  z-index: 10;
+  padding: var(--sk-space-2) var(--sk-space-4);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-color-accent);
+  color: var(--sk-color-accent-contrast);
+  transform: translateY(-200%);
+}
+
+.sk-skip-link:focus {
+  transform: none;
+}
+
+.sk-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-3) var(--sk-space-5);
+  padding: var(--sk-space-3) var(--sk-space-5);
+  background: var(--sk-color-surface);
+  border-block-end: 1px solid var(--sk-color-border);
+}
+
+.sk-app-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sk-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sk-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: 40px;
+  padding: 0 var(--sk-space-3);
+  border-radius: var(--sk-radius-sm);
+  color: var(--sk-color-text);
+  text-decoration: none;
+}
+
+.sk-nav a:hover {
+  background: color-mix(in srgb, var(--sk-color-accent) 8%, transparent);
+}
+
+.sk-nav a[aria-current='page'] {
+  color: var(--sk-color-accent);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--sk-color-accent);
+  border-radius: var(--sk-radius-sm) var(--sk-radius-sm) 0 0;
+}
+
+.sk-main {
+  flex: 1;
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: var(--sk-space-6) var(--sk-space-5);
+}
+
+.sk-heading {
+  margin: 0 0 var(--sk-space-4);
+  font-size: 2.07rem;
+  line-height: 1.2;
+  font-weight: 700;
+  max-width: 30ch;
+}
+
+.sk-main:focus {
+  outline: none;
+}
+
+.sk-heading:focus {
+  outline: none;
+}
+
+.sk-heading:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: 2px;
+}
+
+.sk-main p {
+  max-width: 70ch;
+}
+
+.sk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-4);
+}
+
+.sk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-3);
+}
+
+.sk-link {
+  color: var(--sk-color-accent);
+}
+
+.sk-footer {
+  padding: var(--sk-space-4) var(--sk-space-5);
+  border-block-start: 1px solid var(--sk-color-border);
+  color: var(--sk-color-text-muted);
+  font-size: 0.833rem;
+}
+
+.sk-footer p {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.sk-button,
+.sk-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sk-space-2);
+  min-height: 40px;
+  padding: 0 var(--sk-space-4);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sk-button:hover,
+.sk-icon-button:hover {
+  border-color: var(--sk-color-accent);
+}
+
+.sk-button-primary {
+  background: var(--sk-color-accent);
+  border-color: var(--sk-color-accent);
+  color: var(--sk-color-accent-contrast);
+}
+
+.sk-icon-button {
+  width: 40px;
+  padding: 0;
+}
+
+.sk-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--sk-color-text) 45%, transparent);
+}
+
+.sk-modal {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  width: min(32rem, calc(100vw - var(--sk-space-5)));
+  max-height: calc(100vh - var(--sk-space-5));
+  overflow: auto;
+  padding: var(--sk-space-5);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-lg);
+  background: var(--sk-color-surface);
+  box-shadow: var(--sk-elevation-2);
+}
+
+.sk-modal-title {
+  margin: 0 var(--sk-space-6) var(--sk-space-3) 0;
+  font-size: 1.44rem;
+}
+
+.sk-modal-description {
+  margin: 0 0 var(--sk-space-4);
+  color: var(--sk-color-text-muted);
+}
+
+.sk-modal-close {
+  position: absolute;
+  inset-block-start: var(--sk-space-3);
+  inset-inline-end: var(--sk-space-3);
+}
