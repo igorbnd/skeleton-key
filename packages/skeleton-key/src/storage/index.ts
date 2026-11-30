@@ -1,6 +1,12 @@
 // Public entry point of the storage module.
 export type { StorageError, SessionError, DomErrorContext } from './errors';
-export { errorCode, storageErrorKey, mapDomError } from './errors';
+export {
+  errorCode,
+  storageErrorKey,
+  mapDomError,
+  STORAGE_ERROR_CODES,
+  SESSION_ERROR_CODES,
+} from './errors';
 export type {
   AdapterCapabilities,
   AdapterDeps,

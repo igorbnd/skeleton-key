@@ -31,3 +31,4 @@
 
 ## Spec 3a `skeleton-key-ui`
 - 1.1 done: dependencies pinned (react 19.3.1, Radix, lucide-react, Source Sans 3, jsdom, testing-library, Tailwind v4, jsx-a11y, react-hooks), `./ui` and `./i18n` exports with empty entries, `react-jsx`, Vitest `node` and `dom` (jsdom) projects, ESLint clock and a11y rules, `THIRD_PARTY_LICENSES.md`. 452 tests, lint and typecheck pass.
+- 1.2 done: `STORAGE_ERROR_CODES` and `SESSION_ERROR_CODES` added to `storage/errors.ts` and the storage index (no behaviour change); `src/ui/errors.ts` has `UiErrorCode` and `UI_ERROR_CODES` (12 codes, including dev-only `INVALID_THEME_TOKEN` per design). `test/public-api.test.ts` pin updated for the two new exports. 452 tests, lint and typecheck pass.

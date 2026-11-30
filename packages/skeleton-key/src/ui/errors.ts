@@ -1,0 +1,21 @@
+/** Error codes raised by the UI layer. Codes only: never a path, name, title or date. */
+export type UiErrorCode =
+  | 'MEMBER_IN_USE'
+  | 'MEMBER_NAME_REQUIRED'
+  | 'TITLE_REQUIRED'
+  | 'NO_MEMBER_SELECTED'
+  | 'CATEGORY_NOT_ALLOWED'
+  | 'INVALID_LEAD_DAYS'
+  | 'HEIC_UNSUPPORTED'
+  | 'HEIC_DECODE_FAILED'
+  | 'NETWORK_MONITOR_UNSUPPORTED'
+  | 'I18N_MISSING_KEY'
+  | 'LOCALE_UNSUPPORTED'
+  | 'INVALID_THEME_TOKEN';
+
+/** Every UI code. `INVALID_THEME_TOKEN` is development-only but still needs an i18n key. */
+export const UI_ERROR_CODES = [
+  'MEMBER_IN_USE', 'MEMBER_NAME_REQUIRED', 'TITLE_REQUIRED', 'NO_MEMBER_SELECTED',
+  'CATEGORY_NOT_ALLOWED', 'INVALID_LEAD_DAYS', 'HEIC_UNSUPPORTED', 'HEIC_DECODE_FAILED',
+  'NETWORK_MONITOR_UNSUPPORTED', 'I18N_MISSING_KEY', 'LOCALE_UNSUPPORTED', 'INVALID_THEME_TOKEN',
+] as const satisfies readonly UiErrorCode[];

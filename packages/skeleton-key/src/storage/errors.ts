@@ -70,3 +70,15 @@ export const ALL_STORAGE_ERRORS: readonly StorageError[] = [
   'NOT_FOUND', 'CONFLICT', 'BACKUP_FAILED', 'WRITE_FAILED', 'QUOTA_EXCEEDED',
   'FOLDER_TOO_LARGE', 'ALREADY_EXISTS',
 ];
+
+/** Literal list of every StorageError code, for i18n completeness tests. */
+export const STORAGE_ERROR_CODES = [
+  'UNSUPPORTED', 'ABORTED', 'BLOCKED_FOLDER', 'PERMISSION_PROMPT_NEEDED', 'PERMISSION_DENIED',
+  'NOT_FOUND', 'CONFLICT', 'BACKUP_FAILED', 'WRITE_FAILED', 'QUOTA_EXCEEDED',
+  'FOLDER_TOO_LARGE', 'ALREADY_EXISTS',
+] as const satisfies readonly StorageError[];
+
+/** Session-only codes (not in StorageError). `INVALID_VAULT` is the object form's `code`. */
+export const SESSION_ERROR_CODES = [
+  'WRONG_APP', 'NO_CATEGORY', 'NO_FILES', 'SESSION_CLOSED', 'INVALID_VAULT',
+] as const;
