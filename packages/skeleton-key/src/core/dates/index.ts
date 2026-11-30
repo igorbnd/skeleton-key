@@ -9,7 +9,7 @@ export type DateErrorCode = 'INVALID_DATE';
 export type DateError = CoreError<DateErrorCode>;
 
 const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const MAX_DAYS = 3_652_059; // days since 1970-01-01 of 9999-12-31
+const MAX_DAYS = 2_932_896; // days since 1970-01-01 of 9999-12-31
 
 const invalid = (): Result<never, DateError> => err({ code: 'INVALID_DATE' });
 
