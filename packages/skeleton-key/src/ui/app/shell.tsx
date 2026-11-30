@@ -8,10 +8,13 @@ import type { MessageKey } from '../../i18n';
 import { LibraryEmptyState } from '../screens/library/empty-state';
 import { Welcome } from '../screens/welcome/welcome';
 import { DisclaimerFooter } from './disclaimer-footer';
+import { openTimeError, REMEMBERED_CAPABILITIES } from './error-class';
 import { useI18n } from './i18n-provider';
 import { serializeHash } from './route';
 import type { Route } from './route';
 import { useSession } from './session-provider';
+import { ConflictDialog, SessionBanners, SessionStateScreen, UnsavedIndicator } from './session-states';
+import { toSessionViewState } from './session-view-state';
 import { useHashRoute } from './use-hash-route';
 
 type Screen = Route['screen'];
@@ -41,12 +44,21 @@ const HEADING_KEY: Record<Screen, MessageKey> = {
 
 export function Shell({ config }: { config: AppConfig }): ReactNode {
   const { t } = useI18n();
-  const { session } = useSession();
+  const { session, permissionState, mode, lastError, rememberedName, capabilityReport } = useSession();
   const { route, navigate } = useHashRoute();
   // The demo leaves permissionState at idle, so an open session is what counts as open.
   const isOpen = session !== null;
   const effective: Route = !isOpen && !OPEN_ACCESS.has(route.screen) ? { screen: 'welcome' } : route;
   const screen = effective.screen;
+
+  // Blocking session state (Req 8.6 to 8.11, 8.16). Open-time errors count only while no session is open.
+  const openError = session === null ? openTimeError(lastError) : null;
+  const capabilities =
+    session?.capabilities ?? (rememberedName !== null && capabilityReport.fsAccess ? REMEMBERED_CAPABILITIES : null);
+  const view = toSessionViewState(permissionState, mode.mode, capabilities, openError);
+  const blocking = view.screen !== 'open' && view.screen !== 'welcome';
+  // With a session open the route stays mounted under the screen, so in-memory edits are kept.
+  const replaceRoute = blocking && session === null && (screen === 'welcome' || !OPEN_ACCESS.has(screen));
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -62,8 +74,10 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
   const wasOpen = useRef(isOpen);
   useEffect(() => {
     if (isOpen && !wasOpen.current && screen === 'welcome') navigate({ screen: 'dashboard' });
+    // `SESSION_CLOSED` drops the session: return to welcome (Req 8.17).
+    if (!isOpen && wasOpen.current && route.screen !== 'welcome') navigate({ screen: 'welcome' });
     wasOpen.current = isOpen;
-  }, [isOpen, screen, navigate]);
+  }, [isOpen, screen, route.screen, navigate]);
 
   useEffect(() => {
     document.title = config.name;
@@ -101,12 +115,15 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
             </ul>
           </nav>
         ) : null}
+        <UnsavedIndicator />
       </header>
+      <SessionBanners />
       <main id="sk-main" ref={mainRef} tabIndex={-1} className="sk-main">
         <h1 ref={headingRef} tabIndex={-1} className="sk-heading">
           {t(HEADING_KEY[screen])}
         </h1>
-        {screen === 'welcome' ? <Welcome config={config} /> : null}
+        {blocking ? <SessionStateScreen view={view} /> : null}
+        {screen === 'welcome' && !replaceRoute ? <Welcome config={config} /> : null}
         {screen === 'library' && session !== null && session.vault.documents.length === 0 ? (
           <LibraryEmptyState config={config} />
         ) : null}
@@ -118,6 +135,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
           </p>
         ) : null}
       </main>
+      <ConflictDialog />
       <DisclaimerFooter config={config} />
     </div>
   );

@@ -125,5 +125,8 @@
   "ui.createFolders.cancel": "Cancel",
   "ui.createFolders.close": "Close",
   "ui.createFolders.done": "Folders created.",
-  "ui.createFolders.invalidPath": "A folder name in this template is not valid."
+  "ui.createFolders.invalidPath": "A folder name in this template is not valid.",
+  "ui.session.invalidVault.cause": "Cause: {code}",
+  "ui.session.editsKept": "Your edits are still on screen and have not been lost.",
+  "ui.session.conflict.body": "Your edits are still on screen. Reload the file from disk, or keep your version as a copy first."
 }

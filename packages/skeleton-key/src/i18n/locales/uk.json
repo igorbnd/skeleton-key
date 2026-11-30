@@ -133,5 +133,8 @@
   "ui.createFolders.cancel": "Скасувати",
   "ui.createFolders.close": "Закрити",
   "ui.createFolders.done": "Теки створено.",
-  "ui.createFolders.invalidPath": "Назва теки в цьому шаблоні недійсна."
+  "ui.createFolders.invalidPath": "Назва теки в цьому шаблоні недійсна.",
+  "ui.session.invalidVault.cause": "Причина: {code}",
+  "ui.session.editsKept": "Ваші зміни досі на екрані й не втрачені.",
+  "ui.session.conflict.body": "Ваші зміни досі на екрані. Перезавантажте файл із диска або спершу збережіть свою версію як копію."
 }

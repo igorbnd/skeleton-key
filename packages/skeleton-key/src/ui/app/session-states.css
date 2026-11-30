@@ -1,0 +1,84 @@
+/* Session states, banners and the unsaved indicator. Token variables only. */
+.sk-banners {
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-3);
+  margin: 0;
+  padding: var(--sk-space-2) var(--sk-space-5);
+  background: var(--sk-color-status-upcoming-bg);
+  color: var(--sk-color-status-upcoming-fg);
+  border-block-end: 1px solid var(--sk-color-status-upcoming-fg);
+}
+
+.sk-banner span {
+  flex: 1 1 20rem;
+}
+
+.sk-banner svg {
+  flex: none;
+}
+
+.sk-banner-error {
+  background: var(--sk-color-status-overdue-bg);
+  color: var(--sk-color-status-overdue-fg);
+  border-block-end-color: var(--sk-color-status-overdue-fg);
+}
+
+.sk-banner .sk-button {
+  min-height: 32px;
+}
+
+.sk-unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  margin: 0;
+  margin-inline-start: auto;
+  padding: var(--sk-space-1) var(--sk-space-3);
+  border: 1px solid var(--sk-color-status-due-soon-fg);
+  border-radius: 999px;
+  background: var(--sk-color-status-due-soon-bg);
+  color: var(--sk-color-status-due-soon-fg);
+  font-weight: 600;
+}
+
+.sk-state {
+  display: flex;
+  gap: var(--sk-space-4);
+  align-items: flex-start;
+  padding: var(--sk-space-5);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface);
+  margin-block-end: var(--sk-space-5);
+}
+
+.sk-state-icon {
+  flex: none;
+  margin-block-start: 0.1em;
+  color: var(--sk-color-accent);
+}
+
+.sk-state[data-screen='invalid-vault'] .sk-state-icon {
+  color: var(--sk-color-status-overdue-fg);
+}
+
+.sk-state-reason {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.sk-state p {
+  margin: 0;
+}
+
+.sk-modal-actions {
+  margin-block-start: var(--sk-space-4);
+}

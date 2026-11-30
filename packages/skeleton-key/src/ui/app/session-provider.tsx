@@ -74,6 +74,12 @@ export interface SessionProviderValue {
   save(next: Vault): Promise<SessionResult<void>>;
   reload(): Promise<SessionResult<void>>;
   resolveConflict(choice: 'reload' | 'keep-copy'): Promise<SessionResult<void>>;
+  /** Saves again the vault of the last failed save (or the session's in-memory vault). */
+  retrySave(): Promise<SessionResult<void>>;
+  /** Hides the current error banner. Edits stay in memory. */
+  dismissError(): void;
+  /** True after a save in a mode that delivers by download (Req 8.5). */
+  downloadedNotice: boolean;
   createFolders(paths: RelPath[]): Promise<SessionResult<void>>;
   addDocuments(
     files: readonly FileLike[],
@@ -190,6 +196,8 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
   const pickedHandleRef = useRef<DirHandleLike | null>(null);
   const pickErrorRef = useRef<StorageError | null>(null);
   const generation = useRef(0);
+  const attemptRef = useRef<Vault | null>(null);
+  const [downloadedNotice, setDownloadedNotice] = useState(false);
 
   const store = useMemo<HandleStore | null>(
     () => (env.indexedDB ? createHandleStore({ indexedDB: env.indexedDB, now: clock.now }) : null),
@@ -371,7 +379,8 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       const c = controllerRef.current;
       if (c === null) return;
       await c.reconnect();
-      if (c.state === 'open' && handleRef.current) {
+      // A live session keeps its in-memory edits: only the permission came back (Req 8.16).
+      if (c.state === 'open' && handleRef.current && sessionRef.current === null) {
         await openOn(FsAccessAdapter.fromHandle(handleRef.current, adapterDeps));
       }
     },
@@ -407,6 +416,11 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       setLastError(res.error);
       const code = errorCode(res.error);
       if (isPermissionCode(code)) controllerRef.current?.reportFailure(code);
+      if (code === 'SESSION_CLOSED') {
+        // The session is gone: drop it so the shell returns to welcome (Req 8.17).
+        sessionRef.current = null;
+        setSession(null);
+      }
     }
     setRevision((n) => n + 1);
     return res;
@@ -414,10 +428,26 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
 
   const noSession = <T,>(): SessionResult<T> => err('NOT_FOUND');
 
+  const noteSaved = useCallback((res: SessionResult<unknown>): void => {
+    setDownloadedNotice(res.ok && sessionRef.current?.capabilities.write === 'download');
+  }, []);
   const save = useCallback(
-    (next: Vault) => (sessionRef.current ? settle(sessionRef.current.save(next)) : Promise.resolve(noSession<void>())),
-    [settle],
+    async (next: Vault): Promise<SessionResult<void>> => {
+      if (!sessionRef.current) return noSession<void>();
+      attemptRef.current = next;
+      const res = await settle(sessionRef.current.save(next));
+      if (res.ok) attemptRef.current = null;
+      noteSaved(res);
+      return res;
+    },
+    [settle, noteSaved],
   );
+  const retrySave = useCallback(async (): Promise<SessionResult<void>> => {
+    const s = sessionRef.current;
+    if (!s) return noSession<void>();
+    return save(s.pendingVault ?? attemptRef.current ?? s.vault);
+  }, [save]);
+  const dismissError = useCallback((): void => setLastError(null), []);
   const reload = useCallback(
     () => (sessionRef.current ? settle(sessionRef.current.reload()) : Promise.resolve(noSession<void>())),
     [settle],
@@ -433,11 +463,13 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
     [settle],
   );
   const addDocuments = useCallback(
-    (files: readonly FileLike[], opts: AddOptions) =>
-      sessionRef.current
-        ? settle(sessionRef.current.addDocuments(files, opts))
-        : Promise.resolve(noSession<{ documentIds: string[] }>()),
-    [settle],
+    async (files: readonly FileLike[], opts: AddOptions) => {
+      if (!sessionRef.current) return noSession<{ documentIds: string[] }>();
+      const res = await settle(sessionRef.current.addDocuments(files, opts));
+      noteSaved(res);
+      return res;
+    },
+    [settle, noteSaved],
   );
 
   const value = useMemo<SessionProviderValue>(
@@ -458,12 +490,16 @@ export function SessionProvider({ config, children, env: envProp }: SessionProvi
       save,
       reload,
       resolveConflict,
+      retrySave,
+      dismissError,
+      downloadedNotice,
       createFolders,
       addDocuments,
     }),
     [
       capabilityReport, mode, permissionState, session, revision, lastError, rememberedName, clock, env,
-      openDemo, openFolder, reconnect, forgetFolder, save, reload, resolveConflict, createFolders, addDocuments,
+      openDemo, openFolder, reconnect, forgetFolder, save, reload, resolveConflict, retrySave, dismissError,
+      downloadedNotice, createFolders, addDocuments,
     ],
   );
 

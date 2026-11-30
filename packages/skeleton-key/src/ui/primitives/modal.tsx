@@ -26,10 +26,12 @@ export interface ModalProps {
   description?: string;
   /** Accessible name of the close button, already translated. */
   closeLabel: string;
+  /** False for a dialog that must be answered: no close button, Escape or outside click. Default true. */
+  dismissible?: boolean;
   children: ReactNode;
 }
 
-export function Modal({ open, onOpenChange, title, description, closeLabel, children }: ModalProps): ReactNode {
+export function Modal({ open, onOpenChange, title, description, closeLabel, dismissible = true, children }: ModalProps): ReactNode {
   useEffect(() => (open ? lockScroll() : undefined), [open]);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -37,6 +39,12 @@ export function Modal({ open, onOpenChange, title, description, closeLabel, chil
         <Dialog.Overlay className="sk-modal-overlay" />
         <Dialog.Content
           className="sk-modal"
+          {...(dismissible
+            ? {}
+            : {
+                onEscapeKeyDown: (e: Event) => e.preventDefault(),
+                onInteractOutside: (e: Event) => e.preventDefault(),
+              })}
           {...(description === undefined ? { 'aria-describedby': undefined } : {})}
         >
           <Dialog.Title className="sk-modal-title">{title}</Dialog.Title>
@@ -44,9 +52,11 @@ export function Modal({ open, onOpenChange, title, description, closeLabel, chil
             <Dialog.Description className="sk-modal-description">{description}</Dialog.Description>
           )}
           <div className="sk-modal-body">{children}</div>
-          <Dialog.Close className="sk-icon-button sk-modal-close" aria-label={closeLabel}>
-            <X size={20} strokeWidth={1.75} aria-hidden="true" />
-          </Dialog.Close>
+          {dismissible ? (
+            <Dialog.Close className="sk-icon-button sk-modal-close" aria-label={closeLabel}>
+              <X size={20} strokeWidth={1.75} aria-hidden="true" />
+            </Dialog.Close>
+          ) : null}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
