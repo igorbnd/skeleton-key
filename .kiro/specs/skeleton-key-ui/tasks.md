@@ -191,41 +191,41 @@ Conventions for every task:
     - Demo opens and shows the banner. A failed manifest shows the message and keeps the actions. A `CONFLICT` result opens the dialog with both actions. A `PERMISSION_DENIED` save shows needs-permission and keeps the edit.
     - _Requirements: 6.6, 6.7, 8.12, 8.16, 27.4_
 
-- [ ] 8. Dashboard
-  - [~] 8.1 Implement the Dashboard screen
+- [x] 8. Dashboard
+  - [x] 8.1 Implement the Dashboard screen
     - Next five dates, counts, per-member summary by type `plural` key, missing-expiry and missing-files warnings with plural messages, navigation to filtered Library or Timeline, empty, loading and error states, and the News_Slot when configured.
     - Visual loop.
     - _Requirements: 9.4, 9.5, 9.7, 9.8, 9.9, 9.10, 9.11, 22.7_
-  - [~] 8.2 Add Dashboard smoke tests
+  - [x] 8.2 Add Dashboard smoke tests
     - Renders counts for the fixture, empty states, and warning links write the expected hash.
     - _Requirements: 9.7, 9.8, 9.9, 27.4_
 
-- [ ] 9. Library
-  - [~] 9.1 Implement the Library tree, list, search and filters
+- [x] 9. Library
+  - [x] 9.1 Implement the Library tree, list, search and filters
     - Tree and list with the roles of a tree and a listbox, arrow-key navigation, search with the metadata-only note, filters by member, category and expiry status, hash-encoded filters, document rows with status as text and icon, "Unreviewed" count and filter, empty states and "Clear filters". No file reads to render the list.
     - Visual loop.
     - _Requirements: 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14, 22.7_
-  - [~] 9.2 Implement the document detail panel and form
+  - [x] 9.2 Implement the document detail panel and form
     - Fields, `documentFields`, masked number with "Show" that resets on selection change, category picker via `categoriesForSelection`, validation (`TITLE_REQUIRED`, `INVALID_DATE`), per-file label and status, mark reviewed, pending state, and a save through `session.save`. Nothing written to console, title or hash.
     - Visual loop.
     - _Requirements: 11.1, 11.2, 11.3, 11.6, 11.7, 11.8, 11.9, 11.10, 11.11, 11.12, 11.13_
-  - [~] 9.3 Implement merge and split
+  - [x] 9.3 Implement merge and split
     - Multi-select, "Merge into one document" with target choice and confirmation text, "Split off this file" disabled for single-file documents with a reason, core code messages, one save per action, selection of the result, and a polite live-region announcement.
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
-  - [~] 9.4 Add Library smoke tests
+  - [x] 9.4 Add Library smoke tests
     - Search and filter update the list, an edit changes the derived expiry date shown elsewhere, masking and reveal, merge and split keep the file path multiset.
     - _Requirements: 10.7, 11.4, 11.9, 12.5, 27.4_
 
 - [ ] 10. Timeline and key dates
-  - [~] 10.1 Implement the Timeline screen
+  - [x] 10.1 Implement the Timeline screen
     - Two groups, member filter, "Show done" toggle off by default, item rows with status text and icon and member names, official note with link and the "check the official guidance" phrase, link to the document for `exp:<docId>`, and empty state with "Add a date".
     - Visual loop.
     - _Requirements: 16.5, 16.7, 16.8, 16.9, 21.1, 21.2, 21.7, 22.7_
-  - [~] 10.2 Implement the date form and mark-done wiring
+  - [x] 10.2 Implement the date form and mark-done wiring
     - Kinds allowed for the selected members' types, default lead days, optional recurrence (pre-filled for `recurringByDefault`), validation (`TITLE_REQUIRED`, `INVALID_DATE`, `INVALID_RECURRENCE`, `NO_MEMBER_SELECTED`), read-only derived expiry entries with an edit-document link, official note quote, and follow-up reminders only as user-confirmed suggestions labelled as not a deadline. Mark-done uses `markDone` and saves.
     - Visual loop.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.12, 17.13, 17.14, 21.4_
-  - [~] 10.3 Add Timeline and date form smoke tests
+  - [-] 10.3 Add Timeline and date form smoke tests
     - Past and later grouping renders, a recurring date advances on done, validation errors show their codes' messages.
     - _Requirements: 16.4, 17.4, 17.9, 27.4_
 

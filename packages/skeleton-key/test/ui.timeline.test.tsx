@@ -89,6 +89,16 @@ describe('Timeline', () => {
     );
   });
 
+  it('puts earlier dates under the past heading and the rest under today and later (16.4)', async () => {
+    await openTimeline(fixtureVault(true));
+    const pastHeading = screen.getByRole('heading', { name: en['ui.timeline.group.past'] });
+    const laterHeading = screen.getByRole('heading', { name: en['ui.timeline.group.later'] });
+    const e1 = screen.getByText('Date e1');
+    const e2 = screen.getByText('Date e2');
+    const after = (a: Node, b: Node): boolean => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(after(pastHeading, e1) && after(e1, laterHeading)).toBe(true);
+    expect(after(laterHeading, e2)).toBe(true);
+  });
   it('filters by member through the hash and reveals done dates on request (16.5, 16.6)', async () => {
     await openTimeline(fixtureVault(true), '#/timeline?member=m2');
     await waitFor(() => expect(screen.queryByText('Date e1')).toBeNull());

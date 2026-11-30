@@ -663,6 +663,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796074592925
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796074867932
       }
     ],
     "6.1 Implement the session provider": [
@@ -670,6 +675,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844096
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796074872740
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075052713
       }
     ],
     "6.2 Implement SkeletonKeyApp, the shell and shared primitives": [
@@ -677,6 +692,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844203
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075055502
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075374985
       }
     ],
     "6.3 Add the DOM test setup and shell smoke tests": [
@@ -684,6 +709,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844311
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075378238
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075479687
       }
     ],
     "7.1 Implement the Welcome screen": [
@@ -691,6 +726,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844396
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075483103
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075810098
       }
     ],
     "7.2 Implement session state screens, banners and the conflict dialog": [
@@ -698,6 +743,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844543
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075813231
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076333286
       }
     ],
     "7.3 Add smoke tests for Welcome and session states": [
@@ -705,6 +760,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844629
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076336278
       }
     ],
     "8.1 Implement the Dashboard screen": [
@@ -712,6 +772,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844728
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076482947
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076759822
       }
     ],
     "8.2 Add Dashboard smoke tests": [
@@ -719,6 +789,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844814
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076763851
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076895938
       }
     ],
     "9.1 Implement the Library tree, list, search and filters": [
@@ -726,6 +806,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072844917
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076899086
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796077372159
       }
     ],
     "9.2 Implement the document detail panel and form": [
@@ -733,6 +823,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845014
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796077375600
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796077948345
       }
     ],
     "9.3 Implement merge and split": [
@@ -740,6 +840,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845113
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796077951405
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078229679
       }
     ],
     "9.4 Add Library smoke tests": [
@@ -747,6 +857,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845251
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078232549
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078376406
       }
     ],
     "10.1 Implement the Timeline screen": [
@@ -754,6 +874,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845365
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078379845
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078670193
       }
     ],
     "10.2 Implement the date form and mark-done wiring": [
@@ -761,6 +891,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845464
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078673225
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796079057352
       }
     ],
     "10.3 Add Timeline and date form smoke tests": [
@@ -768,6 +908,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072845575
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796079060434
       }
     ],
     "11.1 Implement the Members screen and form": [
@@ -992,6 +1137,27 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796074588211
+      }
+    ],
+    "6. React shell and session provider": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796075479796
+      }
+    ],
+    "8. Dashboard": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796076896053
+      }
+    ],
+    "9. Library": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796078376531
       }
     ]
   }
