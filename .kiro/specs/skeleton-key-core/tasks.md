@@ -235,56 +235,56 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - Signature bytes for PDF, PNG, JPEG, GIF, WebP, HEIC; extension fallback; reserved names (`con.txt`); `(2)`, `(3)` suffix order
     - _Requirements: 11.2, 11.4, 11.8_
 
-- [ ] 13. ICS exporter
-  - [~] 13.1 Implement `toIcs`
+- [x] 13. ICS exporter
+  - [x] 13.1 Implement `toIcs`
     - Add `src/core/ics/index.ts`: VEVENT/VALARM per design, `TRIGGER:PT0S` for zero lead days, single next occurrence for recurring entries with warnings on error, escaping, UTF-8 safe folding at 75 octets, CRLF
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.9, 9.10, 9.13_
-  - [~] 13.2 Write property test for escaping round trip
+  - [x] 13.2 Write property test for escaping round trip
     - **Property 33: ICS text escaping round-trips**
     - Use a minimal test parser (unfold, unescape) kept in the test directory
     - **Validates: Requirements 9.8**
-  - [~] 13.3 Write property test for line folding
+  - [x] 13.3 Write property test for line folding
     - **Property 34: ICS line folding is always valid UTF-8 within 75 octets**
     - **Validates: Requirements 9.11**
-  - [~] 13.4 Write property test for UID stability
+  - [x] 13.4 Write property test for UID stability
     - **Property 35: ICS UIDs are stable**
     - **Validates: Requirements 9.6, 9.12**
-  - [~] 13.5 Write property test for discreet mode
+  - [x] 13.5 Write property test for discreet mode
     - **Property 36: Discreet mode leaks no identifying text**
     - **Validates: Requirements 9.13**
-  - [~] 13.6 Write unit tests for the ICS fixture
+  - [x] 13.6 Write unit tests for the ICS fixture
     - One representative VEVENT/VALARM, `PT0S` boundary, `done` entries skipped, no `RRULE`, warning for an invalid recurring entry
     - _Requirements: 9.2, 9.3, 9.4, 9.5_
 
-- [ ] 14. Config module
-  - [~] 14.1 Implement `AppConfig` types and validators
+- [x] 14. Config module
+  - [x] 14.1 Implement `AppConfig` types and validators
     - Add `src/core/config/index.ts`: `AppConfig` and sub-types, `validateAppConfig` (collects all errors), `defineApp` (throws listing codes and pointers), `categoriesFor`, `validateAgainstConfig`
     - Add one valid fixture config in `test/fixtures/` (domain-neutral words only)
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.10, 12.11, 12.12_
-  - [~] 14.2 Write property test for valid configs
+  - [x] 14.2 Write property test for valid configs
     - **Property 44: Every generated valid `AppConfig` is accepted, and folder templates stay in bounds**
     - Define the `appConfig` arbitrary in `test/arbitraries.ts`; also assert the fixture config passes
     - **Validates: Requirements 12.9**
-  - [~] 14.3 Write property test for `categoriesFor`
+  - [x] 14.3 Write property test for `categoriesFor`
     - **Property 45: `categoriesFor` returns only allowed categories, in order**
     - **Validates: Requirements 12.10**
-  - [~] 14.4 Write property test for `validateAgainstConfig`
+  - [x] 14.4 Write property test for `validateAgainstConfig`
     - **Property 46: `validateAgainstConfig` warns exactly on mismatches**
     - **Validates: Requirements 12.11, 12.12**
-  - [~] 14.5 Write unit tests for config error codes
+  - [x] 14.5 Write unit tests for config error codes
     - `DUPLICATE_ID`, `INVALID_DATA_DIR`, `UNKNOWN_MEMBER_TYPE`, `UNKNOWN_CATEGORY`, `INVALID_CONFIG` (negative lead days, non-https link, bad country); several errors returned together; `defineApp` throw message
     - _Requirements: 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8_
 
-- [~] 15. Checkpoint - Ensure all tests pass
+- [x] 15. Checkpoint - Ensure all tests pass
   - Run the full suite, lint and typecheck. Fix failures. Stop and ask only for the conditions in `.kiro/steering/planning-input.md`.
 
-- [ ] 16. Public entry and guard verification
-  - [~] 16.1 Wire the public entry point
+- [x] 16. Public entry and guard verification
+  - [x] 16.1 Wire the public entry point
     - Export every module's public API from `src/core/index.ts` and re-export from `src/index.ts`; add a test importing from `@skeleton-key/kit/core` and checking each documented function exists
     - Run the foundation guard against all of `src/` and fix any violation
     - _Requirements: 1.1, 1.2, 13.1, 13.5, 13.6, 13.8_
 
-- [~] 17. Final wrap-up
+- [x] 17. Final wrap-up
   - Run the full suite with `FC_NUM_RUNS=1000`, `pnpm lint`, `pnpm typecheck` (or `tsc --noEmit`) and the foundation guard; all must pass
   - Run the privacy-auditor agent on the spec's diff and fix violations
   - Update `.kiro/steering/tech.md` and `structure.md` if conventions changed (module layout, test naming, `FC_NUM_RUNS` setup)

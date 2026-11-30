@@ -22,3 +22,4 @@ scripts/               create-app.ts, foundation-stats.ts
 - **D-16 prove it:** `templates/starter`, `pnpm create-app`, `pnpm foundation:stats`, `docs/foundation.md`.
 - **D-17 extractable apps:** everything an app needs lives in `apps/<name>/`. Kit dependency is `workspace:*`.
 - Kit entry points live in `src/<module>/index.ts`. Import across modules only through those index files.
+- Core modules (`src/core/`): `result`, `schema`, `migrations`, `paths`, `dates`, `recurrence`, `reconcile`, `documents`, `search`, `files`, `ics`, `config`. Public entry: `@skeleton-key/kit/core`. Property tests are named `core-P<n> <module>: <property>`; the design's numbers differ from the requirement tags.

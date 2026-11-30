@@ -296,3 +296,6 @@ Result and error-code convention: every expected failure returns `{ ok: false; e
 | 10 | The core forbids `Date.now`, `new Date` and similar by a source scan. | Enforces D-2 and D-8 mechanically (steering `dates.md`). | Test fixtures outside `src/core` may still use `Date`. |
 | 11 | The Kit test config sets `numRuns` to 1000 when `CI` is set. | `tech.md` requires 1000 in CI, 100 locally. | None beyond test speed. |
 | 12 | P24 to P27 (news) are not in this spec. | They belong to spec 4. | None. |
+| 13 | `validateAgainstConfig` treats `uncategorised` as a reserved id that is always accepted. | `reconcile` assigns it to every file in an unmapped folder, so warning on it would flag every unreviewed file. | The UI never needs to filter it out. |
+| 14 | `sanitizeFileName` keeps the whole name as the stem when the extension is empty, over 32 bytes, or the stem ends in a dot or space. | Found by [P42] (see the usage log): truncation could otherwise make a second pass read a different extension. | [P36] "keeps the extension" holds for ordinary names, not for these ambiguous ones. |
+| 15 | `mergeDocuments` includes the target's notes only when non-empty after trimming, and leaves them untouched when no source has notes. | Avoids leading blank lines and needless edits. | Matches [P21] as tested. |

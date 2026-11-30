@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1 to 12. Next: 13 (ICS), then AppConfig, foundation guards, wrap-up.
+**Phase:** Spec 1 `skeleton-key-core` complete (157 tests, all green at 1000 runs). Next: Spec 2 `vault-storage` (new Spec-agent chat). Not yet pushed.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -9,7 +9,7 @@
 - Planning pass for spec 1 recorded in `docs/kiro-usage-log.md`.
 
 ## Next
-- New Spec-agent chat for `skeleton-key-core` (prompt given in the Phase 0 hand-off).
+- New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
 
 ## Blockers
 - None. MCP servers may need enabling in Kiro's MCP panel on first use.

@@ -69,3 +69,25 @@ Gaps and risks found in planning, with decisions (most important first):
 - **PBT finding (core-P42, `sanitizeFileName` idempotence).** Shrunk counterexample: a long name with no usable extension, containing `..` followed by a short tail (`...x..x😀...`). The first pass truncated the whole name, which left a short tail after the last dot. The second pass read that tail as an extension and trimmed the dot before it, so the output changed. Fix: a split is ambiguous, and the whole name stays the stem, when the extension is empty or over 32 bytes or the stem ends in a dot or space. The ext-kept half of P41 now excludes stems that end in a dot or space (documented in the test), since such names deliberately have no extension.
 - Merge notes decision: the target's notes are included only when non-empty after trimming, and unchanged when no source has notes.
 - Environment: a few chained shell commands hung with exit -1 (heredoc plus typecheck). Writing files with the editor tool and running checks in separate calls avoided it.
+
+## 2026-11-30 Spec 1 `skeleton-key-core` complete
+- **Kiro features:** spec (requirements, design, tasks with a wave graph), steering (`dates.md` and the foundation guard shaped several tests), hooks (foundation-guard, core-tests), property-based testing (46 designed properties, named `core-P1` to `core-P46`).
+- **Result:** 12 core modules, 157 tests, all passing at `FC_NUM_RUNS=1000`; lint and typecheck clean; the foundation guard passes (no domain words, core imports only `zod` and core files, no clock or I/O).
+- **Privacy check (manual, the privacy-auditor sub-agent is not callable from this chat):** grep of `src/` for `console`, `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon` and dynamic `import()` found nothing. No dependency was added beyond `zod` and `fast-check`. Error values carry codes and JSON pointers only, and a unit test asserts that a rejected path is not echoed.
+- **PBT findings:** `MAX_DAYS` was wrong (fixed in task 4.1); the `sanitizeFileName` idempotence counterexample (see the earlier entry); test-side fixes for P31 (search bound), P4 (timeout from a `filter`) and P26 (returning an `expect`).
+- **Deviations:** items 13 to 15 added to the requirements table (`uncategorised` exempt, ambiguous extension rule, merge notes).
+- **Surprise:** fast-check reads a property function's return value as a boolean, so `return expect(...)` makes a passing property fail.
+
+### Kiro planning pass: `vault-storage`
+Gaps and decisions (most important first):
+1. **Hashing.** Core forbids `crypto`, but `FileVersion.sha256` needs SubtleCrypto. *Decision:* hashing lives in `storage/` behind an injectable `sha256(bytes)` (default SubtleCrypto), so tests can use a deterministic stub.
+2. **Clock and ids.** The session needs `now` for backup names and `nextId` for `reconcile`. *Decision:* `openSession(adapter, config, { today, now, nextId })`; the browser wiring supplies them.
+3. **Backup names must sort chronologically** and avoid colons. *Decision:* `vault-YYYYMMDDTHHMMSSZ.json`; two saves in the same second get a `-2` suffix so rotation and "newest" stay well defined.
+4. **P30 "newest backup equals content before the last save"** has no meaning on the first save, when no vault file exists. *Decision:* no backup then; the property is stated for saves after the first.
+5. **Touch-only edits (P31).** *Decision:* the hash is the only authority. A matching hash never conflicts and a different hash always does, even if size and time are unchanged.
+6. **`FileInputAdapter` has no write path.** *Decision:* `write: 'download'` returns `{ kind: 'downloaded' }` and never advances `expected`; the in-memory vault stays the source of truth until reload.
+7. **Permission machine (P33)** is a pure reducer `(state, event) => { state, effects }`, so "no `requestPermission` without a user gesture" is checked on the reducer, not on browser calls.
+8. **`FakeDirectoryHandle` fidelity.** Failures must be injectable at write, close and rename, by operation name and call index, to test P34.
+9. **Demo manifest** is app data. *Decision:* `MemoryAdapter.fromManifest(url, fetchFn)` takes an injected `fetch`, so tests never touch the network.
+10. **`addDocuments` ordering (P40).** Files are written, then the vault is saved. *Decision:* on a failed save the session keeps the new documents in memory and returns the error; the next reload shows the files as Unreviewed.
+11. **Open item from spec 1 deviation 9:** marking a recurring date done and advancing it is a spec 3a design task.
