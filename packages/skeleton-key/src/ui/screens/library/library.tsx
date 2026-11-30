@@ -7,6 +7,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { documentStatus } from '../../../core';
 import type { AppConfig, Document, DocumentStatus, IsoDate, Vault } from '../../../core';
 import type { MessageKey } from '../../../i18n';
+import type { SessionResult } from '../../../storage';
 import { useI18n } from '../../app/i18n-provider';
 import type { LibraryFilterState } from '../../app/route';
 import { useSession } from '../../app/session-provider';
@@ -14,6 +15,7 @@ import { useHashRoute } from '../../app/use-hash-route';
 import { formatIsoDate } from '../../format/date';
 import { resolveIcon } from '../../icons';
 import { StatusChip } from '../../primitives/status-chip';
+import { DocumentDetail } from './document-detail';
 import { LibraryEmptyState } from './empty-state';
 import { hasActiveFilter, nextIndex, toModelInputs, withFilter } from './filters';
 import { buildLibraryModel } from './model';
@@ -58,9 +60,11 @@ export interface LibraryViewProps {
   onFilter: (next: LibraryFilterState | undefined) => void;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
+  /** Saves the next vault through the session provider. */
+  onSave: (next: Vault) => Promise<SessionResult<void>>;
 }
 
-export function LibraryView({ vault, config, today, revision, filter, onFilter, selectedId, onSelect }: LibraryViewProps): ReactNode {
+export function LibraryView({ vault, config, today, revision, filter, onFilter, selectedId, onSelect, onSave }: LibraryViewProps): ReactNode {
   const { t, tPlural, locale } = useI18n();
   const searchId = useId();
   const noteId = useId();
@@ -83,6 +87,7 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
     [vault.documents, revision],
   );
 
+  const selectedDoc = selectedId === null ? undefined : vault.documents.find((d) => d.id === selectedId);
   const categoryLabel = (id: string): string => {
     const c = config.categories.find((x) => x.id === id);
     return c ? t(c.label as MessageKey) : t('ui.library.uncategorised');
@@ -301,6 +306,16 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
           </ul>
         )}
       </div>
+      <section className="sk-lib-detail" aria-label={t('ui.detail.title')}>
+        {selectedDoc ? (
+          <DocumentDetail key={selectedDoc.id} doc={selectedDoc} vault={vault} config={config} onSave={onSave} />
+        ) : (
+          <div className="sk-empty sk-detail-empty">
+            <h2 className="sk-subheading">{t('ui.detail.empty.title')}</h2>
+            <p className="sk-muted">{t('ui.detail.empty.body')}</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -361,7 +376,7 @@ function DocumentRow({ doc, selected, tabbable, categoryLabel, members, expiry, 
 
 /** Library route: reads the filter from the hash and keeps the selected row in local state. */
 export function Library({ config }: { config: AppConfig }): ReactNode {
-  const { session, clock, revision } = useSession();
+  const { session, clock, revision, save } = useSession();
   const { route, replace } = useHashRoute();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   if (session === null) return null;
@@ -377,6 +392,7 @@ export function Library({ config }: { config: AppConfig }): ReactNode {
       onFilter={(next) => replace(next ? { screen: 'library', filter: next } : { screen: 'library' })}
       selectedId={selectedId}
       onSelect={setSelectedId}
+      onSave={save}
     />
   );
 }
