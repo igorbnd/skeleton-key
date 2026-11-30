@@ -7,7 +7,8 @@ import { isoDate, numRuns } from './arbitraries';
 /**
  * Reference model: a plain calendar table built by walking forward one day at a
  * time (no formulas shared with the implementation). The index of a date is its
- * day count; `ORIGIN` is the index of 1900-01-01. The table spans 1700 to 2400 so * offsets from dates in 1900..2100 stay inside it.
+ * day count; `ORIGIN` is the index of 1900-01-01. The table spans 1700 to 2400 so
+ * offsets from dates in 1900..2100 stay inside it.
  */
 const leap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const mlen = (y: number, m: number): number => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]!;

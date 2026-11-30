@@ -27,40 +27,40 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - Make sure `pnpm lint` runs the rules
     - _Requirements: 13.3, 13.4, 13.8, 1.2_
 
-- [ ] 2. Data model types and shared arbitraries
-  - [-] 2.1 Define the Vault types and base arbitraries
+- [x] 2. Data model types and shared arbitraries
+  - [x] 2.1 Define the Vault types and base arbitraries
     - Add `src/core/schema/types.ts` and a type-only `src/core/schema/index.ts` exporting `Vault`, `Member`, `Document`, `DocFile`, `Fingerprint`, `DateEntry`, `RecurrenceRule`, `VaultSettings`, `DiskFile`, `DocumentStatus`, `Status`, `VaultError`, `VaultErrorCode`
     - Add `RelPath` and `IsoDate` branded types (in `paths` and `dates` indexes when those exist; declare here first and re-export later)
     - Extend `test/arbitraries.ts` with `relPathString`, `recurrenceRule` (valid and occasionally invalid), `dateEntry`, `unicodeStressString` (Cyrillic, combining marks, emoji)
     - _Requirements: 1.3, 1.10, 2.10_
 
 - [ ] 3. Path module
-  - [~] 3.1 Implement `toRelPath` and `inferCategory`
+  - [x] 3.1 Implement `toRelPath` and `inferCategory`
     - Add `src/core/paths/index.ts` following the design algorithms (NFC, backslash to slash, drop empty and `.` segments, reject `..`, control characters and empty result)
     - Define the `CategoryConfig` type needed by `inferCategory` in a form `config` can reuse
     - _Requirements: 4.1, 4.2, 4.5, 4.6, 4.7_
-  - [~] 3.2 Write property test for `toRelPath` safety
+  - [x] 3.2 Write property test for `toRelPath` safety
     - **Property 10: `toRelPath` output is always safe**
     - **Validates: Requirements 4.3**
-  - [~] 3.3 Write property test for `toRelPath` idempotence
+  - [-] 3.3 Write property test for `toRelPath` idempotence
     - **Property 11: `toRelPath` is idempotent on RelPath values**
     - **Validates: Requirements 4.4**
   - [~] 3.4 Write property test for category inference
     - **Property 12: Category inference is deterministic and defaults safely**
     - **Validates: Requirements 4.8**
-  - [~] 3.5 Write unit tests for paths
+  - [-] 3.5 Write unit tests for paths
     - Concrete cases: leading slash, `a//b`, `./a`, `../a`, control character, number-prefixed folder alias (`01 Identity`), single segment returns `uncategorised`, first category wins on alias clash
     - _Requirements: 4.1, 4.2, 4.5, 4.6, 4.7_
 
 - [ ] 4. Date module
-  - [~] 4.1 Implement ISO date arithmetic
+  - [x] 4.1 Implement ISO date arithmetic
     - Add `src/core/dates/index.ts` with `isValidIsoDate`, `addDays`, `diffDays`, `addMonths`, `compareIso` using integer days-from-civil, no `Date` object; month-end clamping
     - _Requirements: 7.1, 7.2, 7.4_
-  - [~] 4.2 Write property test against a reference model
+  - [x] 4.2 Write property test against a reference model
     - **Property 24: ISO date arithmetic matches a reference model**
     - Reference: independent day count since 1900-01-01 over 1900-01-01 to 2100-12-31, including 29 February
     - **Validates: Requirements 7.3**
-  - [~] 4.3 Implement derived dates, status and ordering
+  - [x] 4.3 Implement derived dates, status and ordering
     - Add `deriveDates`, `statusOf`, `resolveLeadDays`, `sortDates`, `upcoming` to the dates module
     - _Requirements: 7.5, 7.6, 7.7, 7.8, 7.10, 7.12_
   - [~] 4.4 Write property test for `deriveDates`
@@ -82,12 +82,12 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
   - [~] 4.9 Write property test for `upcoming`
     - **Property 30: `upcoming` filters, sorts and limits correctly**
     - **Validates: Requirements 7.12**
-  - [~] 4.10 Write unit tests for date errors and clamping
+  - [-] 4.10 Write unit tests for date errors and clamping
     - `2026-02-30` returns `INVALID_DATE`; 31 January plus one month clamps to 28/29 February; input arrays are not mutated
     - _Requirements: 7.2, 7.4_
 
 - [ ] 5. Recurrence module
-  - [~] 5.1 Implement `nextOccurrence`
+  - [x] 5.1 Implement `nextOccurrence`
     - Add `src/core/recurrence/index.ts`: validate rule and dates, return anchor when on or after today, otherwise doubling search then step-back for minimal `k`
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
   - [~] 5.2 Write property test for valid future occurrence
@@ -101,14 +101,14 @@ Property numbers (P1 to P46) are the numbers in design.md "Correctness Propertie
     - _Requirements: 8.3, 8.4, 8.6_
 
 - [ ] 6. Migrator
-  - [~] 6.1 Implement `migrate`
+  - [x] 6.1 Implement `migrate`
     - Add `src/core/migrations/index.ts` with `LATEST_SCHEMA_VERSION = 1`, v0 to v1 conversion (`path/fingerprint/status` into `files[0]`, `expires` to `expiresOn`), `UNSUPPORTED_VERSION` and `INVALID_SCHEMA`
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 3.6_
   - [~] 6.2 Write property test for migration validity
     - **Property 8: Migration produces a schema-valid, correctly-shaped vault**
     - Generate v0 vaults inside the test file; validate the result with `parseVault`
     - **Validates: Requirements 3.2, 3.7**
-  - [~] 6.3 Write property test for migration idempotence
+  - [x] 6.3 Write property test for migration idempotence
     - **Property 9: Migration is idempotent**
     - **Validates: Requirements 3.4**
 

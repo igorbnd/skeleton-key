@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` in progress. Task 1 (foundations) and 2.1 (Vault types, base arbitraries) done. Next: wave 2 (3.1, 4.1, 6.1).
+**Phase:** Spec 1 `skeleton-key-core` in progress. Done: tasks 1, 2.1, 3.1-3.2, 4.1-4.3, 5.1, 6.1, 6.3 (plus date unit and property tests). Next: remaining property tests for paths, dates and recurrence (3.3-3.5, 4.4-4.10, 5.2-5.4, 6.2), then 7 (schema).
 **Last updated:** 2026-11-30
 
 ## Done

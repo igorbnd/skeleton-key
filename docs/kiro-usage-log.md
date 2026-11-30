@@ -54,3 +54,8 @@ Gaps and risks found in planning, with decisions (most important first):
 13. **Search and Cyrillic.** *Decision:* case-fold and NFC both sides, fold Latin diacritics only (NFD then strip combining marks after Latin letters), so `й` stays `й`. Tokens are whitespace-separated and ANDed.
 14. **Kit entry points.** *Decision:* spec 1 exposes `@skeleton-key/kit/core` (and re-exports from the root). Later specs add `storage`, `ui`, `news`. All cross-module imports go through `index.ts`.
 15. **Tooling versions.** TypeScript is pinned to 6.0.x (see Phase 0). Zod 4 is used. Property tests read `FC_NUM_RUNS`.
+
+## PBT findings
+
+- **`dates` MAX_DAYS was wrong (fixed).** `MAX_DAYS` was `3_652_059`, but 9999-12-31 is day `2_932_896` since 1970-01-01 (checked with `Date.UTC(9999, 11, 31) / 86400000`). The old value let `addDays` return years above 9999, which `format` would pad to 5 digits. The edit to `2_932_896` is correct. No `dates` test file exists yet (task 4.1 landed without properties), so nothing exercised the upper bound. A property is needed: `addDays(d, n)` is `ok` iff the result lies within 0000-01-01..9999-12-31, and `diffDays(d, addDays(d, n)) === n`.
+- **Unrelated failure in `foundation.test.ts`.** `dates/index.ts:4` imports `../schema/types` directly, which breaks the "all cross-module imports go through `index.ts`" rule. Fix: import `IsoDate` from `../schema`.

@@ -50,7 +50,7 @@ describe('deriveDates', () => {
   it('appends one expiry per expiring document', () => {
     const vault = {
       documents: [
-        { id: 'p', title: 'Passport', memberIds: ['m'], expiresOn: d('2030-01-01') },
+        { id: 'p', title: 'Licence', memberIds: ['m'], expiresOn: d('2030-01-01') },
         { id: 'q', title: 'Note', memberIds: [] },
       ],
       dates: [entry()],
@@ -61,7 +61,7 @@ describe('deriveDates', () => {
       id: 'exp:p',
       kind: 'expiry',
       date: '2030-01-01',
-      title: 'Passport',
+      title: 'Licence',
       memberIds: ['m'],
       documentIds: ['p'],
       recurrence: null,

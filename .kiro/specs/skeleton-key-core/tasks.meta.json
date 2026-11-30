@@ -1,5 +1,18 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.2 Write property test for `toRelPath` safety": {
+      "status": "passed",
+      "lastRunTimestamp": 1796060510827
+    },
+    "6.3 Write property test for migration idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796060651383
+    },
+    "4.2 Write property test against a reference model": {
+      "status": "passed",
+      "lastRunTimestamp": 1796060653551
+    }
+  },
   "executionHistory": {
     "1.1 Create the `result` module": [
       {
@@ -79,6 +92,11 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055988301
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796059544372
       }
     ],
     "3.1 Implement `toRelPath` and `inferCategory`": [
@@ -86,6 +104,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055257805
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796059548689
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060458238
       }
     ],
     "3.2 Write property test for `toRelPath` safety": [
@@ -93,6 +121,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055257887
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060465730
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060822954
       }
     ],
     "3.3 Write property test for `toRelPath` idempotence": [
@@ -100,6 +138,11 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055257969
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060831719
       }
     ],
     "3.4 Write property test for category inference": [
@@ -114,6 +157,11 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055258575
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060831921
       }
     ],
     "4.1 Implement ISO date arithmetic": [
@@ -121,6 +169,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055258662
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796059548847
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060459274
       }
     ],
     "4.2 Write property test against a reference model": [
@@ -128,6 +186,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055258746
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060465831
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060823396
       }
     ],
     "4.3 Implement derived dates, status and ordering": [
@@ -135,6 +203,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055258833
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060466339
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060824478
       }
     ],
     "4.4 Write property test for `deriveDates`": [
@@ -184,6 +262,11 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055259459
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060832259
       }
     ],
     "5.1 Implement `nextOccurrence`": [
@@ -191,6 +274,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055259556
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060467128
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060825338
       }
     ],
     "5.2 Write property test for valid future occurrence": [
@@ -219,6 +312,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055259956
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796059549263
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060459955
       }
     ],
     "6.2 Write property test for migration validity": [
@@ -233,6 +336,16 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055260124
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060467925
+      },
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796060826056
       }
     ],
     "7.1 Implement `parseVault`": [
@@ -597,6 +710,13 @@
         "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
         "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
         "timestamp": 1796055984453
+      }
+    ],
+    "2. Data model types and shared arbitraries": [
+      {
+        "executionId": "4a1290ac-5d37-4377-9201-8e39ed78d9c5",
+        "chatSessionId": "sess_2b4cc499-b9a7-4b1a-94d4-09a1e01dc401",
+        "timestamp": 1796059544534
       }
     ]
   }
