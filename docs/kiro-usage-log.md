@@ -153,3 +153,6 @@ Gaps and decisions (most important first):
 ## skeleton-key-ui 3.4 (ui-P45 masking)
 - **Kiro features:** spec task, property-based testing. Test: `packages/skeleton-key/test/ui.mask.property.test.ts`.
 - **PBT findings:** no counterexample against `maskNumber`. Requirement carve-out: Req 11.5 says masks of numbers longer than two code points "SHALL differ from the input". That is false when every code point before the last two is already `•` (for example `•••ab`), because the mask equals the input. The property excludes those inputs from the "differs from input" clause only. Length, last-two-kept and bullet-prefix clauses still hold for them. The requirement wording should be tightened to "unless the leading code points are all `•`".
+
+### PBT findings: skeleton-key-ui task 3.2 (ui-P55)
+- First run failed on `["1970-01-01","uk"]`: `format()` emitted a plain space before `р.` while `formatToParts()` joined with U+202F. This is an ICU whitespace difference, not a wrong day. The property was wrong in comparing exact text, so the test now normalises whitespace before comparing. The year, month and day assertions are unchanged. Passes at `FC_NUM_RUNS=1000`.
