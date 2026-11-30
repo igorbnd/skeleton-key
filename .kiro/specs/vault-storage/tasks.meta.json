@@ -1,0 +1,367 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create module scaffolding, error types and the adapter contract": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837171
+      },
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066845726
+      }
+    ],
+    "1.2 Add shared test support": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837284
+      }
+    ],
+    "1.3 Extend the Foundation_Guard for `storage/` and `platform/`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837360
+      }
+    ],
+    "2.1 Implement the shared scanning logic": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837435
+      }
+    ],
+    "2.2 Write unit tests for scanning": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837511
+      }
+    ],
+    "2.3 Implement backup and conflict names": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837620
+      }
+    ],
+    "2.4 Write unit tests for backup names": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837691
+      }
+    ],
+    "2.5 Write property test for backup name ordering": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837763
+      }
+    ],
+    "3.1 Define `FileStore` and implement `MemoryStore`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837874
+      }
+    ],
+    "3.2 Implement `DirectAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066837949
+      }
+    ],
+    "3.3 Implement `MemoryAdapter` (`fromFiles` and simulation hooks)": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838019
+      }
+    ],
+    "3.4 Implement `MemoryAdapter.fromManifest`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838125
+      }
+    ],
+    "3.5 Write unit tests for `DirectAdapter` on `MemoryAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838200
+      }
+    ],
+    "3.6 Write unit tests for `fromManifest`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838275
+      }
+    ],
+    "4.1 Implement `FakeDirectoryHandle`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838352
+      }
+    ],
+    "4.2 Write unit tests for `FakeDirectoryHandle`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838429
+      }
+    ],
+    "4.3 Implement `FsStore` and `FsAccessAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838503
+      }
+    ],
+    "4.4 Write unit tests for `FsAccessAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838598
+      }
+    ],
+    "5.1 Implement `FileInputAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838677
+      }
+    ],
+    "5.2 Write unit tests for `FileInputAdapter`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838754
+      }
+    ],
+    "6.1 Build the conformance harness and storage arbitraries": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838828
+      }
+    ],
+    "6.2 Write property test for adapter conformance": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066838935
+      }
+    ],
+    "6.3 Write property test for scan hygiene": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839011
+      }
+    ],
+    "6.4 Write property test for create-only `addFile`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839084
+      }
+    ],
+    "7. Checkpoint: adapters": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839160
+      }
+    ],
+    "8.1 Implement `openSession`, `reload` and `createEmptyVault`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839245
+      }
+    ],
+    "8.2 Implement save queue, conflict handling and `close`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839354
+      }
+    ],
+    "8.3 Implement `addDocuments`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839428
+      }
+    ],
+    "8.4 Write unit tests for opening and reloading": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839509
+      }
+    ],
+    "8.5 Write unit tests for saving and conflict resolution": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839609
+      }
+    ],
+    "8.6 Write unit tests for `addDocuments`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839687
+      }
+    ],
+    "8.7 Write property test for conflict accuracy": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839768
+      }
+    ],
+    "8.8 Write property test for failure safety": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839858
+      }
+    ],
+    "8.9 Write property test for no lost writes": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066839941
+      }
+    ],
+    "8.10 Write property test for backup rotation": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840072
+      }
+    ],
+    "8.11 Write property test for add-then-fail safety": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840160
+      }
+    ],
+    "9. Checkpoint: session": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840241
+      }
+    ],
+    "10.1 Implement capability detection and `chooseMode`": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840330
+      }
+    ],
+    "10.2 Implement the handle store": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840406
+      }
+    ],
+    "10.3 Implement the permission reducer and controller": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840482
+      }
+    ],
+    "10.4 Write unit tests for capabilities": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840563
+      }
+    ],
+    "10.5 Write unit tests for the handle store": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840672
+      }
+    ],
+    "10.6 Write unit tests for the reducer and controller": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840754
+      }
+    ],
+    "10.7 Write property test for the permission state machine": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840842
+      }
+    ],
+    "11.1 Finalise the public entry points": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066840924
+      }
+    ],
+    "11.2 Build the dev-only storage playground": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841009
+      }
+    ],
+    "11.3 Write the manual browser checklist": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841089
+      }
+    ],
+    "12. Checkpoint: spec complete before wrap-up": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841176
+      }
+    ],
+    "13.1 Run the full verification": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841258
+      }
+    ],
+    "13.2 Run the privacy-auditor agent on the spec's diff": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841343
+      }
+    ],
+    "13.3 Update steering, usage log and progress, then push": [
+      {
+        "executionId": "0d53018b-725b-472d-88c3-d2c3af5de9e9",
+        "chatSessionId": "sess_9db3b9fd-c38e-41f1-a5e2-5833c9541080",
+        "timestamp": 1796066841432
+      }
+    ]
+  }
+}

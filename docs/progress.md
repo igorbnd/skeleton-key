@@ -8,6 +8,9 @@
 - Scaffold: pnpm workspace, `@skeleton-key/kit`, strict TS, Vitest + fast-check, ESLint with `no-restricted-imports`, `foundation.denylist.json` and guard test. `pnpm test`, `pnpm lint`, `pnpm typecheck` pass.
 - Planning pass for spec 1 recorded in `docs/kiro-usage-log.md`.
 
+## Spec 2 `vault-storage`
+- Task 1.1 done: `src/storage/{index,errors,types,hash,pool}.ts`, stub `src/platform/index.ts`, `./storage` and `./platform` exports, `fake-indexeddb` dev dependency, unit tests in `test/storage.errors.test.ts`.
+- Next: 1.2 shared test support.
 ## Next
 - New Spec-agent chat for `vault-storage`. The planning pass is in `docs/kiro-usage-log.md`.
 
