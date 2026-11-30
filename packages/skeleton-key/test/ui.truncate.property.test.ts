@@ -14,7 +14,12 @@ const isPrefix = (out: Uint8Array, input: Uint8Array): boolean =>
 // Strings without U+FFFD, so any replacement char in the output comes from truncation.
 const arbText = fc
   .string({ unit: 'binary', maxLength: 60 })
-  .map((s) => s.replace(/\uFFFD/g, 'x').toWellFormed());
+  .map((s) =>
+    s
+      .replace(/\uFFFD/g, 'x')
+      // replace lone surrogates (what toWellFormed would do), lib-safe
+      .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, 'x'),
+  );
 
 describe('ui-P57 UTF-8 truncation', () => {
   /** **Validates: Requirements 13.6** */
