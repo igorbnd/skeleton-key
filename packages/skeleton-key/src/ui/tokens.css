@@ -1,0 +1,82 @@
+/* Design tokens, light scheme (default). Themes override token values only. */
+@import '@fontsource-variable/source-sans-3/index.css';
+@import './tokens.dark.css';
+
+:root {
+  --sk-color-bg: #fbfaf7;
+  --sk-color-surface: #ffffff;
+  --sk-color-text: #1b2430;
+  --sk-color-text-muted: #4b5563;
+  --sk-color-border: #d9d6ce;
+  --sk-color-accent: #0f5c6e;
+  --sk-color-accent-contrast: #ffffff;
+  --sk-color-focus: #0f5c6e;
+
+  --sk-color-status-overdue-fg: #b42318;
+  --sk-color-status-overdue-bg: #fdeceb;
+  --sk-color-status-due-soon-fg: #8a5300;
+  --sk-color-status-due-soon-bg: #fff3dc;
+  --sk-color-status-upcoming-fg: #1d5fa8;
+  --sk-color-status-upcoming-bg: #e8f1fc;
+  --sk-color-status-done-fg: #2f6b3c;
+  --sk-color-status-done-bg: #e9f5ec;
+
+  --sk-space-1: 4px;
+  --sk-space-2: 8px;
+  --sk-space-3: 12px;
+  --sk-space-4: 16px;
+  --sk-space-5: 24px;
+  --sk-space-6: 32px;
+  --sk-space-7: 48px;
+  --sk-space-8: 64px;
+
+  --sk-radius-sm: 4px;
+  --sk-radius-md: 8px;
+  --sk-radius-lg: 14px;
+
+  --sk-elevation-1: 0 0 0 1px var(--sk-color-border);
+  --sk-elevation-2: 0 8px 24px rgb(27 36 48 / 16%);
+
+  --sk-font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --sk-motion-duration: 120ms;
+  --sk-motion-ease: ease-out;
+
+  color-scheme: light;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+html {
+  background: var(--sk-color-bg);
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-sans);
+  font-size: 100%;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: 2px;
+}
+
+/* Scroll lock while a dialog-like primitive is open (replaces the injected style of react-remove-scroll). */
+html[data-modal-open] {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :root {
+    --sk-motion-duration: 0ms;
+  }
+}

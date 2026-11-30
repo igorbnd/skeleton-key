@@ -1,0 +1,51 @@
+/* Design tokens, dark scheme: system preference, unless the user chose light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --sk-color-bg: #12171d;
+    --sk-color-surface: #1a2129;
+    --sk-color-text: #e8ecf0;
+    --sk-color-text-muted: #a8b3bf;
+    --sk-color-border: #2e3844;
+    --sk-color-accent: #6cc4d6;
+    --sk-color-accent-contrast: #0b1115;
+    --sk-color-focus: #6cc4d6;
+
+    --sk-color-status-overdue-fg: #ff8a80;
+    --sk-color-status-overdue-bg: #3a1d1b;
+    --sk-color-status-due-soon-fg: #f2b24c;
+    --sk-color-status-due-soon-bg: #33270f;
+    --sk-color-status-upcoming-fg: #7db4f0;
+    --sk-color-status-upcoming-bg: #14263a;
+    --sk-color-status-done-fg: #8fcb9b;
+    --sk-color-status-done-bg: #15291a;
+
+    --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
+
+    color-scheme: dark;
+  }
+}
+
+/* Explicit choice from Settings. */
+:root[data-theme='dark'] {
+  --sk-color-bg: #12171d;
+  --sk-color-surface: #1a2129;
+  --sk-color-text: #e8ecf0;
+  --sk-color-text-muted: #a8b3bf;
+  --sk-color-border: #2e3844;
+  --sk-color-accent: #6cc4d6;
+  --sk-color-accent-contrast: #0b1115;
+  --sk-color-focus: #6cc4d6;
+
+  --sk-color-status-overdue-fg: #ff8a80;
+  --sk-color-status-overdue-bg: #3a1d1b;
+  --sk-color-status-due-soon-fg: #f2b24c;
+  --sk-color-status-due-soon-bg: #33270f;
+  --sk-color-status-upcoming-fg: #7db4f0;
+  --sk-color-status-upcoming-bg: #14263a;
+  --sk-color-status-done-fg: #8fcb9b;
+  --sk-color-status-done-bg: #15291a;
+
+  --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
+
+  color-scheme: dark;
+}

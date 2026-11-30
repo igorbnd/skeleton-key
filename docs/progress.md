@@ -44,3 +44,5 @@
 
 - skeleton-key-ui 3.1: clock + date formatting + ui.relative.days.* keys done.
 - 3.5 done: `src/ui/app/route.ts` (`Route`, `LibraryFilterState`, `TimelineFilterState`, `parseHash`, `serializeHash`). Total switch with `not-found` default; `''`, `#`, `#/` and `#/welcome` parse to `welcome`; filters use keys `query`, `member`, `category`, `status` (invalid status dropped, first duplicate key wins). An empty `filter: {}` serialises with no query, so it parses back without `filter`: the P56 arbitrary (task 3.6) should not generate `filter: {}`.
+
+- skeleton-key-ui 3.7: design tokens (tokens.css, tokens.dark.css), theme/applyTheme, contrast helpers and STATUS_TOKEN_PAIRS done; test/ui.theme.test.ts passes.
