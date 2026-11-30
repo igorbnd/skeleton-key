@@ -238,37 +238,37 @@ Conventions for every task:
     - Create a member, refuse an empty name, refuse removal of a member in use with counts shown.
     - _Requirements: 18.3, 18.7, 27.4_
 
-- [ ] 12. Settings
-  - [~] 12.1 Implement language, theme, lead times and calendar export
+- [x] 12. Settings
+  - [x] 12.1 Implement language, theme, lead times and calendar export
     - Language choice applied at once and stored in vault settings or preferences, `LOCALE_UNSUPPORTED` notice, colour scheme system, light or dark stored as a preference, lead time per date kind with `INVALID_LEAD_DAYS`, discreet titles toggle, "Export calendar" with scope choice, `toIcs` options from the design, warnings list, and `.ics` download. Explanations for demo and read-only persistence.
     - Visual loop.
     - _Requirements: 4.6, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.16, 2.15_
-  - [~] 12.2 Implement vault export, import and forget
+  - [x] 12.2 Implement vault export, import and forget
     - "Export vault data" download, import with confirmation naming counts, `INVALID_VAULT` with cause code, `WRONG_APP`, save through `session.save`, "Forget this folder" with confirmation that no file is deleted, and the news-country slot only when `AppConfig.news` is not null.
     - _Requirements: 19.8, 19.9, 19.11, 19.12, 19.13, 19.14, 19.15_
-  - [~] 12.3 Add Settings smoke tests
+  - [x] 12.3 Add Settings smoke tests
     - Changing language re-renders in Ukrainian and sets `lang`. A bad lead time is refused. Importing garbage leaves the vault unchanged. The `.ics` download for a discreet vault contains no member name.
     - _Requirements: 5.6, 19.1, 19.3, 19.6, 19.11, 27.4_
 
-- [ ] 13. Privacy panel
-  - [~] 13.1 Implement the Privacy panel with the live monitor
+- [x] 13. Privacy panel
+  - [x] 13.1 Implement the Privacy panel with the live monitor
     - Plain-language explanation using `AppConfig.dataDir`, host-metadata honesty, what the browser stores, origin groups with a "N requests to other sites" summary that is only claimed from the live result, same-origin grouping by `initiatorType`, update within one animation frame, polite announcement only when the other-site count changes, `NETWORK_MONITOR_UNSUPPORTED` state, "Forget this folder", and a disclosure slot when `AppConfig.news` is not null.
     - Visual loop.
     - _Requirements: 20.1, 20.2, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13, 20.14_
-  - [~] 13.2 Add Privacy panel smoke tests
+  - [x] 13.2 Add Privacy panel smoke tests
     - With a stubbed `PerformanceObserver`, the panel shows 0 other-site requests, then a count when a foreign origin arrives. The unsupported state renders when the observer is absent.
     - _Requirements: 20.8, 20.9, 20.11, 27.4_
 
-- [~] 14. Checkpoint: screens complete
+- [x] 14. Checkpoint: screens complete
   - Run the full suite, typecheck and lint, and review harness screenshots for every route in both schemes. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 25.4, 27.7_
 
 - [ ] 15. Add documents
-  - [~] 15.1 Implement the Drop_Zone, Add dialog and explanation
+  - [x] 15.1 Implement the Drop_Zone, Add dialog and explanation
     - Drop zone and "Add documents" button only with `capabilities.addFiles`, otherwise the explanation. Dialog with members, category (intersection), title, mode, resolved destination folder, the copies-not-moves text, `buildAddPlan` errors, progress state, call to `session.addDocuments`, success selection and announcement, failure message that says copied files remain as "Unreviewed", and a note when a file name changed. No delete, rename, move or overwrite action anywhere.
     - Visual loop.
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16, 15.17_
-  - [~] 15.2 Add smoke tests for adding documents
+  - [-] 15.2 Add smoke tests for adding documents
     - In the demo, adding two files as one document creates one document with two files in memory. A read-only fixture shows the explanation and no drop zone. A forced `addDocuments` failure shows the "Unreviewed" message.
     - _Requirements: 15.2, 15.7, 15.14, 15.16, 27.4_
 
