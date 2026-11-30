@@ -40,6 +40,11 @@ export interface DateKindConfig {
   officialLink?: string;
   /** Shown beside the link when the linked guidance may be out of date. The app supplies the text. */
   officialStaleNote?: MessageKey;
+  /**
+   * A reminder the UI may suggest after a date of this kind: a label and a number of months later.
+   * Only ever offered for the user to confirm. It is a suggestion, never a deadline.
+   */
+  followUp?: { label: MessageKey; afterMonths: number };
 }
 
 export interface FolderTemplate {
@@ -123,6 +128,9 @@ export function validateAppConfig(config: AppConfig): Result<AppConfig, ConfigEr
     }
     if (kind.officialLink !== undefined && !kind.officialLink.startsWith('https://')) {
       add('INVALID_CONFIG', `/dateKinds/${i}/officialLink`);
+    }
+    if (kind.followUp !== undefined && (!Number.isSafeInteger(kind.followUp.afterMonths) || kind.followUp.afterMonths < 1)) {
+      add('INVALID_CONFIG', `/dateKinds/${i}/followUp/afterMonths`);
     }
   });
   config.folderTemplates.forEach((template, i) => {

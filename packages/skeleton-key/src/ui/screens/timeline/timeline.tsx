@@ -1,21 +1,23 @@
 // Timeline screen (Req 16, 21). All grouping comes from `buildTimelineModel`; `today` is the session clock's.
-import { AlertTriangle, CalendarPlus, ExternalLink, FileText, Loader } from 'lucide-react';
+import { AlertTriangle, CalendarPlus, Check, ExternalLink, FileText, Loader, Pencil } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { AppConfig, IsoDate, Vault } from '../../../core';
+import type { AppConfig, DateEntry, IsoDate, Vault } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { useI18n } from '../../app/i18n-provider';
 import { serializeHash } from '../../app/route';
 import { useSession } from '../../app/session-provider';
 import { useHashRoute } from '../../app/use-hash-route';
+import { errorMessageKey } from '../../app/error-message';
+import { isDerivedId, upsertDate } from '../../forms/date-form';
+import { markDone } from '../../forms/mark-done';
 import { formatIsoDate } from '../../format/date';
 import { StatusChip } from '../../primitives/status-chip';
-import { useOpenDateForm } from './date-form-hook';
+import { DateForm } from './date-form';
+import type { DateFormTarget } from './date-form';
 import { buildTimelineModel } from './model';
 import type { TimelineDateItem, TimelineGroup } from './model';
 import './timeline.css';
-
-const EXPIRY_PREFIX = 'exp:';
 
 export function TimelineLoading(): ReactNode {
   const { t } = useI18n();
@@ -40,14 +42,24 @@ function TimelineError(): ReactNode {
   );
 }
 
-function ItemRow({ item, vault, config }: { item: TimelineDateItem; vault: Vault; config: AppConfig }): ReactNode {
+interface ItemRowProps {
+  item: TimelineDateItem;
+  vault: Vault;
+  config: AppConfig;
+  onEdit: (entry: DateEntry) => void;
+  onDone: (entry: DateEntry) => void;
+  busy: boolean;
+}
+
+function ItemRow({ item, vault, config, onEdit, onDone, busy }: ItemRowProps): ReactNode {
   const { t, locale } = useI18n();
   const { entry, status } = item;
   const kind = config.dateKinds.find((k) => k.id === entry.kind);
   const names = entry.memberIds
     .map((id) => vault.members.find((m) => m.id === id)?.displayName)
     .filter((n) => n !== undefined);
-  const docId = entry.id.startsWith(EXPIRY_PREFIX) ? entry.id.slice(EXPIRY_PREFIX.length) : null;
+  const derived = isDerivedId(entry.id);
+  const docId = derived ? entry.id.slice('exp:'.length) : null;
   const hasDoc = docId !== null && vault.documents.some((d) => d.id === docId);
   const noteId = useId();
   return (
@@ -82,6 +94,20 @@ function ItemRow({ item, vault, config }: { item: TimelineDateItem; vault: Vault
             {t('ui.timeline.openDocument')}
           </a>
         ) : null}
+        <div className="sk-tl-actions">
+          <button type="button" className="sk-button" onClick={() => onEdit(entry)}>
+            <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
+            {t(derived ? 'ui.timeline.row.view' : 'ui.timeline.row.edit')}
+            <span className="sk-visually-hidden">{`: ${entry.title}`}</span>
+          </button>
+          {!derived && !entry.done ? (
+            <button type="button" className="sk-button" disabled={busy} onClick={() => onDone(entry)}>
+              <Check size={16} strokeWidth={1.75} aria-hidden="true" />
+              {t('ui.timeline.row.markDone')}
+              <span className="sk-visually-hidden">{`: ${entry.title}`}</span>
+            </button>
+          ) : null}
+        </div>
       </div>
     </li>
   );
@@ -96,11 +122,15 @@ export interface TimelineViewProps {
   showDone: boolean;
   onMember: (memberId: string | undefined) => void;
   onShowDone: (next: boolean) => void;
-  /** Opens the date form (task 10.2). */
   onAddDate: () => void;
+  onEdit: (entry: DateEntry) => void;
+  onDone: (entry: DateEntry) => void;
+  busy: boolean;
+  /** Result of the last mark-done, already translated, or null. */
+  notice: string | null;
 }
 
-export function TimelineView({ vault, config, groups, memberId, showDone, onMember, onShowDone, onAddDate }: TimelineViewProps): ReactNode {
+export function TimelineView({ vault, config, groups, memberId, showDone, onMember, onShowDone, onAddDate, onEdit, onDone, busy, notice }: TimelineViewProps): ReactNode {
   const { t } = useI18n();
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const filtered = memberId !== undefined || showDone;
@@ -110,6 +140,9 @@ export function TimelineView({ vault, config, groups, memberId, showDone, onMemb
   };
   return (
     <div className="sk-tl">
+      <p role="status" className="sk-muted sk-tl-notice">
+        {notice ?? ''}
+      </p>
       <div className="sk-tl-controls">
         <label className="sk-tl-field">
           <span className="sk-tl-label">{t('ui.timeline.filter.member')}</span>
@@ -163,7 +196,7 @@ export function TimelineView({ vault, config, groups, memberId, showDone, onMemb
               ) : (
                 <ol className="sk-tl-list">
                   {g.items.map((item) => (
-                    <ItemRow key={item.entry.id} item={item} vault={vault} config={config} />
+                    <ItemRow key={item.entry.id} item={item} vault={vault} config={config} onEdit={onEdit} onDone={onDone} busy={busy} />
                   ))}
                 </ol>
               )}
@@ -176,10 +209,13 @@ export function TimelineView({ vault, config, groups, memberId, showDone, onMemb
 }
 
 export function Timeline({ config }: { config: AppConfig }): ReactNode {
-  const { session, clock, revision } = useSession();
+  const { session, clock, revision, save, nextId } = useSession();
+  const { t } = useI18n();
   const { route, replace } = useHashRoute();
   const [showDone, setShowDone] = useState(false);
-  const openDateForm = useOpenDateForm();
+  const [form, setForm] = useState<DateFormTarget | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const today = clock.today();
   const vault = session?.vault ?? null;
   const memberId = route.screen === 'timeline' ? route.filter?.memberId : undefined;
@@ -196,7 +232,22 @@ export function Timeline({ config }: { config: AppConfig }): ReactNode {
 
   if (vault === null || built === null) return <TimelineLoading />;
   if (built === 'error') return <TimelineError />;
+
+  const onDone = async (entry: DateEntry): Promise<void> => {
+    if (busy) return;
+    const next = markDone(entry, today);
+    if (!next.ok) {
+      setNotice(t(errorMessageKey(next.error.code === 'INVALID_DATE' ? 'INVALID_DATE' : 'INVALID_RECURRENCE')));
+      return;
+    }
+    setBusy(true);
+    const res = await save(upsertDate(vault, next.value));
+    setBusy(false);
+    setNotice(res.ok ? t(entry.recurrence === null ? 'ui.timeline.markDone.done' : 'ui.timeline.markDone.next') : t(errorMessageKey(res.error)));
+  };
+
   return (
+    <>
     <TimelineView
       vault={vault}
       config={config}
@@ -206,7 +257,24 @@ export function Timeline({ config }: { config: AppConfig }): ReactNode {
       showDone={showDone}
       onMember={(id) => replace(id === undefined ? { screen: 'timeline' } : { screen: 'timeline', filter: { memberId: id } })}
       onShowDone={setShowDone}
-      onAddDate={openDateForm}
+      onAddDate={() => setForm({ mode: 'new' })}
+      onEdit={(entry) => setForm({ mode: 'edit', entry })}
+      onDone={(entry) => void onDone(entry)}
+      busy={busy}
+      notice={notice}
     />
+    {form === null ? null : (
+      <DateForm
+        target={form}
+        vault={vault}
+        config={config}
+        today={today}
+        defaultMemberIds={memberId === undefined ? [] : [memberId]}
+        nextId={nextId}
+        onSave={save}
+        onClose={() => setForm(null)}
+      />
+    )}
+    </>
   );
 }
