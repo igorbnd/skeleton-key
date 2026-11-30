@@ -159,3 +159,6 @@ Gaps and decisions (most important first):
 
 ## skeleton-key-ui 4.2 (ui-P41 dashboard)
 - **PBT findings:** no counterexamples against the implementation. Requirement 9.3 mismatch: it says `next` contains no date later than a left-out not-done date. `buildDashboardModel` uses `upcoming`, which drops dates before `today`, so an overdue not-done date is left out while later dates are listed. The property is stated over not-done dates on or after `today`, and a unit test pins the overdue case. Suggested requirement wording: "...no date later than a not-done date that is today or later and left out of the list." No code change made.
+## skeleton-key-ui 4.4 (ui-P42 timeline)
+- **Kiro features:** spec task, property-based testing. Test: `packages/skeleton-key/test/ui.timeline.property.test.ts` (arbitrary: `arbVaultWithConfig` plus `today`, `showDone` and an optional member filter, including an id that names no member).
+- **PBT findings:** no counterexample against `buildTimelineModel`. Passes at the default numRuns.
