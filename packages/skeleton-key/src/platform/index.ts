@@ -10,6 +10,8 @@ export type {
   IDBFactoryLike,
   PersistEnv,
 } from './handle-store';
+export { observeNetwork, groupByOrigin } from './network-monitor';
+export type { ResourceEntryLike, OriginGroup } from './network-monitor';
 export { permissionReducer, createPermissionController } from './permissions';
 export type {
   PermissionAnswer,

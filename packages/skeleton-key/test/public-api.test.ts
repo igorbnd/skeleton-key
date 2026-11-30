@@ -30,7 +30,7 @@ describe('storage and platform entry points', () => {
   it('pins the platform runtime exports', () => {
     expect(Object.keys(platform).sort()).toEqual([
       'DB_NAME', 'chooseMode', 'createHandleStore', 'createPermissionController', 'detectCapabilities',
-      'permissionReducer', 'persistOnce',
+      'groupByOrigin', 'observeNetwork', 'permissionReducer', 'persistOnce',
     ]);
   });
 });
