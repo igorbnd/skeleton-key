@@ -254,3 +254,158 @@ describe('foundation guard self-tests', () => {
     expect(findForbiddenImports('index.ts', "export * from './vault';")).toEqual([]);
   });
 });
+
+// ---- Storage and platform guard (vault-storage Requirements 1.3 to 1.8, 2.10, 10.2) ----
+
+const SP_MODULES = ['storage', 'platform'] as const;
+
+const SP_FORBIDDEN: ReadonlyArray<{ name: string; re: RegExp; allowIn?: string }> = [
+  { name: 'Date.now', re: /\bDate\.now\b/ },
+  { name: 'new Date() without arguments', re: /\bnew\s+Date\s*\(\s*\)/ },
+  { name: 'Math.random', re: /\bMath\.random\b/ },
+  { name: 'console.', re: /\bconsole\./ },
+  { name: 'navigator.userAgent', re: /\bnavigator\.userAgent\b/ },
+  { name: 'crypto.subtle outside storage/hash.ts', re: /\bcrypto\.subtle\b/, allowIn: 'storage/hash.ts' },
+  { name: 'direct fetch( call', re: /\bfetch\s*\(/ },
+  { name: 'fetch reference outside storage/memory/adapter.ts', re: /\bfetch\b/, allowIn: 'storage/memory/adapter.ts' },
+  { name: 'hard-coded data folder or app name', re: /['"`]_[a-z][a-z0-9-]*\/?['"`]/ },
+];
+
+/** `file` is relative to src, with '/' separators. */
+export function findStorageForbidden(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  stripSource(source, true)
+    .split('\n')
+    .forEach((line, i) => {
+      for (const { name, re, allowIn } of SP_FORBIDDEN) {
+        if (allowIn === file) continue;
+        if (re.test(line)) findings.push({ file, line: i + 1, what: name });
+      }
+    });
+  // The data-folder literal check needs the string contents, so run it on comment-stripped text.
+  return findings.filter((f) => f.what !== 'hard-coded data folder or app name').concat(
+    stripSource(source, false)
+      .split('\n')
+      .flatMap((line, i) => (/['"`]_[a-z][a-z0-9-]*\/?['"`]/.test(line) ? [{ file, line: i + 1, what: 'hard-coded data folder or app name' }] : [])),
+  );
+}
+
+/** `file` is relative to src, for example `storage/memory/adapter.ts`. */
+export function findStorageImportViolations(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  const text = stripSource(source, false);
+  const re = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(['"])([^'"\n]+)\1/g;
+  const dirParts = file.split('/').slice(0, -1);
+  const self = dirParts[0] ?? '';
+  for (const m of text.matchAll(re)) {
+    const spec = m[2]!;
+    const line = text.slice(0, m.index).split('\n').length;
+    if (spec === 'zod') continue;
+    if (!spec.startsWith('.')) {
+      findings.push({ file, line, what: `import "${spec}"` });
+      continue;
+    }
+    const target: string[] = [...dirParts];
+    for (const part of spec.split('/')) {
+      if (part === '..') target.pop();
+      else if (part !== '.' && part !== '') target.push(part);
+    }
+    const targetModule = target[0] ?? '';
+    if (targetModule === self) continue;
+    const last = target[target.length - 1]?.replace(/\.(js|ts)$/, '');
+    const isEntry = target.length === 1 || (target.length === 2 && last === 'index');
+    if (targetModule === 'core') {
+      if (!isEntry) findings.push({ file, line, what: `import "${spec}" bypasses core index` });
+    } else if (self === 'storage' && targetModule === 'platform') {
+      findings.push({ file, line, what: `import "${spec}": storage must not import platform` });
+    } else if (self === 'platform' && targetModule === 'storage') {
+      if (!isEntry) findings.push({ file, line, what: `import "${spec}" bypasses storage index` });
+    } else {
+      findings.push({ file, line, what: `import "${spec}" leaves ${self}` });
+    }
+  }
+  return findings;
+}
+
+const MUTATING_PREFIX = /^(remove|delete|rename|overwrite|truncate)/i;
+
+export function findMutatingExports(source: string): string[] {
+  const text = stripSource(source, true);
+  const names: string[] = [];
+  for (const m of text.matchAll(/\bexport\s+(?:declare\s+)?(?:async\s+)?(?:const|let|var|function\*?|class|type|interface|enum)\s+([A-Za-z_$][\w$]*)/g)) {
+    names.push(m[1]!);
+  }
+  // Names in `export { a, b as c }` come from the unstripped text because strip keeps braces.
+  for (const m of stripSource(source, false).matchAll(/\bexport\s+(?:type\s+)?\{([^}]*)\}/g)) {
+    for (const part of m[1]!.split(',')) {
+      const name = part.trim().split(/\s+as\s+/).pop()?.trim();
+      if (name) names.push(name);
+    }
+  }
+  return names.filter((n) => MUTATING_PREFIX.test(n));
+}
+
+describe('vault-storage foundation guard: storage/ and platform/', () => {
+  const srcRoot = join(pkgRoot, 'src');
+  const files = SP_MODULES.flatMap((mod) => {
+    try {
+      return walk(join(srcRoot, mod)).filter((f) => /\.tsx?$/.test(f));
+    } catch {
+      return [];
+    }
+  }).map((f) => ({ rel: relative(srcRoot, f).split('\\').join('/'), abs: f }));
+
+  it('uses no clock, randomness, console, user-agent sniffing or stray network and crypto APIs', () => {
+    const found = files.flatMap((f) => findStorageForbidden(f.rel, readFileSync(f.abs, 'utf8')));
+    expect(found.map(fmt)).toEqual([]);
+  });
+
+  it('imports core only through its index and keeps storage and platform apart', () => {
+    const found = files.flatMap((f) => findStorageImportViolations(f.rel, readFileSync(f.abs, 'utf8')));
+    expect(found.map(fmt)).toEqual([]);
+  });
+
+  it('exports no remove, delete, rename, overwrite or truncate name from storage/index.ts', () => {
+    const idx = join(srcRoot, 'storage', 'index.ts');
+    expect(findMutatingExports(readFileSync(idx, 'utf8'))).toEqual([]);
+  });
+
+  it('self-test: planted violations are reported', () => {
+    const bad = [
+      'const a = Date.now();',
+      'const b = new Date();',
+      'const c = Math.random();',
+      'console.log(x);',
+      'navigator.userAgent;',
+      'crypto.subtle.digest();',
+      'fetch(u);',
+      'const d = "_openimmi";',
+    ].join('\n');
+    const whats = findStorageForbidden('storage/x.ts', bad).map((f) => f.what);
+    for (const w of ['Date.now', 'new Date() without arguments', 'Math.random', 'console.', 'navigator.userAgent', 'crypto.subtle outside storage/hash.ts', 'direct fetch( call', 'hard-coded data folder or app name']) {
+      expect(whats, w).toContain(w);
+    }
+    expect(findStorageImportViolations('storage/a.ts', "import x from '../platform';").length).toBe(1);
+    expect(findStorageImportViolations('storage/a.ts', "import x from '../core/dates';").length).toBe(1);
+    expect(findStorageImportViolations('platform/a.ts', "import x from '../storage/errors';").length).toBe(1);
+    expect(findStorageImportViolations('storage/a.ts', "import x from 'lodash';").length).toBe(1);
+    expect(findMutatingExports('export function removeFile() {}\nexport { a as deleteIt, ok };').sort()).toEqual(['deleteIt', 'removeFile']);
+  });
+
+  it('self-test: clean fixtures pass', () => {
+    const ok = [
+      "import { z } from 'zod';",
+      "import type { Vault } from '../core';",
+      "import { h } from '../../core/index';",
+      "import { a } from './errors';",
+      'const d = new Date(ms);',
+      'const s = crypto.subtle; // only allowed in hash.ts',
+      '// console.log("x") Date.now()',
+      'const e = deps.fetchFn(url);',
+    ].join('\n');
+    expect(findStorageForbidden('storage/hash.ts', ok)).toEqual([]);
+    expect(findStorageImportViolations('storage/memory/adapter.ts', ok)).toEqual([]);
+    expect(findStorageImportViolations('platform/a.ts', "import { A } from '../storage';")).toEqual([]);
+    expect(findMutatingExports('export const addFile = 1;\nexport type { A, B };')).toEqual([]);
+  });
+});
