@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 1 `skeleton-key-core` complete (157 tests, all green at 1000 runs). Next: Spec 2 `vault-storage` (new Spec-agent chat). Not yet pushed.
+**Phase:** Spec 1 `skeleton-key-core` complete (157 tests, all green at 1000 runs). Next: Spec 2 `vault-storage` (new Spec-agent chat).
 **Last updated:** 2026-11-30
 
 ## Done
