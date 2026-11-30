@@ -36,11 +36,11 @@ describe('ui-P46 i18n: plural category selection', () => {
             `${key}.${category}` in messages ? `${key}.${category}` : `${key}.other`;
           expect(typeof messages[resolvedKey]).toBe('string');
 
-          const cat = buildCatalogue(locale, undefined);
-          const text = cat.tPlural(key as PluralKey, n, { n: String(n) });
+          const catalogue = buildCatalogue(locale, undefined);
+          const text = catalogue.tPlural(key as PluralKey, n, { n: String(n) });
           expect(text).not.toBe(key);
           expect(text).not.toBe(`${key}.other`);
-          expect(cat.tPlural(key as PluralKey, n, { n: String(n) })).toBe(text);
+          expect(catalogue.tPlural(key as PluralKey, n, { n: String(n) })).toBe(text);
         },
       ),
       { numRuns },
