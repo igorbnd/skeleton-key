@@ -28,6 +28,17 @@ export const harnessConfig: AppConfig = {
   demoVault: 'demo-vault/manifest.json',
 };
 
+// Small binary specimens so the preview visual loop covers every kind (harness only).
+const PNG_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAAPAAAACWCAIAAABvmpKCAAACc0lEQVR42u3SoXXDMABAwczUITyEhjAOFi42FjYOFu5YpfEAn917N8K9ft4rcmRG5szMzJW5MzvzElpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRb6O/TvihyZkTkzM3Nl7szOCC200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgv9CL1W5MiMzJmZmStzZ3ZGaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWmihhRZaaKGFFlpooYUWWuhH6M+KHJmROTMzc2XuzM4ILbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCC/0I/bciR2ZkzszMXJk7szNCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQgsttNBCCy200EILLbTQQn/5B3uHwSCnJze7AAAAAElFTkSuQmCC';
+export const SPECIMEN_PNG: Uint8Array = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
+export const SPECIMEN_PDF =
+  '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n' +
+  '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 160]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n' +
+  '4 0 obj<</Length 52>>stream\nBT /F1 14 Tf 20 80 Td (SPECIMEN - NOT A REAL DOCUMENT) Tj ET\nendstream endobj\n' +
+  '5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R/Size 6>>\n%%EOF\n';
+export const SPECIMEN_OTHER = 'binary-ish specimen\n';
+
 const rel = (p: string): RelPath => p as RelPath;
 const fp = (name: string, size: number) => ({ name, size, lastModified: 1_700_000_000_000 });
 
@@ -100,6 +111,21 @@ export function buildVault(today: IsoDate): Vault {
         files: [{ path: rel('02 Records/gone.txt'), fingerprint: fp('gone.txt', 7), status: 'missing' }],
       }),
       doc({
+        id: 'd7',
+        title: 'Scanned PDF',
+        files: [{ path: rel('01 Identity/scan.pdf'), fingerprint: fp('scan.pdf', SPECIMEN_PDF.length), status: 'linked' }],
+      }),
+      doc({
+        id: 'd8',
+        title: 'Photo',
+        files: [{ path: rel('01 Identity/photo.png'), fingerprint: fp('photo.png', SPECIMEN_PNG.length), status: 'linked' }],
+      }),
+      doc({
+        id: 'd9',
+        title: 'Other file',
+        files: [{ path: rel('01 Identity/letter.eml'), fingerprint: fp('letter.eml', SPECIMEN_OTHER.length), status: 'linked' }],
+      }),
+      doc({
         id: 'd6',
         title: 'Unreviewed document',
         reviewed: false,
@@ -128,6 +154,9 @@ export function seededAdapter(today: IsoDate, now: () => number = () => Date.now
       '02 Records/soon.txt': text('soon doc\n'),
       '02 Records/old.txt': text('old doc\n'),
       'Loose/unsorted.txt': text('unsorted file\n'),
+      '01 Identity/scan.pdf': { bytes: SPECIMEN_PDF, type: 'application/pdf', lastModified: 1_700_000_000_000 },
+      '01 Identity/photo.png': { bytes: SPECIMEN_PNG, type: 'image/png', lastModified: 1_700_000_000_000 },
+      '01 Identity/letter.eml': { bytes: SPECIMEN_OTHER, type: 'message/rfc822', lastModified: 1_700_000_000_000 },
       '_harness/vault.json': { bytes: serializeVault(buildVault(today)), type: 'application/json' },
     },
     { dataDir: harnessConfig.dataDir, sha256: subtleSha256, now, displayName: 'Harness' },

@@ -206,7 +206,11 @@ interface OtherPanelProps {
 
 function OtherPanel({ name, size, mime, locale, note, onSave }: OtherPanelProps): ReactNode {
   const { t } = useI18n();
-  const kb = new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }).format(size / 1024);
+  // Small files show bytes so they never read as "0 kB".
+  const kb =
+    size < 1024
+      ? new Intl.NumberFormat(locale, { style: 'unit', unit: 'byte' }).format(size)
+      : new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }).format(size / 1024);
   return (
     <div className="sk-preview-note">
       <FileText size={20} aria-hidden="true" />

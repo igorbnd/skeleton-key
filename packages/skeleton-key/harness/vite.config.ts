@@ -6,7 +6,7 @@ import type { Plugin } from 'vite';
 import { serializeVault } from '../src/core';
 import type { IsoDate } from '../src/core';
 import { buildCsp } from './csp';
-import { buildVault, harnessConfig } from './fixture';
+import { SPECIMEN_OTHER, SPECIMEN_PDF, SPECIMEN_PNG, buildVault, harnessConfig } from './fixture';
 
 // Enforces a dev-relaxed policy (Vite's client needs inline script and a websocket) and also sends the exact
 // production policy as Report-Only, so a violation of the real CSP shows up in the console while developing.
@@ -39,6 +39,11 @@ const DEMO_FILES: Record<string, string> = {
   '02 Records/old.txt': 'old doc\n',
   'Loose/unsorted.txt': 'unsorted file\n',
 };
+const BINARY_FILES: Record<string, { type: string; body: string | Uint8Array }> = {
+  '01 Identity/scan.pdf': { type: 'application/pdf', body: SPECIMEN_PDF },
+  '01 Identity/photo.png': { type: 'image/png', body: SPECIMEN_PNG },
+  '01 Identity/letter.eml': { type: 'message/rfc822', body: SPECIMEN_OTHER },
+};
 
 function demoVaultPlugin(): Plugin {
   const today = (): IsoDate => {
@@ -59,11 +64,16 @@ function demoVaultPlugin(): Plugin {
           res.end(body);
         };
         if (rel === 'manifest.json') {
-          const files = [...Object.keys(DEMO_FILES), `${harnessConfig.dataDir}/vault.json`].map((path) => ({ path }));
+          const files = [...Object.keys(DEMO_FILES), ...Object.keys(BINARY_FILES), `${harnessConfig.dataDir}/vault.json`].map((path) => ({ path }));
           return send('application/json', JSON.stringify({ files }));
         }
         if (rel === `${harnessConfig.dataDir}/vault.json`) {
           return send('application/json', serializeVault(buildVault(today())));
+        }
+        const bin = BINARY_FILES[rel];
+        if (bin !== undefined) {
+          res.setHeader('Content-Type', bin.type);
+          return res.end(typeof bin.body === 'string' ? bin.body : Buffer.from(bin.body));
         }
         const text = DEMO_FILES[rel];
         if (text !== undefined) return send('text/plain', text);
