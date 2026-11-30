@@ -339,5 +339,20 @@
   "ui.settings.forget.title": "Forget this folder?",
   "ui.settings.forget.body": "No file in the folder is deleted or changed. The app only removes the remembered folder and its saved preferences from this browser.",
   "ui.settings.forget.confirm": "Forget folder",
-  "ui.settings.news.heading": "News country"
+  "ui.settings.news.heading": "News country",
+  "ui.privacy.where.heading": "Where your data lives",
+  "ui.privacy.files": "Your files stay in the folder you opened. They are not uploaded.",
+  "ui.privacy.metadata": "The details this app adds, such as titles, dates and notes, are kept in a readable file inside your folder: {dataDir}/vault.json.",
+  "ui.privacy.browser": "This browser remembers only the folder handle and your preferences. It does not keep your documents, file names or dates.",
+  "ui.privacy.host": "The website host sees standard request details such as your IP address and browser type when the page loads. It never sees the contents of your files.",
+  "ui.privacy.monitor.heading": "Requests made by this page",
+  "ui.privacy.monitor.help": "This list is built live by your browser from the requests this page has made since it loaded.",
+  "ui.privacy.monitor.loading": "Checking requests…",
+  "ui.privacy.monitor.thisSite": "This site",
+  "ui.privacy.monitor.otherSite": "Other site",
+  "ui.privacy.monitor.requests.one": "{n} request",
+  "ui.privacy.monitor.requests.other": "{n} requests",
+  "ui.privacy.monitor.initiator.unknown": "other",
+  "ui.privacy.news.heading": "News headlines",
+  "ui.privacy.news.text": "This app can show public news headlines. Asking for them sends only a country code to this site, never anything from your folder."
 }

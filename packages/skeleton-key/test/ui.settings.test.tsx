@@ -53,7 +53,7 @@ afterEach(() => {
 });
 
 describe('Settings smoke', () => {
-  it('changing the language re-renders in Ukrainian and sets lang', async () => {
+  it('changing the language re-renders in the second locale and sets lang', async () => {
     await open(seeded());
     fireEvent.change(screen.getByRole('combobox', { name: en['ui.settings.language'] }), { target: { value: 'uk' } });
     await screen.findByRole('heading', { name: uk['ui.settings.language'] });

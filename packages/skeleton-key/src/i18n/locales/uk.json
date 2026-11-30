@@ -365,5 +365,22 @@
   "ui.settings.forget.title": "Забути цю теку?",
   "ui.settings.forget.body": "Жоден файл у теці не видаляється й не змінюється. Застосунок лише прибирає з цього браузера запам’ятану теку та збережені налаштування.",
   "ui.settings.forget.confirm": "Забути теку",
-  "ui.settings.news.heading": "Країна новин"
+  "ui.settings.news.heading": "Країна новин",
+  "ui.privacy.where.heading": "Де зберігаються ваші дані",
+  "ui.privacy.files": "Ваші файли залишаються в теці, яку ви відкрили. Їх не завантажують нікуди.",
+  "ui.privacy.metadata": "Відомості, які додає цей застосунок, як-от назви, дати й нотатки, зберігаються в читабельному файлі у вашій теці: {dataDir}/vault.json.",
+  "ui.privacy.browser": "Цей браузер запам'ятовує лише посилання на теку та ваші налаштування. Він не зберігає документи, назви файлів чи дати.",
+  "ui.privacy.host": "Вебсервер бачить стандартні дані запиту, як-от вашу IP-адресу та тип браузера, коли сторінка завантажується. Вмісту ваших файлів він не бачить ніколи.",
+  "ui.privacy.monitor.heading": "Запити цієї сторінки",
+  "ui.privacy.monitor.help": "Цей список ваш браузер складає наживо із запитів, які сторінка зробила від завантаження.",
+  "ui.privacy.monitor.loading": "Перевіряємо запити…",
+  "ui.privacy.monitor.thisSite": "Цей сайт",
+  "ui.privacy.monitor.otherSite": "Інший сайт",
+  "ui.privacy.monitor.requests.one": "{n} запит",
+  "ui.privacy.monitor.requests.few": "{n} запити",
+  "ui.privacy.monitor.requests.many": "{n} запитів",
+  "ui.privacy.monitor.requests.other": "{n} запиту",
+  "ui.privacy.monitor.initiator.unknown": "інше",
+  "ui.privacy.news.heading": "Новинні заголовки",
+  "ui.privacy.news.text": "Цей застосунок може показувати публічні новинні заголовки. Для цього на цей сайт надсилається лише код країни, нічого з вашої теки."
 }

@@ -9,6 +9,7 @@ import { applyColorScheme, COLOR_SCHEME_PREF, LOCALE_PREF, parseColorScheme } fr
 import { Dashboard } from '../screens/dashboard/dashboard';
 import { Library } from '../screens/library/library';
 import { Settings as SettingsScreen } from '../screens/settings/settings';
+import { Privacy } from '../screens/privacy/privacy';
 import { Members } from '../screens/members/members';
 import { Timeline } from '../screens/timeline/timeline';
 import { Welcome } from '../screens/welcome/welcome';
@@ -156,6 +157,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {screen === 'timeline' && isOpen && !replaceRoute ? <Timeline config={config} /> : null}
         {screen === 'members' && isOpen && !replaceRoute ? <Members config={config} /> : null}
         {screen === 'settings' && !replaceRoute ? <SettingsScreen config={config} /> : null}
+        {screen === 'privacy' && !replaceRoute ? <Privacy config={config} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>
