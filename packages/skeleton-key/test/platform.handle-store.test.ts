@@ -8,17 +8,18 @@ import {
 } from '../src/platform/handle-store.js';
 import type { IDBFactoryLike, IDBOpenRequestLike } from '../src/platform/handle-store.js';
 
-const newFactory = (): IDBFactory => new IDBFactory();
-const asLike = (f: IDBFactory): IDBFactoryLike => f as unknown as IDBFactoryLike;
+type Factory = InstanceType<typeof IDBFactory>;
+const newFactory = (): Factory => new IDBFactory();
+const asLike = (f: Factory): IDBFactoryLike => f as unknown as IDBFactoryLike;
 
 /** Reads every raw entry of one object store, bypassing the store under test. */
-function rawEntries(f: IDBFactory, store: string): Promise<Array<[IDBValidKey, unknown]>> {
+function rawEntries(f: Factory, store: string): Promise<Array<[unknown, unknown]>> {
   return new Promise((resolve, reject) => {
     const open = f.open(DB_NAME, 1);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       const db = open.result;
-      const out: Array<[IDBValidKey, unknown]> = [];
+      const out: Array<[unknown, unknown]> = [];
       const cur = db.transaction(store, 'readonly').objectStore(store).openCursor();
       cur.onsuccess = () => {
         const c = cur.result;
@@ -36,7 +37,7 @@ function rawEntries(f: IDBFactory, store: string): Promise<Array<[IDBValidKey, u
 }
 
 describe('handle store', () => {
-  let factory: IDBFactory;
+  let factory: Factory;
   let clock: number;
   const make = () => createHandleStore({ indexedDB: asLike(factory), now: () => clock });
   beforeEach(() => {
