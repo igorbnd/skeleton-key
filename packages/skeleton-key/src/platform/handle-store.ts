@@ -2,7 +2,7 @@
 // a timestamp and primitive preference values are ever stored. Never documents, metadata or paths.
 import { err, ok } from '../core';
 import type { Result } from '../core';
-import type { StorageError } from '../storage/errors';
+import type { StorageError } from '../storage';
 
 export interface HandleRecord {
   handle: unknown;
@@ -144,7 +144,7 @@ const isRecord = (v: unknown): v is HandleRecord =>
 export function createHandleStore(deps: HandleStoreDeps): HandleStore {
   const { indexedDB, now } = deps;
 
-  const writeFail = (_r: 'OPEN_FAILED' | 'TX_FAILED'): Result<never, StorageError> =>
+  const writeFail = (): Result<never, StorageError> =>
     err('WRITE_FAILED');
   const readFail = (): Result<never, StorageError> => err('NOT_FOUND');
 
@@ -160,7 +160,7 @@ export function createHandleStore(deps: HandleStoreDeps): HandleStore {
         tx.objectStore(HANDLES).put(record, appId);
         return () => undefined;
       });
-      return typeof res === 'string' ? writeFail(res) : ok(undefined);
+      return typeof res === 'string' ? writeFail() : ok(undefined);
     },
 
     async loadHandle(appId) {
@@ -188,7 +188,7 @@ export function createHandleStore(deps: HandleStoreDeps): HandleStore {
         tx.objectStore(PREFERENCES).put(value, prefKey(appId, key));
         return () => undefined;
       });
-      return typeof res === 'string' ? writeFail(res) : ok(undefined);
+      return typeof res === 'string' ? writeFail() : ok(undefined);
     },
 
     async forget(appId) {
@@ -204,7 +204,7 @@ export function createHandleStore(deps: HandleStoreDeps): HandleStore {
         };
         return () => undefined;
       });
-      return typeof res === 'string' ? writeFail(res) : ok(undefined);
+      return typeof res === 'string' ? writeFail() : ok(undefined);
     },
   };
 }

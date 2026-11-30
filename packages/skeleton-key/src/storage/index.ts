@@ -16,3 +16,11 @@ export type { SessionContext, SessionResult, VaultSession } from './session/sess
 export type { AddOptions, FileLike } from './session/add-documents';
 export { openSession } from './session/session';
 export { createEmptyVault } from './session/empty-vault';
+export { DEFAULT_MAX_FILES } from './scan';
+export { FsAccessAdapter } from './fs-access/adapter';
+export type { FsAccessDeps } from './fs-access/adapter';
+export type { DirHandleLike, FileHandleLike, PermissionStateLike, WritableLike } from './fs-access/types';
+export { FileInputAdapter } from './file-input/adapter';
+export type { DirectoryInputFile, FileInputDeps } from './file-input/adapter';
+export { MemoryAdapter } from './memory/adapter';
+export type { FetchLike, MemoryAdapterDeps, MemoryFailureOp, MemoryFileSeed } from './memory/adapter';

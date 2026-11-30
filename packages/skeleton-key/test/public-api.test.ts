@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as core from '@skeleton-key/kit/core';
+import * as storage from '@skeleton-key/kit/storage';
+import * as platform from '@skeleton-key/kit/platform';
 import * as root from '@skeleton-key/kit';
 
 const documented = [
@@ -16,5 +18,19 @@ describe('public API', () => {
   });
   it('re-exports the same API from the package root', () => {
     for (const name of documented) expect((root as Record<string, unknown>)[name]).toBe((core as Record<string, unknown>)[name]);
+  });
+});
+describe('storage and platform entry points', () => {
+  it('pins the storage runtime exports', () => {
+    expect(Object.keys(storage).sort()).toEqual([
+      'DEFAULT_MAX_FILES', 'FileInputAdapter', 'FsAccessAdapter', 'MemoryAdapter', 'createEmptyVault',
+      'errorCode', 'mapDomError', 'mapLimit', 'openSession', 'storageErrorKey', 'subtleSha256', 'toHex',
+    ]);
+  });
+  it('pins the platform runtime exports', () => {
+    expect(Object.keys(platform).sort()).toEqual([
+      'DB_NAME', 'chooseMode', 'createHandleStore', 'createPermissionController', 'detectCapabilities',
+      'permissionReducer', 'persistOnce',
+    ]);
   });
 });
