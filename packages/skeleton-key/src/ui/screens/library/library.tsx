@@ -15,6 +15,7 @@ import { useHashRoute } from '../../app/use-hash-route';
 import { formatIsoDate } from '../../format/date';
 import { resolveIcon } from '../../icons';
 import { StatusChip } from '../../primitives/status-chip';
+import { AddDocumentsArea } from './add-documents';
 import { DocumentDetail } from './document-detail';
 import { MergeDialog, SplitDialog } from './merge-split';
 import { LibraryEmptyState } from './empty-state';
@@ -467,8 +468,19 @@ export function Library({ config }: { config: AppConfig }): ReactNode {
     if (linkedId !== null) setSelectedId(linkedId);
   }, [linkedId]);
   if (session === null) return null;
-  if (session.vault.documents.length === 0) return <LibraryEmptyState config={config} />;
+  const onAdded = (id: string): void => {
+    setSelectedId(id);
+    if (filter !== undefined) replace({ screen: 'library' });
+  };
+  if (session.vault.documents.length === 0) {
+    return (
+      <AddDocumentsArea config={config} onAdded={onAdded}>
+        <LibraryEmptyState config={config} />
+      </AddDocumentsArea>
+    );
+  }
   return (
+    <AddDocumentsArea config={config} onAdded={onAdded}>
     <LibraryView
       vault={session.vault}
       config={config}
@@ -481,5 +493,6 @@ export function Library({ config }: { config: AppConfig }): ReactNode {
       onSave={save}
       nextId={nextId}
     />
+    </AddDocumentsArea>
   );
 }

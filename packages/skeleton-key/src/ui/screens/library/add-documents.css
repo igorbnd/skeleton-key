@@ -1,0 +1,50 @@
+.sk-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-4);
+  border-radius: var(--sk-radius-md);
+}
+.sk-dropzone[data-dragging='true'] {
+  outline: 2px dashed var(--sk-color-accent);
+  outline-offset: 4px;
+}
+.sk-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-3);
+}
+.sk-add-bar p {
+  margin: 0;
+}
+.sk-drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sk-space-2);
+  border-radius: var(--sk-radius-md);
+  background: color-mix(in srgb, var(--sk-color-surface) 88%, transparent);
+  color: var(--sk-color-text);
+  font-weight: 600;
+  pointer-events: none;
+}
+.sk-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-3);
+}
+.sk-add-form p {
+  margin: 0;
+}
+.sk-add-form .sk-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.sk-add-form .sk-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
