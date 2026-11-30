@@ -235,3 +235,127 @@ export const appConfig: fc.Arbitrary<AppConfig> = fc
       }),
     );
   });
+
+// ---------------------------------------------------------------------------
+// Storage arbitraries (vault-storage spec).
+// ---------------------------------------------------------------------------
+
+/** A file to seed into a folder. `path` is raw (may be NFD) and uses forward slashes. */
+export interface SeedFile {
+  path: string;
+  content: string;
+  lastModified: number;
+}
+
+export const STORAGE_DATA_DIR = '_testdata' as const;
+
+const dirSegment = fc.stringMatching(/^[a-z0-9][a-z0-9 _-]{0,7}$/).filter((s) => !s.endsWith(' '));
+const baseName = fc.stringMatching(/^[a-z0-9][a-z0-9_-]{0,7}$/);
+const fileExt = fc.constantFrom('txt', 'pdf', 'jpg', 'md');
+const junkFileName = fc.constantFrom(
+  '.DS_Store',
+  'Thumbs.db',
+  'desktop.ini',
+  'notes.gdoc',
+  'sheet.gsheet',
+  'swap.crswap',
+  '~$draft.txt',
+  '.hidden.txt',
+);
+const dirPath = fc.array(dirSegment, { maxLength: 3 });
+const mtime = fc.integer({ min: 1_000_000_000_000, max: 1_900_000_000_000 });
+const content = fc.string({ unit: 'grapheme-ascii', maxLength: 12 });
+
+const join = (dirs: readonly string[], name: string): string => [...dirs, name].join('/');
+
+const ordinaryFile: fc.Arbitrary<SeedFile> = fc
+  .tuple(dirPath, baseName, fileExt, content, mtime)
+  .map(([dirs, base, ext, c, m]) => ({ path: join(dirs, `${base}.${ext}`), content: c, lastModified: m }));
+
+const junkFile: fc.Arbitrary<SeedFile> = fc
+  .tuple(dirPath, junkFileName, content, mtime)
+  .map(([dirs, name, c, m]) => ({ path: join(dirs, name), content: c, lastModified: m }));
+
+const dotDirFile: fc.Arbitrary<SeedFile> = fc
+  .tuple(dirPath, fc.constantFrom('.git', '.cache', '.trash'), dirPath, baseName, content, mtime)
+  .map(([pre, dot, post, base, c, m]) => ({
+    path: [...pre, dot, ...post, `${base}.txt`].join('/'),
+    content: c,
+    lastModified: m,
+  }));
+
+const dataDirFile: fc.Arbitrary<SeedFile> = fc
+  .tuple(fc.constantFrom('note.txt', 'backups/old.json', 'conflicts/c.json'), content, mtime)
+  .map(([rest, c, m]) => ({ path: `${STORAGE_DATA_DIR}/${rest}`, content: c, lastModified: m }));
+
+/** Two files in one folder whose names differ only in Unicode normalisation form (NFC vs NFD). */
+const nfcNfdPair: fc.Arbitrary<SeedFile[]> = fc
+  .tuple(dirPath, baseName, fc.constantFrom('é', 'ü', 'ñ', 'å'), content, content, mtime, mtime)
+  .map(([dirs, base, ch, c1, c2, m1, m2]) => [
+    { path: join(dirs, `${base}${ch.normalize('NFC')}.txt`), content: c1, lastModified: m1 },
+    { path: join(dirs, `${base}${ch.normalize('NFD')}.txt`), content: c2, lastModified: m2 },
+  ]);
+
+function uniqueByRawPath(files: SeedFile[]): SeedFile[] {
+  const seen = new Set<string>();
+  const out: SeedFile[] = [];
+  for (const f of files) {
+    if (seen.has(f.path)) continue;
+    seen.add(f.path);
+    out.push(f);
+  }
+  return out;
+}
+
+/** True when a file path is also used as a directory by another seed (would be invalid on a real disk). */
+function hasFileDirClash(files: readonly SeedFile[]): boolean {
+  const filePaths = new Set(files.map((f) => f.path));
+  for (const f of files) {
+    const parts = f.path.split('/');
+    for (let i = 1; i < parts.length; i++) {
+      if (filePaths.has(parts.slice(0, i).join('/'))) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * A folder seed that mixes ordinary nested files, junk files, dotfile folders,
+ * data-folder files and NFC/NFD name pairs. Raw paths are unique.
+ */
+export const arbSeededFolder: fc.Arbitrary<SeedFile[]> = fc
+  .tuple(
+    fc.array(ordinaryFile, { maxLength: 8 }),
+    fc.array(junkFile, { maxLength: 3 }),
+    fc.array(dotDirFile, { maxLength: 2 }),
+    fc.array(dataDirFile, { maxLength: 2 }),
+    fc.array(nfcNfdPair, { maxLength: 2 }),
+  )
+  .map(([a, b, c, d, e]) => uniqueByRawPath([...a, ...b, ...c, ...d, ...e.flat()]))
+  .filter((files) => !hasFileDirClash(files));
+
+export interface ScanFolder {
+  files: SeedFile[];
+  maxFiles: number;
+}
+
+/**
+ * A folder seed for scan tests plus a `maxFiles` limit that is sometimes below,
+ * sometimes at and sometimes above the number of listable files.
+ */
+export const arbScanFolder: fc.Arbitrary<ScanFolder> = fc
+  .tuple(arbSeededFolder, fc.integer({ min: -2, max: 2 }), fc.boolean())
+  .map(([files, delta, small]) => {
+    const listable = new Set(
+      files
+        .filter((f) => {
+          const parts = f.path.split('/').map((s) => s.normalize('NFC'));
+          const last = parts[parts.length - 1] ?? '';
+          if (parts[0]?.toLowerCase() === STORAGE_DATA_DIR) return false;
+          if (parts.some((s) => s.startsWith('.'))) return false;
+          return !(last.startsWith('~$') || /^(thumbs\.db|desktop\.ini)$/i.test(last) || /\.(crswap|gdoc|gsheet)$/i.test(last));
+        })
+        .map((f) => f.path.normalize('NFC').toLowerCase()),
+    ).size;
+    return { files, maxFiles: small ? Math.max(0, listable + delta) : 5_000 };
+  });
