@@ -53,6 +53,8 @@ export interface MountOptions {
   requested?: string[];
   /** Replaces the default fetch, for example to fail the demo manifest. */
   fetch?: FetchLike;
+  /** Extra session env, for example an `indexedDB` so preferences persist. */
+  env?: Partial<SessionEnv>;
 }
 
 export interface Mounted extends RenderResult {
@@ -69,6 +71,7 @@ export function mountApp(opts: MountOptions): Mounted {
     baseUrl: TEST_BASE_URL,
     clock: { now: () => Date.parse(`${TEST_TODAY}T12:00:00Z`), today: () => TEST_TODAY as never },
     randomId: counterIds('t'),
+    ...opts.env,
   };
   const result = render(<SkeletonKeyApp config={opts.config} env={env} />);
   return Object.assign(result, { requested });

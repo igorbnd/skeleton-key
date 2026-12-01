@@ -5,16 +5,24 @@ import { describe, expect, it } from 'vitest';
 
 const read = (p: string): string => readFileSync(new URL(p, import.meta.url), 'utf8');
 
+interface WranglerCfg {
+  main: string;
+  assets: { binding: string; run_worker_first: string[]; not_found_handling: string };
+  kv_namespaces: { binding: string; id: string }[];
+  triggers: { crons: string[] };
+  observability: { enabled: boolean };
+}
+
 describe('wrangler.jsonc', () => {
-  const cfg = JSON.parse(read('../wrangler.jsonc')) as Record<string, any>;
+  const cfg = JSON.parse(read('../wrangler.jsonc')) as WranglerCfg;
   it('declares the worker, assets, KV, cron and observability', () => {
     expect(cfg.main).toBe('./worker/index.ts');
     expect(cfg.assets.binding).toBe('ASSETS');
     expect(cfg.assets.run_worker_first).toEqual(['/api/*']);
     expect(cfg.assets.not_found_handling).toBe('single-page-application');
     expect(cfg.kv_namespaces).toHaveLength(1);
-    expect(cfg.kv_namespaces[0].binding).toBe('NEWS');
-    expect(cfg.kv_namespaces[0].id).toMatch(/^REPLACE_/);
+    expect(cfg.kv_namespaces[0]?.binding).toBe('NEWS');
+    expect(cfg.kv_namespaces[0]?.id).toMatch(/^REPLACE_/);
     expect(cfg.triggers.crons).toEqual(['7 * * * *']);
     expect(cfg.observability.enabled).toBe(false);
   });
