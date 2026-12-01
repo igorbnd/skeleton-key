@@ -119,3 +119,4 @@
 
 ## Spec 3b `openimmi-app`
 - 2.4 done: `apps/openimmi/src/config.property.test.ts` (app-P60): date kind lead days, gov.uk links, `defineApp` does not throw. Passes.
+- 2.5 done: `apps/openimmi/src/i18n-completeness.test.ts` (`app-P62 locales: completeness and parity`, 4 plain `it` checks with loops). Config-referenced keys (labels, plurals, notes, stale notes, followUp, template label and disclaimer, field labels) resolve through the kit's `buildCatalogue`; uk has exactly en's keys, non-empty, equal placeholder sets; plural groups need one/few/many/other in uk (groups detected by sibling `.one`/`.few`/`.many`, so `c.other` is not a group). Passes with no locale or config changes; typecheck clean.
