@@ -3,6 +3,7 @@ export { parseNewsSources } from './sources';
 export { resolveNewsCountry } from './country';
 export type { NewsCountrySource } from './country';
 export { filter } from './filter';
+export { merge, canonicalUrl } from './merge';
 export { normalise } from './atom';
 export type {
   CountryCode,

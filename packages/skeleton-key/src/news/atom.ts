@@ -1,4 +1,6 @@
 // Tolerant Atom normaliser. Hand-written scan (no XML/DOM dependency: Workers have no DOMParser).
+import { canonicalUrl } from './merge';
+import { normaliseTitleForId } from './text';
 import { foldId } from './types';
 import type { FeedSource, NewsItem } from './types';
 
@@ -39,27 +41,6 @@ export function cleanText(raw: string, maxCodePoints: number): string {
   s = s.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
   const points = Array.from(s);
   return points.length > maxCodePoints ? points.slice(0, maxCodePoints).join('').trim() : s;
-}
-
-/** NFC, case-fold, collapse whitespace. Used for ids and de-duplication. */
-export function normaliseTitleForId(title: string): string {
-  return title.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
-}
-
-/** Placeholder: task 6.1 moves the real implementation into merge.ts and replaces this. */
-export function canonicalUrl(url: string): string {
-  try {
-    const u = new URL(url);
-    u.hash = '';
-    for (const key of Array.from(u.searchParams.keys())) {
-      if (key.startsWith('utm_')) u.searchParams.delete(key);
-    }
-    u.hostname = u.hostname.toLowerCase();
-    if (u.pathname.length > 1 && u.pathname.endsWith('/')) u.pathname = u.pathname.slice(0, -1);
-    return u.toString();
-  } catch {
-    return url;
-  }
 }
 
 function isTagBoundary(ch: string | undefined): boolean {

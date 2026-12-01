@@ -22,6 +22,7 @@
 
 ## Spec 4 `news-feed`
 - 2.2 done: fixtures in `packages/skeleton-key/test/fixtures/news/` (3 Atom feeds trimmed 20 to 10 entries, 3 Content API JSON, hand-made `hostile.atom.xml`, `README.md`). Recorded 2026-12-01, 1.2 s apart.
+- 5.3 done: `test/news.filter.property.test.ts` (`P26 news: filter subset, rules and idempotence`: ordered subset, exact rule consistency, idempotence; passes at 1000 runs, no PBT findings). `arbNewsItem` and `arbFilterRules` appended to `test/arbitraries.ts`.
 - 8.1 done: `src/news/country.ts` `resolveNewsCountry` (explicit, else suggestion unless disabled, else default; returns `{country, source}`), exported from the news index.
 ## Next
 - New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
@@ -168,3 +169,4 @@
 - news-feed 3.3 done: `test/news.sources.property.test.ts` (`news sources: never throws, rejects invalid, no leak`, Property 8) with `arbCountryCode`, `arbFeedSourceConfig`, `arbSourcesConfigValid`, `arbSourcesConfigInvalid` (mutation arbitrary, sentinel `newsLeakSentinel`) appended to `test/arbitraries.ts`. Passes at 100 runs; lint and typecheck clean.
 - news-feed 5.2 done: `test/news.filter.test.ts` (11 tests): include-only, exclude-only, exclude beats include, empty rules keep all, case, NFC/NFD, Cyrillic, order and no mutation, plus the real `ukvi-activity` and `home-office-news` rules over the recorded fixtures via `normalise` (kept and dropped items checked against the rules), and `ukvi-news` with no rules keeps all.
 - news-feed 4.2 done: `test/news.atom.test.ts` (3 recorded feeds, hostile fixture, missing-field cases, astral truncation, empty/non-XML). Bug fix in `src/news/atom.ts`: `stripTags` now drops `<script>`/`<style>` elements with their text (previously script body text such as `alert(1)` survived in titles/summaries).
+- news-feed 6.1 done: `src/news/merge.ts` (`canonicalUrl`, `merge`: Map keyed by kind + canonical URL + normalised title, incoming wins, publishedAt desc then id asc, cap 100). `normaliseTitleForId` moved to `src/news/text.ts`; `atom.ts` imports both (no cycle, ids unchanged). `merge` and `canonicalUrl` exported from `news/index.ts`; public-api pin updated. Next: 6.2.
