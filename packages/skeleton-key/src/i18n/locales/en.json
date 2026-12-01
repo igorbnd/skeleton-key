@@ -205,7 +205,7 @@
   "ui.preview.imageAlt": "Preview of file {n}",
   "ui.preview.truncated": "Showing only the first 1 MiB of this text file.",
   "ui.preview.noPreview": "No preview is available for this type of file.",
-  "ui.preview.heicPending": "A preview of this photo format is not available here yet.",
+  "ui.preview.heicDecoding": "Converting this photo for preview…",
   "ui.preview.open": "Open / save a copy",
   "ui.preview.missing": "This file is missing from the folder.",
   "ui.preview.failed": "The preview could not be shown.",

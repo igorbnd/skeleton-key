@@ -221,7 +221,7 @@
   "ui.preview.imageAlt": "Перегляд файлу {n}",
   "ui.preview.truncated": "Показано лише перший 1 МіБ цього текстового файлу.",
   "ui.preview.noPreview": "Для цього типу файлу перегляд недоступний.",
-  "ui.preview.heicPending": "Перегляд цього формату фото тут поки недоступний.",
+  "ui.preview.heicDecoding": "Перетворення фото для перегляду…",
   "ui.preview.open": "Відкрити / зберегти копію",
   "ui.preview.missing": "Цього файлу немає в папці.",
   "ui.preview.failed": "Не вдалося показати перегляд.",

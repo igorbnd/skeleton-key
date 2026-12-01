@@ -1,4 +1,6 @@
 // Dev-only. There is no build script for the harness and nothing imports it.
+import { readFileSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -42,6 +44,8 @@ const DEMO_FILES: Record<string, string> = {
 const BINARY_FILES: Record<string, { type: string; body: string | Uint8Array }> = {
   '01 Identity/scan.pdf': { type: 'application/pdf', body: SPECIMEN_PDF },
   '01 Identity/photo.png': { type: 'image/png', body: SPECIMEN_PNG },
+  // A larger HEIC than the 16x16 probe sample, so the decoded preview is visible (harness only).
+  '01 Identity/phone.heic': { type: 'image/heic', body: new Uint8Array(readFileSync(new URL('./specimen-photo.heic', import.meta.url))) },
   '01 Identity/letter.eml': { type: 'message/rfc822', body: SPECIMEN_OTHER },
 };
 
@@ -55,7 +59,14 @@ function demoVaultPlugin(): Plugin {
   return {
     name: 'harness-demo-vault',
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(serveDemo);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(serveDemo);
+    },
+  };
+  function serveDemo(req: IncomingMessage, res: ServerResponse, next: () => void): void {
+    {
         const url = (req.url ?? '').split('?')[0] ?? '';
         if (!url.startsWith(prefix)) return next();
         const rel = decodeURIComponent(url.slice(prefix.length));
@@ -73,17 +84,16 @@ function demoVaultPlugin(): Plugin {
         const bin = BINARY_FILES[rel];
         if (bin !== undefined) {
           res.setHeader('Content-Type', bin.type);
-          return res.end(typeof bin.body === 'string' ? bin.body : Buffer.from(bin.body));
+          res.end(typeof bin.body === 'string' ? bin.body : Buffer.from(bin.body));
+          return;
         }
         const text = DEMO_FILES[rel];
         if (text !== undefined) return send('text/plain', text);
         res.statusCode = 404;
         res.end();
-      });
-    },
-  };
+    }
+  }
 }
-
 export default defineConfig({
   root: import.meta.dirname,
   plugins: [react(), tailwindcss(), cspPlugin(), demoVaultPlugin()],

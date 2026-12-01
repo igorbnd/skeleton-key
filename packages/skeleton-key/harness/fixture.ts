@@ -3,6 +3,7 @@
 import type { AppConfig, DateEntry, Document, IsoDate, RelPath, Vault } from '../src/core';
 import { addDays, serializeVault } from '../src/core';
 import { MemoryAdapter, subtleSha256 } from '../src/storage';
+import { heicSampleBytes } from '../src/ui/preview/heic-sample';
 
 export const harnessConfig: AppConfig = {
   id: 'harness',
@@ -37,6 +38,7 @@ export const SPECIMEN_PDF =
   '3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 160]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n' +
   '4 0 obj<</Length 52>>stream\nBT /F1 14 Tf 20 80 Td (SPECIMEN - NOT A REAL DOCUMENT) Tj ET\nendstream endobj\n' +
   '5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R/Size 6>>\n%%EOF\n';
+export const SPECIMEN_HEIC: Uint8Array = heicSampleBytes();
 export const SPECIMEN_OTHER = 'binary-ish specimen\n';
 
 const rel = (p: string): RelPath => p as RelPath;
@@ -121,6 +123,11 @@ export function buildVault(today: IsoDate): Vault {
         files: [{ path: rel('01 Identity/photo.png'), fingerprint: fp('photo.png', SPECIMEN_PNG.length), status: 'linked' }],
       }),
       doc({
+        id: 'd10',
+        title: 'Phone photo',
+        files: [{ path: rel('01 Identity/phone.heic'), fingerprint: fp('phone.heic', SPECIMEN_HEIC.length), status: 'linked' }],
+      }),
+      doc({
         id: 'd9',
         title: 'Other file',
         files: [{ path: rel('01 Identity/letter.eml'), fingerprint: fp('letter.eml', SPECIMEN_OTHER.length), status: 'linked' }],
@@ -156,6 +163,7 @@ export function seededAdapter(today: IsoDate, now: () => number = () => Date.now
       'Loose/unsorted.txt': text('unsorted file\n'),
       '01 Identity/scan.pdf': { bytes: SPECIMEN_PDF, type: 'application/pdf', lastModified: 1_700_000_000_000 },
       '01 Identity/photo.png': { bytes: SPECIMEN_PNG, type: 'image/png', lastModified: 1_700_000_000_000 },
+      '01 Identity/phone.heic': { bytes: SPECIMEN_HEIC, type: 'image/heic', lastModified: 1_700_000_000_000 },
       '01 Identity/letter.eml': { bytes: SPECIMEN_OTHER, type: 'message/rfc822', lastModified: 1_700_000_000_000 },
       '_harness/vault.json': { bytes: serializeVault(buildVault(today)), type: 'application/json' },
     },

@@ -26,6 +26,7 @@ type Loaded =
       truncated: boolean;
       size: number;
       mime: string;
+      blob: Blob;
     };
 
 export interface DocumentPreviewProps {
@@ -74,6 +75,7 @@ export function DocumentPreview({ doc }: DocumentPreviewProps): ReactNode {
           truncated: loaded.truncated === true,
           size: blob.size,
           mime: blob.type,
+          blob,
         });
       } catch {
         if (!cancelled) setState({ status: 'error', code: 'ui.preview.failed', missing: false });
@@ -162,16 +164,21 @@ export function DocumentPreview({ doc }: DocumentPreviewProps): ReactNode {
             {state.truncated ? <p className="sk-preview-safe">{t('ui.preview.truncated')}</p> : null}
           </>
         ) : state.kind === 'heic' ? (
-          <HeicPreview>
-            <OtherPanel
-              name={baseName(file.path)}
-              size={state.size}
-              mime={state.mime}
-              locale={locale}
-              note={t('ui.preview.heicPending')}
-              onSave={saveCopy}
-            />
-          </HeicPreview>
+          <HeicPreview
+            blob={state.blob}
+            cacheKey={`${file.path}|${file.fingerprint.size}|${file.fingerprint.lastModified}`}
+            alt={t('ui.preview.imageAlt', { n })}
+            renderFallback={(note) => (
+              <OtherPanel
+                name={baseName(file.path)}
+                size={state.size}
+                mime={state.mime}
+                locale={locale}
+                note={note}
+                onSave={saveCopy}
+              />
+            )}
+          />
         ) : (
           <OtherPanel
             name={baseName(file.path)}
