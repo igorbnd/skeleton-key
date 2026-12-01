@@ -153,3 +153,4 @@
 
 ## Spec 4 `news-feed`
 - 1.1 done: `src/news/{index,types,cf-types}.ts` (CountryCode, toCountryCode, news types, non-cryptographic FNV-1a `foldId`, local KV/ExecutionContext/ScheduledEvent interfaces), `./news` export, `test/news.types.test.ts`. The repo has no tsconfig or Vitest path aliases for kit entry points, so none were added (package `exports` is the only wiring).
+- 2.3 done: OGL attribution verified (both pages fetched). Final wording `Contains public sector information licensed under the Open Government Licence v3.0.` (trailing full stop; apply in task 14.1). No open items for attribution.

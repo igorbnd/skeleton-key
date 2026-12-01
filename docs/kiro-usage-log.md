@@ -296,3 +296,9 @@ Inputs read: brief §4.11, architecture §6a (D-11, D-12), `planning/research/ne
 16. **Deploy risks.** First deploy with a Worker and cron: verify that `/` and assets are still served without invoking the Worker (check via `wrangler tail` that only `/api/*` runs) and that the `_headers` CSP is still applied. Run `scripts/check-wrangler-login.ts` first. After deploy, trigger the scheduled handler once (`wrangler dev --test-scheduled` locally; on the live Worker wait for the first cron or use the dashboard trigger) and confirm `/api/news?country=GB` returns items.
 
 Properties: P24 to P27 as in architecture §6a, named `news-P<n>`-style per convention (`P24 news: normalise never throws and strips markup`, etc.), plus a resolver property and the response-independence test from item 8 (proposed IDs `news-P65`, `news-P66`, to be defined in the spec's design).
+
+## 2026-12 news-feed task 2.3: OGL attribution verified
+- Feature: spec task execution, web fetch (both pages fetched successfully, so nothing is "unverified").
+- Sources: https://www.gov.uk/help/reuse-govuk-content (says reuse requires meeting the Open Government Licence conditions; gives no separate attribution statement) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (if the Information Provider gives no specific statement, use the one below; also link to the licence where possible).
+- Planned wording (planning/research/news-sources.md, marked unconfirmed): `Contains public sector information licensed under the Open Government Licence v3.0` (no full stop).
+- Final wording: `Contains public sector information licensed under the Open Government Licence v3.0.` Only difference is the trailing full stop. Apply in `apps/openimmi/config/news-sources.json` in task 14.1, and link to the OGL v3.0 URL above from the panel where possible.
