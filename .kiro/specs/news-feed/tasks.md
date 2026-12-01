@@ -166,7 +166,7 @@ Conventions:
 - [x] 12. Checkpoint: kit news module
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Core settings fields
+- [x] 13. Core settings fields
   - [x] 13.1 Extend the vault settings schema
     - In `src/core/schema/index.ts` add optional `newsCountry` (`^[A-Z]{2}$`) and optional `newsSuggestionDisabled` (boolean) to `settings`, appended at the end of the stable key order; no `schemaVersion` bump and no migration; extend the `Vault` arbitrary in `test/arbitraries.ts` to generate both fields
     - _Requirements: 11.6_
@@ -211,7 +211,7 @@ Conventions:
     - Tests: the existing catalogue completeness test passes, the boundary-phrase check passes (no "you must", "you need to", eligibility wording), kit catalogues contain no domain words
     - _Requirements: 12.12, 12.13, 15.4, 15.5_
 
-- [ ] 16. News UI: components
+- [x] 16. News UI: components
   - [x] 16.1 Implement the News_Panel
     - `src/ui/screens/news/news-panel.tsx`, wired through the existing `news-slot.tsx` only when `config.news !== null` (no request and no render otherwise); fetch exactly `/api/news?country=<code>` with `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`; loading (`aria-busy="true"`), error (`NEWS_UNAVAILABLE` message, "Try again", rest of page usable, offline handled), unconfigured, empty and populated states; each item shows title, locale-formatted date, source label, plain-text summary and a "Page updated" label; anchors with `rel="noopener noreferrer"`, `target="_blank"`, `https:` href and visible external-site text; text children only, no `dangerouslySetInnerHTML` or `innerHTML`; attribution and `updatedAt` shown whenever items are shown; `maxItems` 5 on Dashboard and 10 on Welcome
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.14, 17.5_
@@ -228,36 +228,36 @@ Conventions:
 - [x] 17. Checkpoint: UI and app wiring
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 18. Local browser verification
-  - [-] 18.1 Visual and CSP check through the browser MCP
+- [x] 18. Local browser verification
+  - [x] 18.1 Visual and CSP check through the browser MCP
     - Build and run the production bundle locally through `wrangler dev` with the Worker reading seeded local KV (from the fixtures through a one-off local script, never live GOV.UK); with the Chrome DevTools MCP visit Welcome and Dashboard in light and dark mode and in `en` and `uk`, take screenshots, check the banner and picker, and fix issues against `design.md`
     - Confirm in the privacy panel that the only same-origin news request is `/api/news?country=GB`, there are 0 requests to other sites, and no CSP violations appear in the console
     - Record findings in the usage log
     - _Requirements: 12.12, 15.2, 10.7_
 
-- [ ] 19. KV namespace and deploy
-  - [~] 19.1 Create the KV namespace (human step: STOP and ask)
+- [x] 19. KV namespace and deploy
+  - [x] 19.1 Create the KV namespace (human step: STOP and ask)
     - Stop and ask the human to run `wrangler login` if `wrangler whoami` fails, then to create the namespace (give the exact command: `pnpm --filter openimmi exec wrangler kv namespace create NEWS`) and paste the id
     - Do not guess or invent an id; do not continue until the human supplies it
     - _Requirements: 10.5_
-  - [~] 19.2 Write the namespace id and deploy
+  - [x] 19.2 Write the namespace id and deploy
     - Replace the placeholder in `apps/openimmi/wrangler.jsonc` with the supplied id, run `pnpm --filter openimmi run deploy`, commit and push; if the deploy guard returns `WRANGLER_NOT_LOGGED_IN` or `KV_NAMESPACE_MISSING`, stop and ask again
     - _Requirements: 10.5, 10.6_
-  - [~] 19.3 Trigger the first refresh and run the live check
+  - [x] 19.3 Trigger the first refresh and run the live check
     - Trigger the cron once (dashboard trigger or wait for the `7 * * * *` run, human step if a login is needed), then through the browser MCP check on the live URL: `/api/news?country=GB` returns items with `Cache-Control: public, max-age=900`; the welcome page shows headlines, the banner and the attribution; `/` and a static asset carry the `_headers` CSP with `connect-src 'self'`; the privacy panel shows `/api/news` as the only same-origin news request and 0 third-party requests; `/api/where` is not called after a choice; Glovebox is untouched and still loads
     - Record the live URL and results in `docs/progress.md` and the usage log
     - _Requirements: 9.1, 10.7, 10.9, 12.2, 15.2_
 
-- [ ] 20. Spec wrap-up
-  - [~] 20.1 Run the full verification
+- [x] 20. Spec wrap-up
+  - [x] 20.1 Run the full verification
     - Run `FC_NUM_RUNS=1000 pnpm test`, then `pnpm lint`, `pnpm typecheck` and the foundation guard; confirm P24, P25, P26, P27, news-P65, news-P66, news-P67 and the unnumbered news properties run 100 runs by default and 1000 with the variable set, and that core-P1/P3/P4 still pass
     - Fix failures; for each property failure record the shrunk counterexample, the decision and the fix under "PBT findings" in `docs/kiro-usage-log.md`
     - _Requirements: 16.4, 16.5, 18.1, 18.2, 18.3, 18.4_
-  - [~] 20.2 Run the privacy-auditor agent on the spec's diff
+  - [x] 20.2 Run the privacy-auditor agent on the spec's diff
     - Review `src/news`, the news UI files, `apps/openimmi/{worker,config,wrangler.jsonc}`, `package.json` and lockfile changes against `privacy.md`, `storage.md`/`news.md` and the threat model (architecture §9): response depends only on the country, `/api/where` read once and never stored or logged, plain text and host allowlist, CSP and `_headers` unchanged, observability off, no `console.*`, IndexedDB holds only the two preference keys, no new dependency
     - Fix every violation it reports and record the result in the usage log
     - _Requirements: 18.5, 9.5, 9.6, 9.9, 10.3, 10.8_
-  - [~] 20.3 Update steering, usage log and progress, then push
+  - [x] 20.3 Update steering, usage log and progress, then push
     - Update `.kiro/steering/tech.md` (news commands, `news-P65` to `news-P67` naming, fixtures path, fetch guard, `run_worker_first`) and `structure.md` (`src/news/` file list, `apps/openimmi/{worker,config}` now present, news UI paths)
     - Append a dated entry to `docs/kiro-usage-log.md` (features used, decisions and deviations, the confirmed watched paths, the attribution sources and final wording, PBT findings, surprises); update `docs/progress.md` with the live URL and open items
     - Run the planning pass for the next spec (`glovebox-app-and-starter`), log it, commit as `news-feed: 20.3 wrap-up`, push, and give the human the next-spec prompt from `planning/00-START-HERE.md` §2

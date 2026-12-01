@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Specs 1 `skeleton-key-core`, 2 `vault-storage` and 3a `skeleton-key-ui` complete. Next: spec 3b `openimmi-app`. 635 tests green at 1000 runs; lint and typecheck clean.
+**Phase:** Specs 1 `skeleton-key-core`, 2 `vault-storage`, 3a `skeleton-key-ui`, 3b `openimmi-app` and 4 `news-feed` complete. Next: spec 5 `glovebox-app-and-starter`. Full suite green at 1000 runs; lint and typecheck clean.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -33,7 +33,7 @@
 - 19.2 done: deployed 2026-12-01, version c0f95058-f5ed-436d-85ad-2239d51448fb, cron `7 * * * *`. Push pending (blocked by the permission layer; human runs `git push`).
 - 19.3 partial: live `/api/news?country=GB` returns 200, `Cache-Control: public, max-age=900`, `{"configured":true,"items":[],"updatedAt":null}` (empty until the first cron run at 18:07 UTC); `/` carries the CSP with `connect-src 'self'`. Browser MCP check after the first refresh still to do.
 ## Next
-- New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
+- (Done) spec 3b `openimmi-app`. The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
 ## Blockers
 - `git push` of the vault-storage commits was blocked by the permission layer; the human runs `git push`. MCP servers may need enabling in Kiro's MCP panel on first use.
@@ -202,3 +202,14 @@
 - news-feed 14.4 done: ran the real Worker under `wrangler dev --test-scheduled` with a throwaway stub fetch (fixtures only, harness in /tmp, not committed). The scheduled trigger wrote a 17-item GB snapshot, `/api/news?country=GB` returned it, and `/` served the static app with CSP identical to `dist/_headers`. Trigger path is `/cdn-cgi/handler/scheduled` (`/__scheduled` goes to assets). Logged in usage log.
 - news-feed 16.4 done: jsdom tests `test/news.{panel,country-ui,settings,privacy}.test.tsx` (28 tests) plus `test/support/news-ui.tsx` (fake `/api/news` and `/api/where` behind the fetch guard, fresh fake-indexeddb per test). `mount-app` gained an optional `env` override so preferences persist in tests. They cover every panel state, link attributes, hostile text, caps (10 Welcome, 5 Dashboard), null config, banner wording, focus return, persistence to both stores, save failure, `/api/where` counts (0 after a choice or with suggestions off, exactly 1 otherwise; closes the 15.1 deferral), privacy text and the same-origin entry; `ui-guard` passes. No UI bugs found. Also fixed the `no-explicit-any` lint error in `apps/openimmi/src/worker.test.ts` (typed `WranglerCfg`). Lint, typecheck and news/UI tests pass.
 - news-feed 18.1 done: browser check of Welcome and Dashboard (light/dark, en/uk), banner and picker, privacy panel (0 other-site requests, only `/api/news?country=GB` plus the pre-choice `/api/where`), no CSP violations. Fixed undefined CSS tokens in `news.css`; added `test/ui.css-tokens.test.ts`. Next: 19.1.
+- news-feed 19.3 BLOCKED (2026-12-01 22:04 GMT): live `GET /api/news?country=GB` returns 200, `Cache-Control: public, max-age=900`, `nosniff`, but the body is `{"configured":true,"items":[],"updatedAt":null}`. KV has no `news:GB` snapshot, so the cron `7 * * * *` has not populated it (or failed). `/api/where` returns 200 `no-store`. Browser checks not run. Human action: trigger the scheduled handler from the Cloudflare dashboard (Workers > openimmi > Settings > Triggers > Cron, or `wrangler tail` to see the run), then re-run 19.3.
+
+- news-feed 19.3 BLOCKED on KV population: scheduled() fetch binding bug fixed and redeployed (4efa250b). Trigger the cron (Dashboard > Worker > Settings > Triggers > Cron) or wait for 00:07 UTC, then run live checks.
+
+- news-feed 19.3 live checks DONE (2026-12-01 23:20 GMT, version 4efa250b, https://openimmi.bondarenko-12.workers.dev): (1) `/api/news?country=GB` 200, `Cache-Control: public, max-age=900`, 37 items, all URLs https on www.gov.uk, no `<`/`>` in titles or summaries, attribution present; (2) welcome page shows 10 headlines. First visit shows "Suggested country: United Kingdom" with "Use this country / Change"; after choosing, banner reads "Showing news for United Kingdom" + "Change", and the OGL v3.0 attribution is shown; links have `rel` noopener noreferrer; (3) CSP with `connect-src 'self'` on `/` and on `/assets/index-*.js`; (4) privacy panel: "No requests to other sites", one origin, news text present; the only news request is `/api/news?country=GB`; (5) after the choice and a reload, only `/api/news?country=GB` is requested, `/api/where` is not; (6) Glovebox: `apps/glovebox` does not exist (spec 5), `glovebox.bondarenko-12.workers.dev` returns 404, so not applicable. No failures. Not pushed.
+
+## Spec 4 `news-feed`: DONE
+- 20.1 to 20.3 done: full suite at `FC_NUM_RUNS=1000`, lint and typecheck clean; privacy checklist with no violations; `tech.md`, `structure.md` and the usage log updated.
+- Live URL: https://openimmi.bondarenko-12.workers.dev (version 4efa250b, news live: 37 items for GB).
+- Open items: Ukraine scheme watched paths unconfirmed; push pending (human runs `git push`).
+- Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter`. The planning pass for it is still to be run and logged. Glovebox needs its own KV-free assets-only `wrangler.jsonc` (no `ASSETS` binding without `main`).
