@@ -402,6 +402,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796122962580
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123179716
       }
     ],
     "12.1 README OpenImmi section and licences": [
@@ -409,6 +414,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955401
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123180521
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123256512
       }
     ],
     "13.1 Full verification": [
@@ -416,6 +431,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955490
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123256913
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123401326
       }
     ],
     "13.2 Privacy audit, conventions, log and push": [
@@ -423,6 +448,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955624
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123402178
       }
     ],
     "1. Scaffold `apps/openimmi`": [
@@ -479,6 +509,20 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796122962467
+      }
+    ],
+    "11. Deploy": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123179960
+      }
+    ],
+    "12. Documentation": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796123256666
       }
     ]
   }

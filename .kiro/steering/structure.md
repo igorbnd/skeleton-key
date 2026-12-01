@@ -9,7 +9,7 @@ Layout (architecture §8, #[[file:planning/architecture.md]]):
 planning/              frozen input. Never edit
 docs/                  progress.md, kiro-usage-log.md, foundation.md, testing/, submission/
 packages/skeleton-key/ THE KIT (@skeleton-key/kit): src/{core,storage,platform,ui,i18n,news}, test/, foundation.denylist.json
-apps/openimmi/         src/{main.tsx,config.ts,theme.css,locales/}, public/{_headers,demo-vault/}, worker/, config/, wrangler.jsonc
+apps/openimmi/         src/{main.tsx,config.ts,theme.css,locales/}, scripts/ (demo-vault generator, write-headers, PWA options, deploy guard), public/{_headers,icons,demo-vault/}, wrangler.jsonc; worker/ and config/ arrive with spec 4
 apps/glovebox/         same shape, no worker
 templates/starter/     minimal app for `pnpm create-app`
 scripts/               create-app.ts, foundation-stats.ts

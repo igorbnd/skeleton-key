@@ -136,26 +136,26 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
     - Record browser, version, CSP violation count (expected 0) and request origins in `docs/progress.md` and the usage log. If any violation or foreign-origin request appears, stop, fix and repeat before task 11
     - _Requirements: 13.7, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 10.11_
 
-- [ ] 11. Deploy
-  - [-] 11.1 Deploy to Cloudflare Workers and smoke-test
+- [x] 11. Deploy
+  - [x] 11.1 Deploy to Cloudflare Workers and smoke-test
     - Add the `deploy` script guard: run `wrangler whoami`; if not logged in, STOP AND ASK the human to run `wrangler login` (runbook rule 2) and do not retry without it
     - Run `pnpm --filter openimmi deploy`; smoke-test the live URL via the browser MCP (headers present, demo opens within 30 seconds, privacy panel shows 0 third-party requests, SPA fallback works)
     - Write the Live_URL and results into `docs/progress.md`; push to the remote
     - _Requirements: 14.5, 14.6, 14.7, 10.11, 15.4, 15.5_
 
-- [ ] 12. Documentation
-  - [~] 12.1 README OpenImmi section and licences
+- [x] 12. Documentation
+  - [x] 12.1 README OpenImmi section and licences
     - Add the OpenImmi section to the root `README.md`: what it is, privacy promise, not legal advice and not affiliated with any government, fictional specimens, run/build/deploy commands (including `--regenerate-media`), supported browsers and their modes (read-write Chromium desktop, read-only elsewhere, demo everywhere), host-sees-request-metadata statement, Live_URL
     - Add every dependency from this spec to `THIRD_PARTY_LICENSES.md` with its licence (including `heif-enc` as a dev-time tool, not shipped)
     - _Requirements: 14.4, 19.1, 19.2, 19.3, 19.4, 19.6_
 
 - [ ] 13. Wrap-up
-  - [~] 13.1 Full verification
+  - [x] 13.1 Full verification
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build`; confirm the foundation guard (`foundation.test.ts`) passes with `apps/openimmi` present and that `git diff` shows no change under `packages/skeleton-key/src` (or a justified, generic, denylist-clean change)
     - Record any property failure's shrunk counterexample and the code-or-property decision under "PBT findings"
     - _Requirements: 17.1, 17.2, 17.4, 20.5, 20.6, 1.7_
 
-  - [~] 13.2 Privacy audit, conventions, log and push
+  - [-] 13.2 Privacy audit, conventions, log and push
     - Invoke the `privacy-auditor` agent on the spec diff (`package.json`, `pnpm-lock.yaml`, `_headers`, worker-free config, service worker) and fix violations
     - Update `.kiro/steering/tech.md` with the `app-P<n>` naming and the `apps/openimmi` commands, and `structure.md` if conventions changed
     - Append a dated entry to `docs/kiro-usage-log.md` (Kiro features used, decisions and deviations, PBT findings, surprises) and update `docs/progress.md`; commit and push; give the human the planning-pass handoff prompt for spec `news-feed`
