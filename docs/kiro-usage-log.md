@@ -343,3 +343,16 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - `apps/glovebox` does not exist yet (spec 5 creates it), so there is no Glovebox typecheck or test suite to run. `ls apps` shows only `openimmi`.
 - Check: `git log --stat --oneline 9358d77..HEAD -- apps/glovebox templates` prints nothing across the 41 commits since 9358d77, and `git status --short -- apps/glovebox` is empty. No file under `apps/glovebox` changed in this spec.
 - Kit changes are generic and config-driven (`config.news === null` renders no news UI), so a future Glovebox with `news: null` needs no change. Re-run its typecheck and tests when spec 5 adds it.
+
+## news-feed 14.4: scheduled handler run locally against fixtures (Requirements 10.7, 10.9)
+- Kiro feature: shell plus the Cloudflare local runtime (`wrangler dev --test-scheduled`, local KV, no login). No live GOV.UK request was made: the harness replaced `globalThis.fetch` and answered only `www.gov.uk` URLs from the committed fixtures (status 599 for any other host).
+- Harness lived in `/tmp/news-14-4` (deleted afterwards): `entry.ts` wrapped the real `apps/openimmi/worker/index.ts` and set the stub fetch inside `scheduled`; `wrangler.jsonc` pointed `assets.directory` at the real `apps/openimmi/dist`, kept `run_worker_first: ["/api/*"]`, bound a local KV `NEWS` and a `Text` rule for `*.xml`. Nothing was added to app source or committed.
+- Commands: `wrangler dev --test-scheduled --port 8799 --persist-to /tmp/news-14-4/state` (run from that folder), then `curl localhost:8799/api/news?country=GB`, `curl 'localhost:8799/cdn-cgi/handler/scheduled?cron=7+*+*+*+*'`, `curl localhost:8799/api/news?country=GB`, `curl -i localhost:8799/`.
+- Result:
+  - Before the trigger: `{"configured":true,"items":[],"updatedAt":null}` (200, `public, max-age=900`).
+  - After the trigger (about 6 s because of the 1 s request gap): 17 items, all `kind: news`, all on `www.gov.uk`, with an `updatedAt`.
+  - `/` returned the static app (`id="root"` present). Its `Content-Security-Policy` is byte-identical to the line in `dist/_headers`, `connect-src 'self'` unchanged. After a restart with the same persisted state the snapshot was still served.
+- Surprises:
+  - `/__scheduled` does not reach the Worker here. With `run_worker_first: ["/api/*"]` it is served by the assets SPA fallback (HTTP 200, no run). `/cdn-cgi/handler/scheduled` is the working trigger in this wrangler version.
+  - No `page-updated` items appeared. This matches the refresh rule that a watched page's first sight emits nothing (task 10.1, tested in 10.2).
+- No code changes.
