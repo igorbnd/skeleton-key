@@ -109,3 +109,6 @@
 - 20.2 done: privacy-auditor pass over the spec diff (e9e2f8f^..HEAD). No violations: no new network call or third-party origin, no console.* or innerHTML, blob URLs revoked, IndexedDB holds handle plus preferences only (locale, colorScheme), `connect-src 'self'` unchanged, one pinned `style-src-elem` hash (check script passes), dependency licences MIT/ISC/OFL/LGPL (libheif unmodified, separate file). Next: 20.3.
 - 20.3 done: `tech.md` and `structure.md` updated (ui/i18n/platform entries, `ui-P<n>` naming and the ui-P43 location, harness command, jsdom tests from repo root, network monitor, CSP `style-src-elem` hash note for spec 3b, hash router, Zod jitless, optional DateKind fields).
 - 20.4 done: spec 3a complete. Usage log entry and the spec 3b planning pass written; design.md deviations 9 to 15 added.
+
+## Spec 3b `openimmi-app`
+- 1.1 done: `apps/openimmi/` scaffold (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `wrangler.jsonc`, `src/vite-env.d.ts`). Root fix: Vitest node project now also globs `apps/*/scripts/**/*.test.ts`. `pnpm-workspace.yaml` `allowBuilds` approves `esbuild` and `workerd` postinstalls. `pnpm typecheck` and `pnpm lint` pass. The `build` script is `vite build` for now; tasks that add `scripts/write-demo-vault.ts` and the style-hash check extend it.

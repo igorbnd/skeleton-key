@@ -227,3 +227,18 @@ Gaps and decisions (most important first):
 12. **`main.tsx` under 20 lines.** *Decision:* an app-level test counts the lines and checks imports come only from `@skeleton-key/kit` entry points (ESLint already enforces the imports).
 13. **Workspace wiring.** This is the first app under `apps/`. *Decision:* add `apps/*` to the pnpm workspace, `pnpm --filter openimmi dev`, app typecheck, and run app tests from the root Vitest projects.
 14. **Boundaries in locale files.** *Decision:* a test scans the app's `en.json` and `uk.json` with the kit's `boundary-phrases` so "you must" wording and eligibility language cannot enter.
+
+## 2026-11-30: openimmi-app task 1.1 (scaffold)
+- Feature: spec task execution. Output: `apps/openimmi/` build files, `pnpm install`.
+- Gaps found in root config (design said none): (1) Vitest `node` include lacked `apps/*/scripts/**`, so `apps/openimmi/scripts/**/*.test.ts` would not run; added `scripts` to the apps glob. (2) pnpm 12 blocked install scripts for `esbuild` (needed by tsx/vite) and `workerd` (wrangler dev); approved both in `allowBuilds`. ESLint `apps/*` restriction already applies to `src` and `worker`; `scripts` are not covered, left as is.
+- Deviation: `build` is `vite build` until the generator and style-hash scripts exist (tasks 6 and 10). Added `src/vite-env.d.ts` so `tsc` has an input before `config.ts` exists. No Tailwind plugin: kit CSS has no Tailwind directives.
+- Dependencies (all devDependencies, build or dev time only, none shipped in `dist/`; no network calls at runtime):
+  | Package | Version | Licence |
+  |---|---|---|
+  | vite | 8.4.0 (^8.4.0) | MIT |
+  | @vitejs/plugin-react | 6.3.0 | MIT |
+  | vite-plugin-pwa | 2.0.0 | MIT |
+  | wrangler | 4.169.1 (^4.169.1) | MIT OR Apache-2.0 (contacts Cloudflare only on login/deploy) |
+  | tsx | 4.23.15 (^4.19.0) | MIT |
+  | pdf-lib | 1.17.1 | MIT |
+  | pngjs | 7.0.0 | MIT |
