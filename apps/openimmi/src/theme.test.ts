@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { isDesignTokenName } from '@skeleton-key/kit/ui';
+import { openImmiConfig } from './config';
+
+// Requirements 9.1, 9.2, 9.3.
+const css = readFileSync(new URL('./theme.css', import.meta.url), 'utf8');
+const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+interface Rule { selector: string; decls: Record<string, string> }
+
+function parseRules(source: string): Rule[] {
+  const rules: Rule[] = [];
+  // Innermost `selector { declarations }` blocks. An enclosing @media prefix cannot match: it contains `{`.
+  for (const m of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = (m[1] ?? '').trim().replace(/^@media[^{]*$/, '');
+    const decls: Record<string, string> = {};
+    for (const d of (m[2] ?? '').split(';')) {
+      const i = d.indexOf(':');
+      if (i < 0) continue;
+      decls[d.slice(0, i).trim()] = d.slice(i + 1).trim();
+    }
+    rules.push({ selector, decls });
+  }
+  return rules;
+}
+
+const rules = parseRules(stripped);
+const OVERRIDDEN = ['--sk-color-accent', '--sk-color-accent-contrast', '--sk-color-surface'].sort();
+
+function declsFor(predicate: (selector: string) => boolean): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const r of rules) if (predicate(r.selector)) Object.assign(out, r.decls);
+  return out;
+}
+
+describe('theme.css', () => {
+  const light = declsFor((s) => s.includes(`[data-theme='light']`) || s.includes(`:not([data-theme='dark'])`));
+  const darkAttr = declsFor((s) => s.startsWith(`:root[data-theme='dark']`));
+  const darkMedia = declsFor((s) => s.includes(`:not([data-theme='light'])`));
+
+  it('overrides exactly accent, accent-contrast and surface in light, dark and prefers-color-scheme (9.1, 9.2)', () => {
+    for (const block of [light, darkAttr, darkMedia]) expect(Object.keys(block).sort()).toEqual(OVERRIDDEN);
+    expect(css).toContain('@media (prefers-color-scheme: dark)');
+    expect(darkAttr).toEqual(darkMedia);
+  });
+
+  it('light values equal openImmiConfig.theme (9.2)', () => {
+    expect(openImmiConfig.theme).toEqual(light);
+  });
+
+  it('every custom property name is a kit design token (9.1)', () => {
+    for (const r of rules) for (const name of Object.keys(r.decls)) expect(isDesignTokenName(name), name).toBe(true);
+    for (const name of Object.keys(openImmiConfig.theme ?? {})) expect(isDesignTokenName(name), name).toBe(true);
+  });
+
+  it('has only :root selectors, no component selectors (9.1)', () => {
+    for (const r of rules) expect(r.selector.startsWith(':root'), r.selector).toBe(true);
+  });
+
+  it('has no @import, remote url() or remote font reference (9.3)', () => {
+    for (const bad of ['@import', 'url(http', 'url(//', 'url("http', "url('http", 'http://', 'https://', '@font-face']) {
+      expect(css.includes(bad), bad).toBe(false);
+    }
+  });
+});

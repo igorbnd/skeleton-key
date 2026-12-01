@@ -1,0 +1,23 @@
+/* OpenImmi theme: overrides design tokens only (accent, accent contrast, surface).
+   Token names: packages/skeleton-key/src/ui/theme/index.ts DESIGN_TOKEN_NAMES.
+   The light values are mirrored in config.ts `theme`. Keep the two in step (theme.test.ts checks). */
+:root[data-theme='light'],
+:root:not([data-theme='dark']) {
+  --sk-color-accent: #1d5fa8;
+  --sk-color-accent-contrast: #ffffff;
+  --sk-color-surface: #fbfaf7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --sk-color-accent: #6cc4d6;
+    --sk-color-accent-contrast: #0b1115;
+    --sk-color-surface: #161b21;
+  }
+}
+
+:root[data-theme='dark'] {
+  --sk-color-accent: #6cc4d6;
+  --sk-color-accent-contrast: #0b1115;
+  --sk-color-surface: #161b21;
+}
