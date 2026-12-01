@@ -3,7 +3,7 @@ import { describe, it } from 'vitest';
 import { filter, merge, normalise } from '../src/news';
 import { arbAtomEntryModel, arbFilterRules, arbNewsItem, arbHostileText, atomAllowedHosts, numRuns, renderAtomEntry } from './arbitraries';
 
-const source = { id: 'src' };
+const source = { id: 'src', url: 'https://example.test/feed.atom' };
 const feed = (entries: string[]): string => `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">${entries.join('')}</feed>`;
 
 describe('news atom properties', () => {
