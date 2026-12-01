@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "media": [
+    {
+      "path": "01 Identity/olena-passport-front.heic",
+      "kind": "heic",
+      "label": "front",
+      "sizeBytesTarget": 120000
+    },
+    {
+      "path": "01 Identity/olena-passport-back.heic",
+      "kind": "heic",
+      "label": "back",
+      "sizeBytesTarget": 120000
+    },
+    {
+      "path": "02 Visas & permits/mykola-permit-letter.pdf",
+      "kind": "pdf",
+      "label": null,
+      "sizeBytesTarget": 60000
+    },
+    {
+      "path": "04 Correspondence/mykola-application-acknowledgement.eml",
+      "kind": "eml",
+      "label": null,
+      "sizeBytesTarget": 2000
+    },
+    {
+      "path": "05 Evidence/sofiia-school-enrolment.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    },
+    {
+      "path": "06 Pets/bublyk-microchip-scan.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    },
+    {
+      "path": "06 Pets/bublyk-rabies-vaccination.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    },
+    {
+      "path": "01 Identity/scan-0042.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    }
+  ],
+  "heicEncodedSizes": [
+    6135,
+    6237
+  ]
+}

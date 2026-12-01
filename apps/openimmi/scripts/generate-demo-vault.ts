@@ -198,11 +198,14 @@ const withHeicWatermark = (heic: Uint8Array): Uint8Array => {
   return concat(heic, u32(8 + text.length), latin1('free'), text);
 };
 
-// A 1x1 PNG, only used to probe the encoder before any real render.
-const PROBE_PNG = Uint8Array.from(
-  atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg=='),
-  (c) => c.charCodeAt(0),
-);
+// A small grey PNG, only used to probe the encoder before any real render. Built with pngjs
+// so its chunk CRCs are valid (a hand-written base64 literal had a bad IDAT CRC that libpng rejects).
+function probePng(): Uint8Array {
+  const size = 64;
+  const png = new PNG({ width: size, height: size });
+  png.data.fill(200);
+  return new Uint8Array(PNG.sync.write(png));
+}
 
 // --- Validation ------------------------------------------------------------
 
@@ -307,7 +310,7 @@ export async function generateDemoVault(
   // Encoder check runs before any render so a missing encoder leaves nothing half-built.
   if (allSpecs.some((f) => f.kind === 'heic')) {
     try {
-      const probe = await deps.encodeHeic(PROBE_PNG, 'probe');
+      const probe = await deps.encodeHeic(probePng(), 'probe');
       if (!probe.ok) return fail(probe.error === 'HEIF_ENCODER_MISSING' ? 'HEIF_ENCODER_MISSING' : 'WATERMARK_FAILED');
     } catch {
       return fail('HEIF_ENCODER_MISSING');
