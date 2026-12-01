@@ -64,6 +64,8 @@ export interface VaultSettings {
   discreetCalendarTitles?: boolean;
   locale?: string;
   leadDaysByKind?: Record<string, number>;
+  newsCountry?: string;
+  newsSuggestionDisabled?: boolean;
 }
 
 export interface Vault {

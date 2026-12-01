@@ -94,6 +94,8 @@ const VaultSchema = z.object({
       discreetCalendarTitles: z.boolean().optional(),
       locale: z.string().optional(),
       leadDaysByKind: z.record(z.string(), z.number().int().nonnegative()).optional(),
+      newsCountry: z.string().regex(/^[A-Z]{2}$/).optional(),
+      newsSuggestionDisabled: z.boolean().optional(),
     })
     .default({}),
 });
@@ -207,6 +209,8 @@ export function serializeVault(v: Vault): string {
       discreetCalendarTitles: v.settings.discreetCalendarTitles,
       locale: v.settings.locale,
       leadDaysByKind: v.settings.leadDaysByKind,
+      newsCountry: v.settings.newsCountry,
+      newsSuggestionDisabled: v.settings.newsSuggestionDisabled,
     },
   };
   return JSON.stringify(obj, null, 2) + '\n';

@@ -141,6 +141,8 @@ export function vault(opts: VaultOptions = {}): fc.Arbitrary<Vault> {
             discreetCalendarTitles: fc.boolean(),
             locale: fc.constantFrom('en', 'uk'),
             leadDaysByKind: fc.dictionary(word, fc.nat({ max: 90 }), { maxKeys: 2 }),
+            newsCountry: fc.stringMatching(/^[A-Z]{2}$/),
+            newsSuggestionDisabled: fc.boolean(),
           },
           { requiredKeys: [] },
         ),
