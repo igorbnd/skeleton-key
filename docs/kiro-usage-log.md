@@ -182,3 +182,7 @@ Gaps and decisions (most important first):
 - **Tests:** `test/ui.heic-smoke.test.tsx` (4 tests). The native probe runs the real `checkNativeHeic` against a stubbed `Image`; the real worker client runs against a fake `Worker`. Native support creates no worker; non-native creates one worker across two previews; a decoder error shows `HEIC_DECODE_FAILED`; a throwing worker factory shows `HEIC_UNSUPPORTED`.
 - **Eval report:** confirmed as Zod 4.6.7. `util.allowsEval` (`zod/v4/core/util.js`) probes `new Function` when an object schema is built, and a strict CSP reports the caught throw. The probe is skipped when `globalConfig.jitless` is set (and `$ZodObject` only reads `allowsEval` when JIT is on). Only `core/schema/index.ts` imports zod.
 - **Fix:** `z.config({ jitless: true })` at the top of `core/schema/index.ts`, before any schema is built. It is generic and safe: vault files are small, and jitless only selects the interpreted parse path with identical results. Not yet re-checked in a browser against the Report-Only CSP; the harness check is left for the next visual pass. Full suite (617 tests), lint and typecheck pass.
+
+## 2026-12 skeleton-key-ui 20.1: full verification
+- Ran the suite at `FC_NUM_RUNS=1000`: 99 files, 635 tests pass. Lint, typecheck clean. The kit has no build script, so `pnpm build` is a no-op.
+- PBT findings: none in this run. No property changed or weakened.
