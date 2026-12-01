@@ -45,8 +45,9 @@ describe('theme.css', () => {
     expect(darkAttr).toEqual(darkMedia);
   });
 
-  it('light values equal openImmiConfig.theme (9.2)', () => {
-    expect(openImmiConfig.theme).toEqual(light);
+  it('config.theme stays empty so inline root styles never shadow the dark overrides (9.2)', () => {
+    expect(light).not.toEqual({});
+    expect(openImmiConfig.theme).toEqual({});
   });
 
   it('every custom property name is a kit design token (9.1)', () => {

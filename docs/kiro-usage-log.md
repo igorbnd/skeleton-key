@@ -249,3 +249,9 @@ Gaps and decisions (most important first):
 ## 2026-12-01: openimmi-app task 7.1 (headers at build time)
 - Feature: spec task execution. `write-headers.ts` generates `public/_headers` from the kit harness CSP so the harness and deployed app cannot drift; `check-style-hash.ts` runs first and fails the build with `STYLE_HASH_MISMATCH`.
 - Decision: no ESLint boundary change; the existing app import rule does not cover `apps/*/scripts`, so Deviation 4's exception needs none.
+
+## 2026-12-01: openimmi-app 10.1, production checks (Chrome DevTools MCP, wrangler dev)
+- Feature: browser MCP + `wrangler dev` against `dist/`. Browser Chrome 158.0.0.0 (macOS). CSP violations: 0 (PDF, two-page HEIC via worker, privacy panel). Request origins: only `http://127.0.0.1:8787`. Offline reload from the service worker works.
+- Decisions: removed the `ASSETS` binding from an assets-only `wrangler.jsonc`; set `config.theme` to `{}` because `applyTheme` inline styles shadow dark overrides (found only by the dark-mode screenshot; unit tests missed it); added a `<link rel="icon">`.
+- Surprise: contrast and token tests passed while dark mode was visibly broken, so a computed-style check in the real browser is worth keeping. Possible kit follow-up: `applyTheme` should not shadow scheme overrides.
+- Open: missing icon names fall back to `?`; duplicate "Document number" field.

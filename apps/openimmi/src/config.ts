@@ -91,6 +91,8 @@ export const openImmiConfig: AppConfig = defineApp({
   dateKinds: [...genericDateKinds, ...petDateKinds],
   documentFields: [{ id: 'number', label: 'c.field.number', kind: 'text' }],
   folderTemplates: [ukUkraineSchemes],
-  theme: { '--sk-color-accent': '#1d5fa8', '--sk-color-accent-contrast': '#ffffff', '--sk-color-surface': '#fbfaf7' },
+  // Empty on purpose: the kit applies `theme` as inline root styles, which would beat the dark
+  // overrides in theme.css. Light and dark values both live in theme.css.
+  theme: {},
   locales: { en, uk },
 });
