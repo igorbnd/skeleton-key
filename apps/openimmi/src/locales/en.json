@@ -42,5 +42,11 @@
   "c.followUp.bloodTestSample": "Suggestion: add a reminder 3 months after this date. GOV.UK: travel no earlier than 3 months after the sample date (unlisted countries).",
   "c.stale.ukraine": "GOV.UK: the Ukraine pet guidance page was last updated on 30 March 2023 and may be out of date.",
   "c.template.ukUkraine": "UK: Ukraine schemes",
-  "c.template.disclaimer": "These folder names are only a suggestion for organising your records. Check the official guidance."
+  "c.template.disclaimer": "These folder names are only a suggestion for organising your records. Check the official guidance.",
+  "c.news.source.ukvi-news": "UK Visas and Immigration news",
+  "c.news.source.ukvi-activity": "UK Visas and Immigration updates",
+  "c.news.source.home-office-news": "Home Office news",
+  "c.news.source.watched": "GOV.UK guidance page",
+  "c.news.attribution.label": "Licence",
+  "c.news.external": "Opens GOV.UK"
 }

@@ -42,5 +42,11 @@
   "c.followUp.bloodTestSample": "Пропозиція: додати нагадування через 3 місяці після цієї дати. GOV.UK: подорож не раніше ніж через 3 місяці після дати взяття проби (країни поза переліком).",
   "c.stale.ukraine": "GOV.UK: сторінку про перевезення тварин з України востаннє оновлено 30 березня 2023 року, тому вона може бути застарілою.",
   "c.template.ukUkraine": "Велика Британія: програми для України",
-  "c.template.disclaimer": "Ці назви папок лише пропозиція для впорядкування ваших записів. Перевірте офіційні роз’яснення."
+  "c.template.disclaimer": "Ці назви папок лише пропозиція для впорядкування ваших записів. Перевірте офіційні роз’яснення.",
+  "c.news.source.ukvi-news": "Новини UK Visas and Immigration",
+  "c.news.source.ukvi-activity": "Оновлення UK Visas and Immigration",
+  "c.news.source.home-office-news": "Новини Home Office",
+  "c.news.source.watched": "Сторінка настанов GOV.UK",
+  "c.news.attribution.label": "Ліцензія",
+  "c.news.external": "Відкриває GOV.UK"
 }

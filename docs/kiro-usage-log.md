@@ -325,3 +325,11 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 ### 2026-12-01 news-feed 8.2: country resolver tests and D-13 guard decision
 - Decision: the D-13 scan flagged gov.uk, ukvi, visa, immigration in news tests. Reworded the neutral data in `test/arbitraries.ts` (`www.example.test`, `main-news`). Exempted only `test/news.atom.test.ts` and `test/news.filter.test.ts` through a documented `FIXTURE_TEST_ALLOWLIST` in `foundation.test.ts`, because they assert against recorded real feeds and the real config terms. `src/` is still scanned in full; a new self-test pins the allowlist shape.
 - PBT findings: none. news-P65 passed first run.
+### 2026-12-01 news-feed 15.2: news locale strings
+- Added to `packages/skeleton-key/src/i18n/locales/{en,uk}.json` (generic, no domain words). Existing `ui.settings.news.heading`, `ui.settings.saved`, `ui.privacy.news.heading|text`, `ui.privacy.host`, `ui.action.retry` stay usable.
+- Panel: `ui.news.title`, `.list.label`, `.loading`, `.error`, `.retry`, `.empty.title|body`, `.unconfigured.title|body` (names news-sources.json), `.pageUpdated`, `.external`, `.published {date}`, `.source {source}`, `.updatedAt {when}`, `.notAdvice`, plural `ui.news.count.{one,few,many,other}` (use `tPlural('ui.news.count', n)`).
+- Banner and picker: `ui.news.banner.showing {country}` (render the "Change" button after it, `ui.news.banner.change`), `.banner.suggested {country}`, `.banner.use`, `ui.news.picker.title|description|list|current|close`, `ui.news.announce.country {country}`.
+- Settings: `ui.settings.news.current {country}`, `.change`, `.noSuggest`, `.noSuggest.help`, `.saved`.
+- Privacy: `ui.privacy.news.api`, `.where`, `.sources` (plus existing heading/text/host).
+- OpenImmi `apps/openimmi/src/locales/{en,uk}.json`: `c.news.source.<feedId>` (ukvi-news, ukvi-activity, home-office-news), `c.news.source.watched`, `c.news.attribution.label`, `c.news.external` ("Opens GOV.UK"). Kit should look up `c.news.source.<id>` and fall back to the raw id, and prefer `c.news.external` over `ui.news.external` when present.
+- Decision: the banner is two keys (text + button) rather than one string with an embedded "Change", so the button stays a real button. No test changes needed; kit and app completeness, boundary and foundation tests pass.
