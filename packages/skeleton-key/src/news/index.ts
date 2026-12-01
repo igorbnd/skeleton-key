@@ -7,6 +7,8 @@ export { merge, canonicalUrl } from './merge';
 export { normalise } from './atom';
 export { buildPageUpdatedItem, fetchWatchedPage } from './watched-pages';
 export type { ContentApiRecord } from './watched-pages';
+export { runScheduledRefresh } from './refresh';
+export type { CountrySummary, RefreshEnv, RunSummary } from './refresh';
 export { parseSnapshot, serializeSnapshot } from './snapshot';
 export type {
   CountryCode,
