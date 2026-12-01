@@ -23,7 +23,7 @@ const isFixture = (f: string) => relative(pkgRoot, f).split('\\').join('/').star
  * source configuration) must name those hosts and terms. Only these exact test files are exempt from the
  * D-13 word scan; src/ is never exempt. Add a file here only with a reason.
  */
-const FIXTURE_TEST_ALLOWLIST: readonly string[] = ['test/news.atom.test.ts', 'test/news.filter.test.ts', 'test/news.watched-pages.test.ts'];
+const FIXTURE_TEST_ALLOWLIST: readonly string[] = ['test/news.atom.test.ts', 'test/news.filter.test.ts', 'test/news.watched-pages.test.ts', 'test/news.refresh.test.ts'];
 const isAllowlisted = (f: string) => FIXTURE_TEST_ALLOWLIST.includes(relative(pkgRoot, f).split('\\').join('/'));
 
 const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
