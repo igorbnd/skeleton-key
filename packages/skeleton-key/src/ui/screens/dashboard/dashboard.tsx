@@ -228,7 +228,7 @@ export function DashboardView({ vault, config, today, addFiles, model }: Dashboa
         </>
       ) : null}
 
-      <NewsSlot config={config} />
+      <NewsSlot config={config} maxItems={5} />
     </div>
   );
 }

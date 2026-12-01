@@ -72,7 +72,7 @@ export function Welcome({ config }: { config: AppConfig }): ReactNode {
             {lastError !== null ? <p>{t(errorMessageKey(lastError))}</p> : null}
           </div>
         ) : null}
-        <NewsSlot config={config} />
+        <NewsSlot config={config} maxItems={10} />
       </section>
       <aside className="sk-welcome-mode" aria-labelledby="sk-welcome-mode-heading">
         <h2 id="sk-welcome-mode-heading" className="sk-subheading">
