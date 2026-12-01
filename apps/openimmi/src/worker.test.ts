@@ -22,7 +22,8 @@ describe('wrangler.jsonc', () => {
     expect(cfg.assets.not_found_handling).toBe('single-page-application');
     expect(cfg.kv_namespaces).toHaveLength(1);
     expect(cfg.kv_namespaces[0]?.binding).toBe('NEWS');
-    expect(cfg.kv_namespaces[0]?.id).toMatch(/^REPLACE_/);
+    expect(cfg.kv_namespaces[0]?.id).toMatch(/^[0-9a-f]{32}$/);
+    expect(cfg.kv_namespaces[0]).not.toHaveProperty('remote');
     expect(cfg.triggers.crons).toEqual(['7 * * * *']);
     expect(cfg.observability.enabled).toBe(false);
   });
