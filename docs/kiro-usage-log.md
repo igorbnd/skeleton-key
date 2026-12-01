@@ -322,3 +322,6 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 
 ### 2026-12-01 news-feed 3.3: sources parser property test
 - PBT findings: none. Property 8 passed first run (valid configs accepted with upper-case keys and feed hosts allowlisted; 8 mutation kinds all rejected with `INVALID_SOURCES_CONFIG`, no sentinel in the error; `fc.anything()` never throws).
+### 2026-12-01 news-feed 8.2: country resolver tests and D-13 guard decision
+- Decision: the D-13 scan flagged gov.uk, ukvi, visa, immigration in news tests. Reworded the neutral data in `test/arbitraries.ts` (`www.example.test`, `main-news`). Exempted only `test/news.atom.test.ts` and `test/news.filter.test.ts` through a documented `FIXTURE_TEST_ALLOWLIST` in `foundation.test.ts`, because they assert against recorded real feeds and the real config terms. `src/` is still scanned in full; a new self-test pins the allowlist shape.
+- PBT findings: none. news-P65 passed first run.

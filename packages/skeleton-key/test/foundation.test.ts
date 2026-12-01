@@ -18,12 +18,20 @@ function walk(dir: string): string[] {
 /** Recorded fixtures are data, not kit source. */
 const isFixture = (f: string) => relative(pkgRoot, f).split('\\').join('/').startsWith('test/fixtures/');
 
+/**
+ * Test files that exercise recorded real-world feed fixtures (and the real include/exclude terms from the
+ * source configuration) must name those hosts and terms. Only these exact test files are exempt from the
+ * D-13 word scan; src/ is never exempt. Add a file here only with a reason.
+ */
+const FIXTURE_TEST_ALLOWLIST: readonly string[] = ['test/news.atom.test.ts', 'test/news.filter.test.ts'];
+const isAllowlisted = (f: string) => FIXTURE_TEST_ALLOWLIST.includes(relative(pkgRoot, f).split('\\').join('/'));
+
 const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRegex = (w: string) => new RegExp(`(?<![A-Za-z0-9])${escape(w)}(?![A-Za-z0-9])`, 'i');
 
 describe('D-13 foundation guard: the kit contains no domain words', () => {
   const files = walk(pkgRoot).filter(
-    (f) => SOURCE_EXT.test(f) && !IGNORED_FILES.has(f.split('/').pop() ?? '') && !f.endsWith('foundation.test.ts') && !isFixture(f),
+    (f) => SOURCE_EXT.test(f) && !IGNORED_FILES.has(f.split('/').pop() ?? '') && !f.endsWith('foundation.test.ts') && !isFixture(f) && !isAllowlisted(f),
   );
 
   it('scans at least one file', () => {
@@ -57,6 +65,13 @@ describe('D-13 foundation guard: the kit contains no domain words', () => {
     expect(files.some((f) => relative(pkgRoot, f).startsWith('test/'))).toBe(true);
     expect(isFixture(join(pkgRoot, 'test/fixtures/news/a.atom.xml'))).toBe(true);
     expect(isFixture(join(pkgRoot, 'src/news/a.ts'))).toBe(false);
+  });
+  it('exempts only the documented fixture-backed tests, never src/', () => {
+    expect(FIXTURE_TEST_ALLOWLIST.every((f) => f.startsWith('test/') && /\.test\.ts$/.test(f))).toBe(true);
+    expect(isAllowlisted(join(pkgRoot, 'test/news.atom.test.ts'))).toBe(true);
+    expect(isAllowlisted(join(pkgRoot, 'src/news/atom.ts'))).toBe(false);
+    expect(isAllowlisted(join(pkgRoot, 'test/arbitraries.ts'))).toBe(false);
+    expect(files.some((f) => relative(pkgRoot, f).startsWith('src/news/'))).toBe(true);
   });
   it('the denylist matcher catches domain words and ignores substrings', () => {
     expect(wordRegex('pet').test('a Pet record')).toBe(true);

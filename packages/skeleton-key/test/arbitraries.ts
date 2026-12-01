@@ -492,7 +492,7 @@ export const arbPagerSequence: fc.Arbitrary<{ initialCount: number; events: Page
 });
 
 // ---- news sources config (news-feed task 3.3) ----
-const newsHosts = ['www.gov.uk', 'news.example.net', 'feeds.example.org'] as const;
+const newsHosts = ['www.example.test', 'news.example.net', 'feeds.example.org'] as const;
 /** Two ASCII letters, upper or lower case. */
 export const arbCountryCode: fc.Arbitrary<string> = fc
   .tuple(fc.constantFrom(...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')), fc.constantFrom(...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')))
@@ -606,11 +606,11 @@ export const arbNewsItem: fc.Arbitrary<import('../src/news/types').NewsItem> = f
     publishedAt: fc
       .integer({ min: Date.UTC(2000, 0, 1), max: Date.UTC(2100, 0, 1) })
       .map((ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z')),
-    source: fc.constantFrom('ukvi-news', 'home-office-news', 'watched:/a'),
+    source: fc.constantFrom('main-news', 'home-office-news', 'watched:/a'),
     kind: fc.constantFrom('news' as const, 'page-updated' as const),
     summary: arbNewsText,
   })
-  .map(({ path, ...rest }) => ({ ...rest, url: `https://www.gov.uk/${path}` }));
+  .map(({ path, ...rest }) => ({ ...rest, url: `https://www.example.test/${path}` }));
 
 /** Include/exclude term lists drawn from the same word pool (plus case/NFD variants) so matches are common. */
 const arbNewsTerm = fc
@@ -625,7 +625,7 @@ export const arbFilterRules: fc.Arbitrary<{ include?: string[]; exclude?: string
 );
 
 // ---- news: Atom entry model (task 4.3) ----
-export const atomAllowedHosts = ['www.gov.uk', 'news.example.net'] as const;
+export const atomAllowedHosts = ['www.example.test', 'news.example.net'] as const;
 const hostileFragments = [
   '<script>alert(1)</script>', '</title>', '<![CDATA[', ']]>', '&lt;b&gt;', '&amp;lt;', '&#60;', '&#x3C;script&#x3E;',
   '<img src=x onerror=alert(1)>', '<', '>', '&', '&#0;', '&#xD800;', '&#99999999;', '"', "'", '\u0000', '😀', 'Привіт',
@@ -647,8 +647,8 @@ export type AtomEntryModel = {
 const arbHref = fc.oneof(
   fc.constantFrom(...atomAllowedHosts).chain((h) => fc.stringMatching(/^[a-z0-9/-]{0,12}$/).map((p) => `https://${h}/${p}`)),
   fc.constantFrom(
-    'http://www.gov.uk/x', 'javascript:alert(1)', 'data:text/html,<script>1</script>', 'https://evil.example.com/x',
-    '//www.gov.uk/x', 'not a url', '', 'https://www.gov.uk.evil.example/x',
+    'http://www.example.test/x', 'javascript:alert(1)', 'data:text/html,<script>1</script>', 'https://evil.example.com/x',
+    '//www.example.test/x', 'not a url', '', 'https://www.example.test.evil.example/x',
   ),
 );
 export const arbAtomEntryModel: fc.Arbitrary<AtomEntryModel> = fc.record({
