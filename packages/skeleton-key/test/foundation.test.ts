@@ -42,6 +42,13 @@ describe('D-13 foundation guard: the kit contains no domain words', () => {
     expect(violations).toEqual([]);
   });
 
+  it('covers src/ui, src/i18n (including locale JSON values) and harness/', () => {
+    const rels = files.map((f) => relative(pkgRoot, f).split('\\').join('/'));
+    expect(rels.some((r) => r.startsWith('src/ui/') && r.endsWith('.tsx'))).toBe(true);
+    expect(rels).toContain('src/i18n/locales/en.json');
+    expect(rels).toContain('src/i18n/locales/uk.json');
+    expect(rels.some((r) => r.startsWith('harness/'))).toBe(true);
+  });
   it('the denylist matcher catches domain words and ignores substrings', () => {
     expect(wordRegex('pet').test('a Pet record')).toBe(true);
     expect(wordRegex('pet').test('competent carpet')).toBe(false);
