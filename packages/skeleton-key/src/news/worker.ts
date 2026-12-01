@@ -96,7 +96,9 @@ export function createNewsWorker(sources: unknown, options: NewsWorkerOptions = 
 
     async scheduled(_event, env, ctx) {
       const run = runScheduledRefresh(sources, {
-        fetch,
+        // Wrapper, not the bare global: refresh.ts calls env.fetch(...), and Workers throws
+        // "Illegal invocation" when fetch runs with `this` set to the env object.
+        fetch: (input, init) => fetch(input, init),
         kv: env.NEWS,
         now: () => new Date(),
         sleep: (ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)),

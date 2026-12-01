@@ -177,4 +177,29 @@ describe('news worker: scheduled', () => {
     expect(body.configured).toBe(true);
     expect(body.items.map((i) => i.title)).toEqual(['Hello headline']);
   }, 15_000);
+  it('calls fetch unbound-safe: Workers throws Illegal invocation when `this` is the env object', async () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>t</title><updated>2026-11-30T00:00:00Z</updated>
+<entry><id>tag:example.test,2026:1</id><title>Hello headline</title>
+<link rel="alternate" type="text/html" href="https://${HOST}/story/1"/><updated>2026-11-29T00:00:00Z</updated><summary>Short text</summary></entry></feed>`;
+    installNewsFetchGuard();
+    setFetchFake(null);
+    // Mimics Workers: the global fetch rejects when called with any `this` other than undefined/globalThis.
+    globalThis.fetch = function (this: unknown): Promise<Response> {
+      if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+      return Promise.resolve(new Response(xml, { status: 200 }));
+    } as typeof fetch;
+    const kv = createKvFake({});
+    const env = { NEWS: kv, ASSETS: { fetch: async () => new Response('x') } };
+    const worker = createNewsWorker({
+      GB: { label: 'Gbland', attribution: 'attribution text', feeds: [{ id: 'f1', url: FEED }] },
+    });
+    const waited: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => void waited.push(p), passThroughOnException: () => undefined };
+    await worker.scheduled({ cron: '7 * * * *', scheduledTime: 0 } as never, env, ctx as never);
+    await Promise.all(waited);
+    const snap = parseSnapshot(kv.store.get('news:GB') ?? '');
+    expect(snap.ok).toBe(true);
+    if (snap.ok && snap.value.configured) expect(snap.value.items.length).toBeGreaterThan(0);
+  }, 15_000);
 });
