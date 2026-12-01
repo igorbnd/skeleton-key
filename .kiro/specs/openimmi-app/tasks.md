@@ -114,22 +114,22 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
     - `src/headers.test.ts`: required directives present; no `unsafe-eval`, `unsafe-inline`, `http:` or `https:` origin; hash equals the current Style_Hash; a mismatched hash makes the check report `STYLE_HASH_MISMATCH`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.7_
 
-- [ ] 8. PWA and app smoke test
+- [x] 8. PWA and app smoke test
   - [x] 8.1 Configure `vite-plugin-pwa` and icons
     - `autoUpdate`; web manifest with name, short name, start URL, display, theme colours, same-origin icons; placeholder icons committed under `public/icons/` (no third-party asset); precache shell, locales and demo-vault manifest; `CacheFirst` runtime caches for `/demo-vault/` and the libheif decoder; `NetworkOnly` for `/api/*`; `navigateFallback`; same-origin registration with no inline script
     - Add a test that inspects the built config/manifest for no cross-origin URLs and an `/api/` NetworkOnly rule
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 16.2_
 
-  - [-] 8.2 Write the app DOM smoke test
+  - [x] 8.2 Write the app DOM smoke test
     - `src/app.smoke.test.tsx` (run from repo root with `pnpm vitest run apps/openimmi/src/app.smoke.test.tsx`): mount with `openImmiConfig` using the kit's `mount-app` support and the real demo-vault files; Welcome renders; opening the demo shows the Dashboard with overdue, due-soon and upcoming counts of at least 1, a missing-expiry warning, an Unreviewed item and person and pet summaries
     - Add two files as one document in memory; ICS export has discreet titles; a failing manifest fetch shows `DEMO_LOAD_FAILED` and keeps Open folder; stale note appears with the Ukraine-linked kind; switch to Ukrainian and assert no raw key in either language; footer text correct
     - _Requirements: 6.3, 8.6, 17.4, 17.6, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6_
 
-- [~] 9. Checkpoint - everything green before production checks
+- [x] 9. Checkpoint - everything green before production checks
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Production build checks under the CSP
-  - [~] 10.1 Build and verify through `wrangler dev` and the browser MCP
+- [x] 10. Production build checks under the CSP
+  - [x] 10.1 Build and verify through `wrangler dev` and the browser MCP
     - Run `pnpm --filter openimmi build`, then start `wrangler dev` (recommend the human run it in a terminal, or use the background-process tool) serving `dist/`
     - With the Chrome DevTools MCP: confirm `/` carries the CSP from `_headers`; open the demo; preview the PDF and confirm no CSP violation; preview the two-page HEIC (HEIC support disabled or non-native browser) and confirm worker decode and both pages render with no violation; open the Privacy panel and confirm "No requests to other sites"; confirm every request in the network list is same-origin; test offline reload from cache
     - Take light and dark screenshots of each route and check against `design.md`
@@ -137,7 +137,7 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
     - _Requirements: 13.7, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 10.11_
 
 - [ ] 11. Deploy
-  - [~] 11.1 Deploy to Cloudflare Workers and smoke-test
+  - [-] 11.1 Deploy to Cloudflare Workers and smoke-test
     - Add the `deploy` script guard: run `wrangler whoami`; if not logged in, STOP AND ASK the human to run `wrangler login` (runbook rule 2) and do not retry without it
     - Run `pnpm --filter openimmi deploy`; smoke-test the live URL via the browser MCP (headers present, demo opens within 30 seconds, privacy panel shows 0 third-party requests, SPA fallback works)
     - Write the Live_URL and results into `docs/progress.md`; push to the remote

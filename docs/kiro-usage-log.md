@@ -255,3 +255,9 @@ Gaps and decisions (most important first):
 - Decisions: removed the `ASSETS` binding from an assets-only `wrangler.jsonc`; set `config.theme` to `{}` because `applyTheme` inline styles shadow dark overrides (found only by the dark-mode screenshot; unit tests missed it); added a `<link rel="icon">`.
 - Surprise: contrast and token tests passed while dark mode was visibly broken, so a computed-style check in the real browser is worth keeping. Possible kit follow-up: `applyTheme` should not shadow scheme overrides.
 - Open: missing icon names fall back to `?`; duplicate "Document number" field.
+## 2026-12-01: openimmi-app 11.1, deploy and live smoke test (wrangler, Chrome DevTools MCP)
+- Feature: wrangler CLI plus browser MCP against the live URL https://openimmi.bondarenko-12.workers.dev (assets only, observability off, no KV or cron). Added `apps/openimmi/scripts/check-wrangler-login.ts` and put it first in the `deploy` script.
+- Decision: the task's `pnpm --filter openimmi deploy` is pnpm's built-in `deploy` and fails with `ERR_PNPM_INVALID_DEPLOY_TARGET`; the working command is `pnpm --filter openimmi run deploy`. The README task should use `run`.
+- Results: security headers present, demo opens in 2.2 s, privacy panel shows no other-site requests, SPA fallback works for deep paths, 0 console messages.
+- Surprise: for roughly 20 s after deploy the root returned 404 while deep paths returned 200 (edge propagation). Re-test before concluding a deploy failed.
+- Not verified live: HEIC and PDF preview (verified under wrangler dev in 10.1), offline use on the live origin.

@@ -351,6 +351,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796121713063
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122010268
       }
     ],
     "9. Checkpoint - everything green before production checks": [
@@ -358,6 +363,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955157
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122015011
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122074472
       }
     ],
     "10.1 Build and verify through `wrangler dev` and the browser MCP": [
@@ -365,6 +380,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955238
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122075222
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122962277
       }
     ],
     "11.1 Deploy to Cloudflare Workers and smoke-test": [
@@ -372,6 +397,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955323
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122962580
       }
     ],
     "12.1 README OpenImmi section and licences": [
@@ -435,6 +465,20 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796121709562
+      }
+    ],
+    "8. PWA and app smoke test": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122010417
+      }
+    ],
+    "10. Production build checks under the CSP": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796122962467
       }
     ]
   }
