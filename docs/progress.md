@@ -98,3 +98,5 @@
 - 17.5 done: `test/ui.heic-smoke.test.tsx` (4 tests: native skips decoder, non-native loads it once, `HEIC_DECODE_FAILED`, `HEIC_UNSUPPORTED`). The page-load eval CSP report was Zod's `allowsEval` probe; fixed generically with `z.config({ jitless: true })` in `core/schema/index.ts` (not yet re-checked in the browser). 617 tests, lint, typecheck pass.
 
 - 18 done (checkpoint: preview and add flows): 97 files, 617 tests pass; typecheck and lint clean. Harness (Report-Only strict CSP, `?scenario=ok`, fresh load): no `unsafe-eval` / `new Function` report after the Zod `jitless` change; only the known Vite dev inline script/style reports remain. No property changed.
+
+- 19.2 done: `test/ui.two-config-mount.test.tsx` (3 tests): two configs with distinct names and locale strings show no text of the other on Welcome and Members; `news: null` gives no news slot on Welcome, Dashboard, Settings, Privacy and no `/api/` request; an unknown member-type icon renders the generic icon. Typecheck and lint pass.
