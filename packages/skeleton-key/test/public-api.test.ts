@@ -37,6 +37,6 @@ describe('storage and platform entry points', () => {
 
   it('pins the news runtime exports and resolves the subpath', () => {
     // Extend this list as news modules are added (normalise, filter, merge, createNewsWorker, ...).
-    expect(Object.keys(news).sort()).toEqual(['parseNewsSources', 'toCountryCode']);
+    expect(Object.keys(news).sort()).toEqual(['filter', 'normalise', 'parseNewsSources', 'resolveNewsCountry', 'toCountryCode']);
   });
 });
