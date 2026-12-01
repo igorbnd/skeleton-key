@@ -26,6 +26,7 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - Storage and platform properties use `storage-P<n> <module>: <property>`. Shared test stubs (`stubHasher`, `fixedClock`, `counterIds`, `testConfig`) and `FakeDirectoryHandle` live in `packages/skeleton-key/test/support/`. Tests never touch the clock, random ids or the network.
 - UI properties use `ui-P<n> <module>: <property>` (ui-P41 to ui-P59). The network-monitor property is named `ui-P43` but lives in `platform.network-monitor.property.test.ts`.
 - App properties use `app-P<n> <module>: <property>` (app-P60 to app-P64, in `apps/openimmi`): P60 config date kinds, P61 demo-vault generator (`FC_NUM_RUNS` capped at 200 because each run renders media), P62 locale completeness, P63 no boundary phrases, P64 theme AA contrast.
+- News properties keep the architecture names `P24 news: …` to `P27 news: …`; new ones use `news-P65 country: …`, `news-P66 worker: …`, `news-P67 snapshot: …` and unnumbered ones `news <module>: <property>`. Files are `test/news.*.property.test.ts`.
 - Shared arbitraries live in `packages/skeleton-key/test/arbitraries.ts`.
 - `numRuns`: 100 locally, 1000 in CI and at spec end (read from `FC_NUM_RUNS`).
 - When a property fails: record the shrunk counterexample, decide whether code or property is wrong, fix, log under "PBT findings". Never weaken a property without saying why.
@@ -36,8 +37,15 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - `z.config({ jitless: true })` is set in `core/schema/index.ts` so Zod never probes `eval` (CSP has no `unsafe-eval`).
 - CSP exception: one pinned `style-src-elem 'sha256-…'` hash for the react-remove-scroll stylesheet. `scripts/check-style-hash.ts` fails when the installed stylesheet changes. The hash assumes a 0 scrollbar gap. Each app's `_headers` carries it; `apps/openimmi/scripts/write-headers.ts` generates `public/_headers` from the harness `buildCsp()` and `STYLE_HASH`.
 - App theming: `config.theme` stays `{}` and the colours live in `apps/<name>/src/theme.css`. The kit's `applyTheme` writes inline root styles that beat the CSS dark-mode overrides.
-- Assets-only Workers must not declare an `ASSETS` binding without `main` (wrangler rejects it). The news spec re-adds it together with the Worker.
+- Assets-only Workers must not declare an `ASSETS` binding without `main` (wrangler rejects it). `apps/openimmi` has `main`, `ASSETS`, KV `NEWS` and the cron; Glovebox stays assets-only.
 - Optional `DateKind` fields: `followUp { label, afterMonths }` and `officialStaleNote` (message key).
 
+## News conventions
+- Commands: news tests `pnpm vitest run packages/skeleton-key/test/news`; run the Worker locally with `pnpm --filter openimmi exec wrangler dev --test-scheduled` and trigger it at `/cdn-cgi/handler/scheduled` (`/__scheduled` goes to assets). Create the KV namespace with `pnpm --filter openimmi exec wrangler kv namespace create NEWS`. The deploy guard also exits with `KV_NAMESPACE_MISSING` when the `NEWS` id is the placeholder.
+- Fixtures: recorded once with curl into `packages/skeleton-key/test/fixtures/news/` (README there lists URLs and dates). Never fetch them again. Loader: `test/support/news-fixtures.ts`.
+- Fetch guard: `test/support/news-fetch-guard.ts` is installed by the root `vitest.setup.ts` for `news.*` test files and throws `NETWORK_FORBIDDEN` for any unmocked `fetch`. Use `KV_Fake`, `fixedNow` and `fakeSleep` from `test/support/`.
+- `wrangler.jsonc` sets `assets.run_worker_first: ["/api/*"]`, so only `/api/*` and the cron run Worker code. `observability` stays off.
+- **The injected `fetch` must be wrapped, never a bare reference:** pass `(input, init) => fetch(input, init)`. `refresh.ts` calls `env.fetch(...)`, so a bare global `fetch` runs with `this` set to the env object and Workers throws "Illegal invocation". Unit fakes ignore `this`, so keep the regression test in `test/news.worker.test.ts`.
+- Property tests with several `fc.assert` calls need an explicit test timeout (for example 300 s) at `FC_NUM_RUNS=1000`; the shared timeout is 60 s.
 ## Dependencies
 Every new dependency is justified in the spec design and checked for network calls and licence (MIT-compatible). Prefer none.

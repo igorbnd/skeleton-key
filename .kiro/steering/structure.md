@@ -9,7 +9,7 @@ Layout (architecture §8, #[[file:planning/architecture.md]]):
 planning/              frozen input. Never edit
 docs/                  progress.md, kiro-usage-log.md, foundation.md, testing/, submission/
 packages/skeleton-key/ THE KIT (@skeleton-key/kit): src/{core,storage,platform,ui,i18n,news}, test/, foundation.denylist.json
-apps/openimmi/         src/{main.tsx,config.ts,theme.css,locales/}, scripts/ (demo-vault generator, write-headers, PWA options, deploy guard), public/{_headers,icons,demo-vault/}, wrangler.jsonc; worker/ and config/ arrive with spec 4
+apps/openimmi/         src/{main.tsx,config.ts,theme.css,locales/}, scripts/ (demo-vault generator, write-headers, PWA options, deploy guard), public/{_headers,icons,demo-vault/}, wrangler.jsonc, worker/index.ts (8 lines, `createNewsWorker`), config/news-sources.json
 apps/glovebox/         same shape, no worker
 templates/starter/     minimal app for `pnpm create-app`
 scripts/               create-app.ts, foundation-stats.ts
@@ -29,4 +29,6 @@ scripts/               create-app.ts, foundation-stats.ts
 - `packages/skeleton-key/playground/`: dev-only storage playground. It is not in `exports` or `files` and has no build script.
 - UI (`src/ui/`, entry `@skeleton-key/kit/ui`: `SkeletonKeyApp`, `SessionProvider`, `useSession`, `Modal`, hooks) and i18n (`src/i18n/`, entry `@skeleton-key/kit/i18n`, no React). Pure UI logic lives in `.ts` files (`forms/`, `format/`, `app/route.ts`, `preview/`); screens are in `src/ui/screens/`.
 - UI property tests are named `ui-P<n> <module>: <property>` (ui-P41 to ui-P59). jsdom smoke tests (`*.test.tsx`) use `test/support/mount-app.tsx` and run from the repo root.
+- News (`src/news/`, entry `@skeleton-key/kit/news`): `types`, `cf-types`, `sources` (`parseNewsSources`), `text` (`cleanText`), `atom` (`normalise`), `filter`, `merge` (`canonicalUrl`, `merge`), `snapshot`, `country` (`resolveNewsCountry`), `watched-pages`, `refresh` (`runScheduledRefresh`), `worker` (`createNewsWorker`). Pure except `worker.ts`, the only file that may use `new Date()` and the global `fetch`. No host names in the kit.
+- News UI: `src/ui/screens/news/` (`news-panel`, `country-banner`, `country-picker`, `use-news-country`, `news-model`, `country-name`, CSS), `src/ui/forms/news-settings.ts`, `src/ui/screens/settings/news-section.tsx`; privacy text in `screens/privacy/`. Rendered only when `config.news !== null`. Vault settings gained optional `newsCountry` and `newsSuggestionDisabled`.
 - `packages/skeleton-key/harness/`: dev-only UI harness (`pnpm --filter @skeleton-key/kit harness`). Not in `exports` or `files`, no build script.
