@@ -314,34 +314,34 @@ Conventions for every task:
     - With stubbed `Image` and a fake worker: native support skips the decoder, non-native loads it once, decode failure shows `HEIC_DECODE_FAILED`, missing Worker shows `HEIC_UNSUPPORTED`.
     - _Requirements: 14.2, 14.3, 14.9, 14.10, 27.4_
 
-- [-] 18. Checkpoint: preview and add flows complete
+- [x] 18. Checkpoint: preview and add flows complete
   - Run the full suite, typecheck and lint. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 27.7_
 
-- [ ] 19. Guards and cross-config checks
-  - [~] 19.1 Extend the foundation and UI guards
+- [x] 19. Guards and cross-config checks
+  - [x] 19.1 Extend the foundation and UI guards
     - Extend `foundation.test.ts` to scan `src/ui`, `src/i18n`, locale JSON values and `harness/` against `foundation.denylist.json`.
     - Add `ui-guard.test.ts`: no hard-coded user-facing string literals or JSX text (with an allow-list), no hard-coded colours outside token files, no `console.*` in `src/ui` and `src/i18n`, no `dangerouslySetInnerHTML`, no `_openimmi` or `_glovebox`, and no comparison of `AppConfig.id`, `name` or `dataDir` against literals.
     - Add `src/ui/boundary-phrases.ts` and a scan of catalogue values for "you must", "you need to", "you are eligible" and the Ukrainian counterparts, and for government host names.
     - _Requirements: 2.13, 4.9, 21.3, 21.5, 21.6, 23.4, 23.5, 23.6, 24.1, 24.2, 24.3, 24.4_
-  - [~] 19.2 Add the two-config mount test
+  - [x] 19.2 Add the two-config mount test
     - Mount `SkeletonKeyApp` with both fixture configs and assert that no text from one config appears with the other, the single-type config with `news: null` renders no news slot and makes no news request, and an unknown icon name falls back to the generic icon.
     - _Requirements: 7.7, 24.5, 24.6, 24.7_
-  - [~] 19.3 Final visual and CSP pass over all routes
+  - [x] 19.3 Final visual and CSP pass over all routes
     - Through the browser MCP in the harness: every route in light and dark, with demo data, plus the conflict dialog, needs-permission, blocked, too-large and wrong-app screens. Check for CSP violations in the console and for 0 other-origin requests in the network list. Fix every deviation from `design.md` in the UI.
     - _Requirements: 4.7, 4.8, 22.2, 22.4, 23.1, 23.2, 23.9, 23.10, 25.4, 25.6_
 
 - [ ] 20. Wrap-up
-  - [~] 20.1 Run the full verification
+  - [x] 20.1 Run the full verification
     - Run the full suite with `FC_NUM_RUNS=1000`, `pnpm lint`, `pnpm typecheck` and `pnpm build`. Confirm the 451 existing tests and all 19 `ui-P` tests pass, and that the foundation and UI guards pass. Record any shrunk counterexamples under "PBT findings".
     - _Requirements: 27.1, 27.2, 27.3, 27.7_
-  - [~] 20.2 Run the privacy-auditor on the spec's diff
+  - [x] 20.2 Run the privacy-auditor on the spec's diff
     - Invoke the `privacy-auditor` agent on the diff against `privacy.md`, `storage.md` and the threat model. Check: no new network call, no third-party origin, no logging of file data, blob URL revocation, IndexedDB contents, `connect-src 'self'` unchanged, and the `style-src-elem` hash exception being exactly one pinned hash. Fix every violation and re-run until it reports none.
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.5, 23.7, 23.8, 23.10, 26.2_
-  - [~] 20.3 Update steering for new conventions
+  - [x] 20.3 Update steering for new conventions
     - Update `.kiro/steering/tech.md` and `structure.md` for the new entry points (`ui`, `i18n`), the `ui-P<n>` naming, the harness command, the jsdom smoke tests, and the network monitor in `platform`. Note the CSP hash exception and the hand-written hash router.
     - _Requirements: 1.1, 1.2, 1.6, 25.2, 27.1_
-  - [~] 20.4 Update the usage log and progress
+  - [x] 20.4 Update the usage log and progress
     - Append a dated entry to `docs/kiro-usage-log.md`: Kiro features used, output, decisions and deviations with reasons, PBT findings, surprises. Update `docs/progress.md` with the completed spec and the next step (spec 3b `openimmi-app`, with the CSP hash exception to implement in `_headers`). Run the planning pass for spec 3b and log it. Commit, then push.
     - _Requirements: 27.3_
 

@@ -1276,6 +1276,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796086270619
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086359696
       }
     ],
     "19.1 Extend the foundation and UI guards": [
@@ -1283,6 +1288,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848009
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086362908
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086542561
       }
     ],
     "19.2 Add the two-config mount test": [
@@ -1290,6 +1305,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848095
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086363731
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086543233
       }
     ],
     "19.3 Final visual and CSP pass over all routes": [
@@ -1297,6 +1322,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848206
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086546248
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087163851
       }
     ],
     "20.1 Run the full verification": [
@@ -1304,6 +1339,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848315
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087167284
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087257244
       }
     ],
     "20.2 Run the privacy-auditor on the spec's diff": [
@@ -1311,6 +1356,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848412
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087260237
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087353877
       }
     ],
     "20.3 Update steering for new conventions": [
@@ -1318,6 +1373,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848515
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087356848
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087395667
       }
     ],
     "20.4 Update the usage log and progress": [
@@ -1325,6 +1390,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072848680
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087396662
       }
     ],
     "1. Scaffold, dependencies and shared test support": [
@@ -1409,6 +1479,13 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796082229725
+      }
+    ],
+    "19. Guards and cross-config checks": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796087164089
       }
     ]
   }

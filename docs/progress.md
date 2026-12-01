@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Spec 2 `vault-storage` complete. Spec 1 `skeleton-key-core` complete. Next: spec 3a `skeleton-key-ui`. 451 tests green at 1000 runs; lint and typecheck clean.
+**Phase:** Specs 1 `skeleton-key-core`, 2 `vault-storage` and 3a `skeleton-key-ui` complete. Next: spec 3b `openimmi-app`. 635 tests green at 1000 runs; lint and typecheck clean.
 **Last updated:** 2026-11-30
 
 ## Done
@@ -21,7 +21,7 @@
 - Task 13 done: full verification (13.1), privacy-auditor checklist with no violations (13.2), steering, usage log and progress (13.3). Push pending (see Blockers).
 
 ## Next
-- New Spec-agent chat for `skeleton-key-ui` (spec 3a). The planning pass is in `docs/kiro-usage-log.md`.
+- New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
 ## Blockers
 - `git push` of the vault-storage commits was blocked by the permission layer; the human runs `git push`. MCP servers may need enabling in Kiro's MCP panel on first use.
@@ -108,3 +108,4 @@
 - 20.1 done: full verification. `FC_NUM_RUNS=1000 pnpm test`: 99 files, 635 tests pass (451 original + UI tests; ui-P41 to ui-P59 all present and passing; `foundation.test.ts` and `ui-guard.test.ts` pass). `pnpm lint` clean, `pnpm typecheck` clean (kit, playground, harness). `pnpm build`: the kit has no build script (`pnpm -r --if-present build` runs nothing). No failures, no PBT counterexamples.
 - 20.2 done: privacy-auditor pass over the spec diff (e9e2f8f^..HEAD). No violations: no new network call or third-party origin, no console.* or innerHTML, blob URLs revoked, IndexedDB holds handle plus preferences only (locale, colorScheme), `connect-src 'self'` unchanged, one pinned `style-src-elem` hash (check script passes), dependency licences MIT/ISC/OFL/LGPL (libheif unmodified, separate file). Next: 20.3.
 - 20.3 done: `tech.md` and `structure.md` updated (ui/i18n/platform entries, `ui-P<n>` naming and the ui-P43 location, harness command, jsdom tests from repo root, network monitor, CSP `style-src-elem` hash note for spec 3b, hash router, Zod jitless, optional DateKind fields).
+- 20.4 done: spec 3a complete. Usage log entry and the spec 3b planning pass written; design.md deviations 9 to 15 added.
