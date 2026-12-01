@@ -35,7 +35,7 @@ function declsFor(predicate: (selector: string) => boolean): Record<string, stri
 }
 
 describe('theme.css', () => {
-  const light = declsFor((s) => s.includes(`[data-theme='light']`) || s.includes(`:not([data-theme='dark'])`));
+  const light = declsFor((s) => (s.includes(`[data-theme='light']`) && !s.includes(`:not([data-theme='light'])`)) || s.includes(`:not([data-theme='dark'])`));
   const darkAttr = declsFor((s) => s.startsWith(`:root[data-theme='dark']`));
   const darkMedia = declsFor((s) => s.includes(`:not([data-theme='light'])`));
 
