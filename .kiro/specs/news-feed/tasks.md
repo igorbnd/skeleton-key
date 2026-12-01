@@ -225,11 +225,11 @@ Conventions:
     - Files `test/news.panel.test.tsx`, `test/news.country-ui.test.tsx`, `test/news.settings.test.tsx`, `test/news.privacy.test.tsx` (run from the repo root, using the fetch guard with injected fakes): each panel state, link attributes and text-only rendering of a hostile title, item caps per slot, no request when `config.news` is null, banner suggestion versus explicit wording, focus management, settings persistence to both stores, save-failure message, zero `/api/where` calls after a choice or with suggestions disabled, privacy text and the same-origin network entry, `ui-guard` clean for the new files (no hard-coded sentence or colour, no `console.*`)
     - _Requirements: 11.3, 11.4, 12.1, 12.2, 12.4, 12.5, 12.7, 12.8, 12.9, 12.10, 12.11, 13.1, 13.4, 13.6, 14.1, 14.3, 14.4, 15.1, 15.2, 18.2_
 
-- [~] 17. Checkpoint: UI and app wiring
+- [x] 17. Checkpoint: UI and app wiring
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 18. Local browser verification
-  - [~] 18.1 Visual and CSP check through the browser MCP
+  - [-] 18.1 Visual and CSP check through the browser MCP
     - Build and run the production bundle locally through `wrangler dev` with the Worker reading seeded local KV (from the fixtures through a one-off local script, never live GOV.UK); with the Chrome DevTools MCP visit Welcome and Dashboard in light and dark mode and in `en` and `uk`, take screenshots, check the banner and picker, and fix issues against `design.md`
     - Confirm in the privacy panel that the only same-origin news request is `/api/news?country=GB`, there are 0 requests to other sites, and no CSP violations appear in the console
     - Record findings in the usage log
