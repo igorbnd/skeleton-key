@@ -25,6 +25,7 @@
 - 5.3 done: `test/news.filter.property.test.ts` (`P26 news: filter subset, rules and idempotence`: ordered subset, exact rule consistency, idempotence; passes at 1000 runs, no PBT findings). `arbNewsItem` and `arbFilterRules` appended to `test/arbitraries.ts`.
 - 6.4 done: `P27 news: filter and merge preserve allowlisted https URLs` added to `test/news.atom.property.test.ts` (passes, no PBT findings).
 - 8.1 done: `src/news/country.ts` `resolveNewsCountry` (explicit, else suggestion unless disabled, else default; returns `{country, source}`), exported from the news index.
+- 9.2 done: `test/news.watched-pages.test.ts` (3 recorded Content API fixtures, 404/invalid JSON/missing fields/network error -> `FETCH_FAILED`, timeout -> `SOURCE_TIMEOUT`, hostile title cleaned, off-host/bad path/bad date -> `null`); file added to `FIXTURE_TEST_ALLOWLIST` in `test/foundation.test.ts`.
 ## Next
 - New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
