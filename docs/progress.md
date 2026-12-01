@@ -150,3 +150,6 @@
 - Live URL: https://openimmi.bondarenko-12.workers.dev
 - Known follow-ups (not fixed): kit icon set lacks `paw-print`, `stamp`, `folder-open` (fallback `?` icon); duplicate "Document number" field in the detail panel; kit `applyTheme` inline styles shadow dark overrides (app works around it with `config.theme = {}`); 603 kB chunk warning in the app build.
 - Next: Spec 4 `news-feed`. It must re-add the `ASSETS` binding to `apps/openimmi/wrangler.jsonc` together with `main`, the KV namespace and the cron.
+
+## Spec 4 `news-feed`
+- 1.1 done: `src/news/{index,types,cf-types}.ts` (CountryCode, toCountryCode, news types, non-cryptographic FNV-1a `foldId`, local KV/ExecutionContext/ScheduledEvent interfaces), `./news` export, `test/news.types.test.ts`. The repo has no tsconfig or Vitest path aliases for kit entry points, so none were added (package `exports` is the only wiring).
