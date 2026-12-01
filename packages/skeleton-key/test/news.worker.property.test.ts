@@ -62,6 +62,7 @@ async function snapshotOf(res: Response): Promise<{ status: number; body: string
   };
 }
 
+/** **Validates: Requirements 9.5, 9.6** */
 describe('news-P66 worker: response depends only on country', () => {
   it('/api/news: bodies and Cache-Control ignore cookies, auth, language, user agent and cf', async () => {
     await fc.assert(
