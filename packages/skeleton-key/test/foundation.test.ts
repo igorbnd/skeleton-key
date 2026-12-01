@@ -15,12 +15,15 @@ function walk(dir: string): string[] {
   });
 }
 
+/** Recorded fixtures are data, not kit source. */
+const isFixture = (f: string) => relative(pkgRoot, f).split('\\').join('/').startsWith('test/fixtures/');
+
 const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRegex = (w: string) => new RegExp(`(?<![A-Za-z0-9])${escape(w)}(?![A-Za-z0-9])`, 'i');
 
 describe('D-13 foundation guard: the kit contains no domain words', () => {
   const files = walk(pkgRoot).filter(
-    (f) => SOURCE_EXT.test(f) && !IGNORED_FILES.has(f.split('/').pop() ?? '') && !f.endsWith('foundation.test.ts'),
+    (f) => SOURCE_EXT.test(f) && !IGNORED_FILES.has(f.split('/').pop() ?? '') && !f.endsWith('foundation.test.ts') && !isFixture(f),
   );
 
   it('scans at least one file', () => {
@@ -48,6 +51,12 @@ describe('D-13 foundation guard: the kit contains no domain words', () => {
     expect(rels).toContain('src/i18n/locales/en.json');
     expect(rels).toContain('src/i18n/locales/uk.json');
     expect(rels.some((r) => r.startsWith('harness/'))).toBe(true);
+  });
+  it('excludes recorded fixtures (data) but still scans test sources', () => {
+    expect(files.some((f) => relative(pkgRoot, f).startsWith('test/fixtures/news/'))).toBe(false);
+    expect(files.some((f) => relative(pkgRoot, f).startsWith('test/'))).toBe(true);
+    expect(isFixture(join(pkgRoot, 'test/fixtures/news/a.atom.xml'))).toBe(true);
+    expect(isFixture(join(pkgRoot, 'src/news/a.ts'))).toBe(false);
   });
   it('the denylist matcher catches domain words and ignores substrings', () => {
     expect(wordRegex('pet').test('a Pet record')).toBe(true);
