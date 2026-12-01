@@ -29,6 +29,9 @@
 - 7.3 done: `test/news.snapshot.property.test.ts` (`news-P67 snapshot: round trip and byte-stable`, `news snapshot: parseSnapshot never throws`, `P27 news: parseSnapshot output is https and plain text`); `arbNewsSnapshot` appended to `test/arbitraries.ts`. All pass, no PBT findings.
 - 11.2 done: `test/news.worker.test.ts` (18 tests, KV_Fake, neutral `example.test` hosts, fetch guard with injected fake for `scheduled`): one example per Req 9 branch, including the host filter dropping a tampered item and scheduled then `/api/news`. No worker.ts change needed. The HEAD test checks status and headers only (Node keeps the body; Cloudflare strips it).
 - 11.3 done: `test/news.worker.property.test.ts` (`news-P66 worker: response depends only on country`: /api/news and /api/where ignore Cookie, Authorization, Accept-Language, User-Agent and unrelated cf; no Set-Cookie; passes at 1000 runs, no PBT findings).
+- 19.1 done: NEWS KV namespace `5de5c483a4db41cca6849c9756fe2ae3` in `wrangler.jsonc` (wrangler's added `"remote": true` removed so `wrangler dev` stays local; config test now asserts a 32-hex id and no `remote`).
+- 19.2 done: deployed 2026-12-01, version c0f95058-f5ed-436d-85ad-2239d51448fb, cron `7 * * * *`. Push pending (blocked by the permission layer; human runs `git push`).
+- 19.3 partial: live `/api/news?country=GB` returns 200, `Cache-Control: public, max-age=900`, `{"configured":true,"items":[],"updatedAt":null}` (empty until the first cron run at 18:07 UTC); `/` carries the CSP with `connect-src 'self'`. Browser MCP check after the first refresh still to do.
 ## Next
 - New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
