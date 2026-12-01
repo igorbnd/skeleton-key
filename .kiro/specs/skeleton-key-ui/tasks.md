@@ -314,7 +314,7 @@ Conventions for every task:
     - With stubbed `Image` and a fake worker: native support skips the decoder, non-native loads it once, decode failure shows `HEIC_DECODE_FAILED`, missing Worker shows `HEIC_UNSUPPORTED`.
     - _Requirements: 14.2, 14.3, 14.9, 14.10, 27.4_
 
-- [~] 18. Checkpoint: preview and add flows complete
+- [-] 18. Checkpoint: preview and add flows complete
   - Run the full suite, typecheck and lint. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 27.7_
 
