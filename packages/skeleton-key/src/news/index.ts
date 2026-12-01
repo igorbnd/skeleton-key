@@ -5,6 +5,9 @@ export type { NewsCountrySource } from './country';
 export { filter } from './filter';
 export { merge, canonicalUrl } from './merge';
 export { normalise } from './atom';
+export { buildPageUpdatedItem, fetchWatchedPage } from './watched-pages';
+export type { ContentApiRecord } from './watched-pages';
+export { parseSnapshot, serializeSnapshot } from './snapshot';
 export type {
   CountryCode,
   CountrySources,
