@@ -6,6 +6,7 @@
     --sk-color-text: #e8ecf0;
     --sk-color-text-muted: #a8b3bf;
     --sk-color-border: #2e3844;
+    --sk-scrim: rgb(0 0 0 / 60%);
     --sk-color-accent: #6cc4d6;
     --sk-color-accent-contrast: #0b1115;
     --sk-color-focus: #6cc4d6;
@@ -40,6 +41,7 @@
   --sk-color-text: #e8ecf0;
   --sk-color-text-muted: #a8b3bf;
   --sk-color-border: #2e3844;
+  --sk-scrim: rgb(0 0 0 / 60%);
   --sk-color-accent: #6cc4d6;
   --sk-color-accent-contrast: #0b1115;
   --sk-color-focus: #6cc4d6;

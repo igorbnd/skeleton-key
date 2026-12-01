@@ -65,7 +65,7 @@ a.sk-button {
 }
 .sk-dash-row .sk-chip {
   flex: none;
-  min-width: 7.5rem;
+  min-width: 9rem;
 }
 .sk-dash-row-body p {
   margin: 0;

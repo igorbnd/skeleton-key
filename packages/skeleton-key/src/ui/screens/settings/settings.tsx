@@ -120,7 +120,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
   void revision;
   const vault = session?.vault ?? null;
   const [scheme, setScheme] = useState<ColorScheme>('system');
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<MessageKey | null>(null);
   const [scope, setScope] = useState<ExportScope>('all');
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [result, setResult] = useState<{ count: number; warnings: IcsWarning[] } | null>(null);
@@ -146,7 +146,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
       return false;
     }
     setSaveError(null);
-    setNotice(t('ui.settings.saved'));
+    setNotice('ui.settings.saved');
     announce(t('ui.settings.saved'));
     return true;
   };
@@ -191,7 +191,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
   return (
     <div className="sk-set">
       <p role="status" className="sk-muted sk-set-notice">
-        {notice ?? ''}
+        {notice === null ? '' : t(notice)}
       </p>
       {saveError !== null ? (
         <p role="alert" className="sk-notice sk-notice-error">

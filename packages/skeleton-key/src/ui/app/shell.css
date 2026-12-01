@@ -189,7 +189,7 @@ body {
 .sk-modal-overlay {
   position: fixed;
   inset: 0;
-  background: color-mix(in srgb, var(--sk-color-text) 45%, transparent);
+  background: var(--sk-scrim);
 }
 
 .sk-modal {

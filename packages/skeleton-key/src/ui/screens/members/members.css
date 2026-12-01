@@ -8,6 +8,11 @@
   align-items: flex-start;
   gap: var(--sk-space-2);
 }
+/* An empty status region keeps its live-region role but takes no space. */
+.sk-mem-notice:empty {
+  min-height: 0;
+  margin-top: calc(-1 * var(--sk-space-5));
+}
 .sk-mem-notice {
   margin: 0;
   min-height: 1.5em;
