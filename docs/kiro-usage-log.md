@@ -302,3 +302,20 @@ Properties: P24 to P27 as in architecture §6a, named `news-P<n>`-style per conv
 - Sources: https://www.gov.uk/help/reuse-govuk-content (says reuse requires meeting the Open Government Licence conditions; gives no separate attribution statement) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (if the Information Provider gives no specific statement, use the one below; also link to the licence where possible).
 - Planned wording (planning/research/news-sources.md, marked unconfirmed): `Contains public sector information licensed under the Open Government Licence v3.0` (no full stop).
 - Final wording: `Contains public sector information licensed under the Open Government Licence v3.0.` Only difference is the trailing full stop. Apply in `apps/openimmi/config/news-sources.json` in task 14.1, and link to the OGL v3.0 URL above from the panel where possible.
+
+## 2026-12-01: news-feed 2.1 watched-page paths confirmed (Content API)
+
+Checked with `curl -A "skeleton-key-news-research" https://www.gov.uk/api/content<path>`, one request per path, 1.2 s apart, on 2026-12-01. Keep rule: HTTP 200 and JSON with `public_updated_at` and `title`. `planning/research/news-sources.md` gives no concrete paths for the Ukraine schemes or eVisa, so the non-listed paths below are my guesses.
+
+| Path | Status | public_updated_at | title | Decision |
+|---|---|---|---|---|
+| `/guidance/bringing-your-pet-to-the-uk-from-ukraine` | 200 | 2023-03-30T16:00:00+01:00 | present | keep |
+| `/bring-pet-to-great-britain` | 200 | 2024-10-24T16:00:05+01:00 | present | keep |
+| `/evisa` | 200 | 2025-07-15T10:07:02+01:00 | present | keep |
+| `/homes-for-ukraine` | 200 | 2022-03-29T15:01:32+01:00 | missing | drop (no `title`) |
+| `/ukraine-family-scheme` | 200 | 2022-03-04T12:54:19+00:00 | missing | drop (no `title`) |
+| `/guidance/ukraine-permission-extension-scheme` | 404 | n/a | n/a | drop |
+| `/ukraine-permission-extension` | 404 | n/a | n/a | drop |
+| `/guidance/support-for-family-members-of-british-nationals-and-people-settled-in-the-uk-ukraine-family-scheme-and-ukraine-extension-scheme` | 404 | n/a | n/a | drop |
+
+Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine scheme paths stay unconfirmed. The Ukraine pet page was last updated 2023-03-30, consistent with the UI's out-of-date flag.
