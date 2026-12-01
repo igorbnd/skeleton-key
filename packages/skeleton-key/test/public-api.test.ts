@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as core from '@skeleton-key/kit/core';
 import * as storage from '@skeleton-key/kit/storage';
 import * as platform from '@skeleton-key/kit/platform';
+import * as news from '@skeleton-key/kit/news';
 import * as root from '@skeleton-key/kit';
 
 const documented = [
@@ -32,5 +33,10 @@ describe('storage and platform entry points', () => {
       'DB_NAME', 'chooseMode', 'createHandleStore', 'createPermissionController', 'detectCapabilities',
       'groupByOrigin', 'observeNetwork', 'permissionReducer', 'persistOnce',
     ]);
+  });
+
+  it('pins the news runtime exports and resolves the subpath', () => {
+    // Extend this list as news modules are added (normalise, filter, merge, createNewsWorker, ...).
+    expect(Object.keys(news).sort()).toEqual(['toCountryCode']);
   });
 });

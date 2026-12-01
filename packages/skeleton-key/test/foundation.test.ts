@@ -467,3 +467,134 @@ describe('vault-storage guard: the dev-only playground stays out of the package 
     expect(onLoad).not.toMatch(/controller\.(pick|reconnect)\(/);
   });
 });
+
+// ---- News guard (news-feed Requirements 1.2, 1.4, 1.5, 1.6, 7.8, 18.1) ----
+// Documented exceptions:
+//  - refresh.ts and worker.ts may use `fetch` as an injected parameter (typed `fetch: typeof fetch`, or destructured from
+//    the deps object) and call it, and may call `.fetch(` on an injected object (for example `env.ASSETS.fetch`).
+//  - worker.ts alone may use `new Date()` with no arguments and pass the global `fetch` as a value, because the
+//    scheduled wiring builds `now: () => new Date()` and `{ fetch }` for runScheduledRefresh (design, "scheduled").
+//  - Host names: no domain literal in any string. Hosts come from the sources config, never from kit code.
+
+const NEWS_FETCH_FILES = new Set(['news/refresh.ts', 'news/worker.ts']);
+const NEWS_DOMAIN_LITERAL =
+  /(?<![A-Za-z0-9_-])(?:[a-z0-9-]+\.)*(?:gov\.uk|co\.uk|ac\.uk|com|org|net|io|dev|app|eu|uk|ua|us|info|edu|gov)(?![A-Za-z0-9_-])/i;
+const NEWS_ALLOWED_PACKAGES = new Set(['zod']);
+const NEWS_FORBIDDEN_PACKAGE = /^(react|react-dom|react\/.*|@radix-ui\/.*|node:.*|fs|path|os|crypto|child_process|http|https|url|buffer|stream|util|cloudflare:.*|@cloudflare\/.*|wrangler|miniflare)$/;
+
+/** `file` is relative to src, for example `news/refresh.ts`. */
+export function findNewsForbidden(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  const add = (line: number, what: string) => findings.push({ file, line, what });
+  const noStrings = stripSource(source, true);
+  noStrings.split('\n').forEach((line, i) => {
+    const n = i + 1;
+    if (/\bconsole\./.test(line)) add(n, 'console.');
+    if (/\bDate\.now\b/.test(line)) add(n, 'Date.now');
+    if (/\bMath\.random\b/.test(line)) add(n, 'Math.random');
+    if (/\bnew\s+Date\s*\(\s*\)/.test(line) && file !== 'news/worker.ts') add(n, 'new Date() without arguments');
+    if (/\b(?:globalThis|window|self)\s*\.\s*fetch\b/.test(line)) add(n, 'global fetch');
+    if (/\b(?:localStorage|indexedDB|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/.test(line)) add(n, 'browser I/O API');
+  });
+  // fetch rules
+  const allowed = NEWS_FETCH_FILES.has(file);
+  const injected = allowed && /\bfetch\s*:\s*typeof\s+fetch\b|\{[^}]*\bfetch\b[^}]*\}\s*[:=)]/.test(noStrings);
+  noStrings.split('\n').forEach((line, i) => {
+    const n = i + 1;
+    const bare = /(?<![.\w$])fetch\s*\(/.test(line);
+    if (!allowed) {
+      if (/(?<![.\w$])fetch\b(?!\s*:)/.test(line.replace(/\btypeof\s+fetch\b/g, ''))) add(n, 'fetch outside refresh.ts and worker.ts');
+      if (/\.fetch\s*\(/.test(line)) add(n, 'fetch outside refresh.ts and worker.ts');
+    } else if (bare && !injected) {
+      add(n, 'fetch( call without an injected fetch parameter');
+    }
+  });
+  // host names inside string literals
+  const code = stripSource(source, false);
+  for (const m of code.matchAll(/(['"`])(?:\\.|(?!\1)[^\\\n])*\1/g)) {
+    if (NEWS_DOMAIN_LITERAL.test(m[0].slice(1, -1))) {
+      add(code.slice(0, m.index).split('\n').length, 'host name literal');
+    }
+  }
+  return findings;
+}
+
+/** `file` is relative to src. Other kit modules are reachable only through their index; storage, platform and ui never. */
+export function findNewsImportViolations(file: string, source: string): Finding[] {
+  const findings: Finding[] = [];
+  const text = stripSource(source, false);
+  const re = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(['"])([^'"\n]+)\1/g;
+  const dirParts = file.split('/').slice(0, -1);
+  for (const m of text.matchAll(re)) {
+    const spec = m[2]!;
+    const line = text.slice(0, m.index).split('\n').length;
+    if (!spec.startsWith('.')) {
+      if (NEWS_FORBIDDEN_PACKAGE.test(spec) || !NEWS_ALLOWED_PACKAGES.has(spec)) findings.push({ file, line, what: `import "${spec}"` });
+      continue;
+    }
+    const target: string[] = [...dirParts];
+    for (const part of spec.split('/')) {
+      if (part === '..') target.pop();
+      else if (part !== '.' && part !== '') target.push(part);
+    }
+    const mod = target[0] ?? '';
+    if (mod === 'news') continue;
+    const last = target[target.length - 1]?.replace(/\.(js|ts)$/, '');
+    const isEntry = target.length === 1 || (target.length === 2 && last === 'index');
+    if (mod === 'storage' || mod === 'platform' || mod === 'ui') findings.push({ file, line, what: `import "${spec}": news must not import ${mod}` });
+    else if (!isEntry) findings.push({ file, line, what: `import "${spec}" bypasses module index` });
+  }
+  return findings;
+}
+
+describe('news-feed foundation guard: src/news/', () => {
+  const srcRoot = join(pkgRoot, 'src');
+  const files = walk(join(srcRoot, 'news'))
+    .filter((f) => /\.tsx?$/.test(f))
+    .map((f) => ({ rel: relative(srcRoot, f).split('\\').join('/'), abs: f }));
+
+  it('scans the news module', () => {
+    expect(files.map((f) => f.rel)).toContain('news/index.ts');
+  });
+  it('uses no console, clock, randomness, host literal or stray fetch', () => {
+    expect(files.flatMap((f) => findNewsForbidden(f.rel, readFileSync(f.abs, 'utf8'))).map(fmt)).toEqual([]);
+  });
+  it('imports only zod, news files and other kit modules through index, never storage, platform or ui', () => {
+    expect(files.flatMap((f) => findNewsImportViolations(f.rel, readFileSync(f.abs, 'utf8'))).map(fmt)).toEqual([]);
+  });
+  it('contains no denylisted word', () => {
+    const hits = files.flatMap((f) =>
+      readFileSync(f.abs, 'utf8').split('\n').flatMap((l, i) => denylist.words.filter((w) => wordRegex(w).test(l)).map((w) => `${f.rel}:${i + 1} "${w}"`)),
+    );
+    expect(hits).toEqual([]);
+  });
+
+  it('self-test: planted violations are reported', () => {
+    const bad = [
+      'console.log(1);', 'Date.now();', 'Math.random();', 'const d = new Date();', 'globalThis.fetch(u);',
+      "const u = 'https://www.gov.uk/x';", "const v = 'example.com';", 'fetch(u);',
+    ].join('\n');
+    const whats = findNewsForbidden('news/atom.ts', bad).map((f) => f.what);
+    for (const w of ['console.', 'Date.now', 'Math.random', 'new Date() without arguments', 'global fetch', 'host name literal', 'fetch outside refresh.ts and worker.ts']) {
+      expect(whats, w).toContain(w);
+    }
+    expect(findNewsForbidden('news/refresh.ts', 'fetch(u);').map((f) => f.what)).toEqual(['fetch( call without an injected fetch parameter']);
+    for (const spec of ['react', 'node:fs', '@cloudflare/workers-types', 'cloudflare:workers', 'lodash', '../storage', '../platform/x', '../ui', '../core/dates']) {
+      expect(findNewsImportViolations('news/a.ts', `import x from '${spec}';`).length, spec).toBe(1);
+    }
+  });
+  it('self-test: clean fixtures and documented exceptions pass', () => {
+    const ok = [
+      "import { z } from 'zod';", "import { ok } from '../core';", "import { t } from '../i18n/index';", "import { a } from './types';",
+      'const d = new Date(ms);', '// console.log(Date.now()) https://www.gov.uk', 'const s = "no host here";',
+      'async function f(fetchFn: typeof fetch) { return fetchFn(u); }',
+    ].join('\n');
+    expect(findNewsForbidden('news/watched-pages.ts', ok)).toEqual([]);
+    expect(findNewsImportViolations('news/a.ts', ok)).toEqual([]);
+    const refresh = 'export function run(env: { fetch: typeof fetch }) { return env.fetch(u); }\nconst { fetch } = env;\nfetch(u);';
+    expect(findNewsForbidden('news/refresh.ts', refresh)).toEqual([]);
+    const worker = 'const now = () => new Date();\nenv.ASSETS.fetch(req);\nrun(s, { fetch, kv });';
+    expect(findNewsForbidden('news/worker.ts', worker)).toEqual([]);
+    expect(findNewsForbidden('news/refresh.ts', 'const now = new Date();').length).toBe(1);
+  });
+});
