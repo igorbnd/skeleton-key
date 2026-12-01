@@ -681,3 +681,26 @@ export function renderAtomEntry(m: AtomEntryModel): string {
   }
   return `<entry>${parts.join('')}</entry>`;
 }
+
+// ---- news snapshot (task 7.3) ----
+/** A configured NewsSnapshot (clean items) or the unconfigured shape. */
+export const arbNewsSnapshot: fc.Arbitrary<
+  import('../src/news/types').NewsSnapshot | import('../src/news/types').UnconfiguredSnapshot
+> = fc.oneof(
+  { weight: 1, arbitrary: fc.constant({ configured: false as const, items: [] as [] }) },
+  {
+    weight: 6,
+    arbitrary: fc.record({
+      configured: fc.constant(true as const),
+      updatedAt: fc.option(
+        fc
+          .integer({ min: Date.UTC(2000, 0, 1), max: Date.UTC(2100, 0, 1) })
+          .map((ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z')),
+        { nil: null },
+      ),
+      items: fc.array(arbNewsItem, { maxLength: 8 }),
+      sources: fc.array(fc.constantFrom('main-news', 'home-office-news', 'watched:/a'), { maxLength: 3 }),
+      attribution: arbNewsText,
+    }),
+  },
+);
