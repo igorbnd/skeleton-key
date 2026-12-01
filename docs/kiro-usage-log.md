@@ -333,3 +333,8 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - Privacy: `ui.privacy.news.api`, `.where`, `.sources` (plus existing heading/text/host).
 - OpenImmi `apps/openimmi/src/locales/{en,uk}.json`: `c.news.source.<feedId>` (ukvi-news, ukvi-activity, home-office-news), `c.news.source.watched`, `c.news.attribution.label`, `c.news.external` ("Opens GOV.UK"). Kit should look up `c.news.source.<id>` and fall back to the raw id, and prefer `c.news.external` over `ui.news.external` when present.
 - Decision: the banner is two keys (text + button) rather than one string with an embedded "Change", so the button stays a real button. No test changes needed; kit and app completeness, boundary and foundation tests pass.
+
+## news-feed 13.2: core settings re-check (PBT)
+- Re-ran core-P1, core-P3, core-P4 (and the rest of `schema.property` / `migrations.property`) with `FC_NUM_RUNS=1000` against the `Vault` arbitrary that now generates `newsCountry` and `newsSuggestionDisabled`. All 39 tests in the four schema/migration files pass. No counterexamples, no code changes.
+- Surprise: at 1000 runs the default 5 s Vitest timeout fails the heavier schema properties (core-P6, core-P7 and others). This is a time limit, not a property failure. Passing `--testTimeout=300000` fixes it; CI-strength runs of these files need that flag.
+- Added unit tests in `test/schema.test.ts`: a vault without the new fields parses and serialises without adding them and is byte-stable; valid fields round-trip; bad `newsCountry` (`gb`, `GBR`, `G`, empty, `G1`) is rejected with `INVALID_SCHEMA` at `/settings/newsCountry`.

@@ -106,3 +106,31 @@ describe('serializeVault', () => {
     expect(text.endsWith('}\n')).toBe(true);
   });
 });
+
+describe('news settings fields (news-feed 13.2)', () => {
+  it('a vault without the new fields parses and serialises without adding them', () => {
+    const r = parse(base({ settings: { locale: 'en' } }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.settings.newsCountry).toBeUndefined();
+    expect(r.value.settings.newsSuggestionDisabled).toBeUndefined();
+    const text = serializeVault(r.value);
+    expect(text).not.toContain('newsCountry');
+    expect(text).not.toContain('newsSuggestionDisabled');
+    const again = parseVault(text);
+    expect(again.ok && serializeVault(again.value)).toBe(text);
+  });
+  it('accepts a valid newsCountry and newsSuggestionDisabled and round-trips them', () => {
+    const r = parse(base({ settings: { newsCountry: 'GB', newsSuggestionDisabled: true } }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const again = parseVault(serializeVault(r.value));
+    expect(again.ok && again.value.settings).toEqual({ newsCountry: 'GB', newsSuggestionDisabled: true });
+  });
+  it.each(['gb', 'GBR', 'G', '', 'G1'])('rejects bad newsCountry %j', (bad) => {
+    expect(parse(base({ settings: { newsCountry: bad } }))).toEqual({
+      ok: false,
+      error: { code: 'INVALID_SCHEMA', pointer: '/settings/newsCountry' },
+    });
+  });
+});
