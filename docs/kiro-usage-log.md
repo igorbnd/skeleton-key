@@ -242,3 +242,7 @@ Gaps and decisions (most important first):
   | tsx | 4.23.15 (^4.19.0) | MIT |
   | pdf-lib | 1.17.1 | MIT |
   | pngjs | 7.0.0 | MIT |
+
+## 2026-12-01: openimmi-app task 3.1 follow-up (kit re-export)
+- Feature: spec task execution. openimmi-app needed a generic kit re-export; the "no kit change" claim is amended. `src/ui/index.ts` now re-exports `DESIGN_TOKEN_NAMES`, `isDesignTokenName`, `applyTheme`, `STATUS_TOKEN_PAIRS`, `contrastRatio`, `relativeLuminance` and their types. All symbols existed under the names design.md assumed; only the export was missing. No behaviour change.
+- Recorded as Deviation 7 in `.kiro/specs/openimmi-app/design.md`.

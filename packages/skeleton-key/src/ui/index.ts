@@ -8,3 +8,7 @@ export { I18nProvider, useI18n } from './app/i18n-provider';
 export { useAnnounce } from './app/live-region';
 export { Modal } from './primitives/modal';
 export type { ModalProps } from './primitives/modal';
+export { DESIGN_TOKEN_NAMES, applyTheme, isDesignTokenName } from './theme';
+export type { DesignTokenName, ThemeTarget } from './theme';
+export { STATUS_TOKEN_PAIRS, contrastRatio, relativeLuminance } from './theme/contrast';
+export type { StatusName, StatusTokenPair } from './theme/contrast';
