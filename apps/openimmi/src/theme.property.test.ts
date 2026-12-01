@@ -1,0 +1,76 @@
+import { readFileSync } from 'node:fs';
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import { STATUS_TOKEN_PAIRS, contrastRatio } from '@skeleton-key/kit/ui';
+
+// Property 64 (app-P64). Validates: Requirements 9.4, 9.5.
+// Does not import config.ts: the app's own pairs are parsed from theme.css.
+const numRuns = Number(process.env.FC_NUM_RUNS ?? 100);
+const MIN_RATIO = 4.5;
+
+const css = readFileSync(new URL('./theme.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+function blockFor(selectorStart: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = (m[1] ?? '').trim();
+    if (!selector.startsWith(selectorStart)) continue;
+    for (const d of (m[2] ?? '').split(';')) {
+      const i = d.indexOf(':');
+      if (i >= 0) out[d.slice(0, i).trim()] = d.slice(i + 1).trim();
+    }
+  }
+  return out;
+}
+
+interface NamedPair {
+  readonly scheme: 'light' | 'dark';
+  readonly name: string;
+  readonly fg: string;
+  readonly bg: string;
+}
+
+function ownPairs(scheme: 'light' | 'dark', decls: Record<string, string>): NamedPair[] {
+  const get = (token: string): string => {
+    const v = decls[token];
+    if (v === undefined) throw new Error(`theme.css missing ${token} for ${scheme}`);
+    return v;
+  };
+  const accent = get('--sk-color-accent');
+  return [
+    { scheme, name: '--sk-color-accent on --sk-color-surface', fg: accent, bg: get('--sk-color-surface') },
+    { scheme, name: '--sk-color-accent-contrast on --sk-color-accent', fg: get('--sk-color-accent-contrast'), bg: accent },
+  ];
+}
+
+const appOwnPairs: NamedPair[] = [
+  ...ownPairs('light', blockFor(`:root[data-theme='light']`)),
+  ...ownPairs('dark', blockFor(`:root[data-theme='dark']`)),
+];
+
+const statusPairs: NamedPair[] = STATUS_TOKEN_PAIRS.map((p) => ({
+  scheme: p.scheme,
+  name: `status-${p.status} on its tint`,
+  fg: p.fg,
+  bg: p.bg,
+}));
+
+describe('theme.css', () => {
+  it('app-P64 theme: AA contrast', () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...statusPairs, ...appOwnPairs), (pair) => {
+        const ratio = contrastRatio(pair.fg, pair.bg);
+        expect(
+          ratio >= MIN_RATIO,
+          `${pair.scheme} ${pair.name}: ${pair.fg} on ${pair.bg} = ${ratio.toFixed(2)}:1 (< ${MIN_RATIO})`,
+        ).toBe(true);
+      }),
+      { numRuns },
+    );
+  });
+
+  it('covers both schemes with own pairs and status pairs', () => {
+    expect(appOwnPairs.map((p) => p.scheme)).toEqual(['light', 'light', 'dark', 'dark']);
+    expect(statusPairs).toHaveLength(8);
+  });
+});
