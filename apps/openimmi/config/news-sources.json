@@ -1,0 +1,29 @@
+{
+  "GB": {
+    "label": "United Kingdom",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "allowedHosts": ["www.gov.uk"],
+    "feeds": [
+      {
+        "id": "ukvi-news",
+        "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=uk-visas-and-immigration"
+      },
+      {
+        "id": "ukvi-activity",
+        "url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
+        "include": ["visa", "immigration", "ukraine", "evisa", "settlement", "asylum", "citizenship", "immigration rules"],
+        "exclude": ["register of licensed sponsors"]
+      },
+      {
+        "id": "home-office-news",
+        "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=home-office",
+        "include": ["migration", "immigration", "visa", "asylum", "border", "ukraine"]
+      }
+    ],
+    "watchedPages": [
+      "/guidance/bringing-your-pet-to-the-uk-from-ukraine",
+      "/bring-pet-to-great-britain",
+      "/evisa"
+    ]
+  }
+}
