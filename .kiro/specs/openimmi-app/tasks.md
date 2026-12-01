@@ -74,38 +74,38 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
 - [x] 5. Checkpoint - config, locales, theme and entry point
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Demo vault generator
+- [x] 6. Demo vault generator
   - [x] 6.1 Define the demo template
     - `scripts/demo-template.ts` with `DemoTemplate`, `DemoDocumentSpec`, `DemoDateSpec`, `DemoFileSpec` types and the fictional household (Olena, Mykola, Sofiia, dog Bublyk; first names only)
     - Documents: two-file HEIC passport (front/back, with expiry), scanned-style PDF permit letter (no expiry), two PNGs, one `.eml`, at least two pet categories; one unlinked PNG in `01 Identity`; dates covering overdue, due-soon, upcoming, done, `rabies-booster-due` (recurring) and `health-certificate-issued`; every file at most 1 MiB
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.9, 10.10_
 
-  - [-] 6.2 Implement `scripts/generate-demo-vault.ts`
+  - [x] 6.2 Implement `scripts/generate-demo-vault.ts`
     - Pure `generateDemoVault(today, template, config, deps)` returning `Result<GenerateResult, { code; detail? }>` with codes `INVALID_TODAY`, `INVALID_TEMPLATE`, `HEIF_ENCODER_MISSING`, `WATERMARK_FAILED`
     - Dates via core `addDays` only; `vault.json` via `serializeVault`; text/eml watermark banner, `pdf-lib` PDF diagonal watermark, `pngjs` PNG band, HEIC through injected `encodeHeic`; HEIC encoder check runs before any render; no `fs`, no clock, no console; `detail` uses pointers, never file names
     - Write `scripts/generate-demo-vault.test.ts` with examples for each error code and watermark text presence in every rendered file
     - _Requirements: 10.7, 10.8, 11.1, 11.2, 11.3, 11.4, 11.9, 11.10, 11.11, 11.12, 11.13, 11.15_
 
-  - [~] 6.3 Write property test for the generator
+  - [x] 6.3 Write property test for the generator
     - **Property 61: The demo-vault generator is correct for every valid `today` (app-P61)**
     - `today` from `fc.date` 2024-01-01 to 2030-12-31 mapped to ISO; stub `fakeEncodeHeic`; assert (a) success, (b) `parseVault` round trip and zero `validateAgainstConfig` warnings, (c) at least one overdue, due-soon, upcoming and done date via `deriveDates`/`statusOf`, (d) manifest and files map match both ways, (e) shift-equivariance by `n` days after shifting parsed `IsoDate` fields back
     - File: `apps/openimmi/scripts/generate-demo-vault.property.test.ts`; name `app-P61 demo-vault: generator correctness`
     - **Validates: Requirements 11.5, 11.6, 11.7, 11.8**
 
-  - [~] 6.4 Implement the CLI `scripts/write-demo-vault.ts`
+  - [x] 6.4 Implement the CLI `scripts/write-demo-vault.ts`
     - Read local date once, call the generator, write `public/demo-vault/{manifest.json,_openimmi/vault.json}` every build; re-render binaries only with `--regenerate-media`, tracked by `.demo-vault.lock.json`; print only error codes and counts; `--help` documents the flag
     - `HEIF_ENCODER_MISSING` prints "install libheif (brew install libheif)" and writes nothing
     - Wire into the `build` script before Vite
     - _Requirements: 11.3, 11.9, 11.10, 11.14, 11.15, 1.5_
 
-  - [~] 6.5 Generate and commit specimen media (needs human approval for system software)
+  - [x] 6.5 Generate and commit specimen media (needs human approval for system software)
     - STOP AND ASK the human once: "Run `brew install libheif` so `heif-enc` is available" (system software, runbook rule 3). Do not install it without approval
     - After approval, run `pnpm --filter openimmi exec tsx scripts/write-demo-vault.ts --regenerate-media`; confirm every file is watermarked "SPECIMEN, NOT A REAL DOCUMENT", all files are at most 1 MiB, HEIC files are valid and committed
     - Verify a normal build then works without `heif-enc`
     - _Requirements: 10.2, 10.7, 10.8, 10.10, 11.9, 11.14_
 
 - [ ] 7. Content-Security-Policy and headers
-  - [~] 7.1 Generate `public/_headers` at build time
+  - [-] 7.1 Generate `public/_headers` at build time
     - `scripts/write-headers.ts` builds the header block from the kit harness `buildCsp()` and `STYLE_HASH` (scripts-only import, Deviation 4 of design.md), including `style-src-elem 'self' 'sha256-…'`, Referrer-Policy, Permissions-Policy, X-Content-Type-Options and COOP
     - Build order: root `scripts/check-style-hash.ts` (fails with `STYLE_HASH_MISMATCH` and the expected hash), then `write-headers.ts`, then `vite build`; commit the generated `_headers`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.9_

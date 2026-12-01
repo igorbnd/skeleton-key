@@ -246,3 +246,6 @@ Gaps and decisions (most important first):
 ## 2026-12-01: openimmi-app task 3.1 follow-up (kit re-export)
 - Feature: spec task execution. openimmi-app needed a generic kit re-export; the "no kit change" claim is amended. `src/ui/index.ts` now re-exports `DESIGN_TOKEN_NAMES`, `isDesignTokenName`, `applyTheme`, `STATUS_TOKEN_PAIRS`, `contrastRatio`, `relativeLuminance` and their types. All symbols existed under the names design.md assumed; only the export was missing. No behaviour change.
 - Recorded as Deviation 7 in `.kiro/specs/openimmi-app/design.md`.
+## 2026-12-01: openimmi-app task 7.1 (headers at build time)
+- Feature: spec task execution. `write-headers.ts` generates `public/_headers` from the kit harness CSP so the harness and deployed app cannot drift; `check-style-hash.ts` runs first and fails the build with `STYLE_HASH_MISMATCH`.
+- Decision: no ESLint boundary change; the existing app import rule does not cover `apps/*/scripts`, so Deviation 4's exception needs none.
