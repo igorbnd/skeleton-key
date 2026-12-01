@@ -22,6 +22,7 @@
 
 ## Spec 4 `news-feed`
 - 2.2 done: fixtures in `packages/skeleton-key/test/fixtures/news/` (3 Atom feeds trimmed 20 to 10 entries, 3 Content API JSON, hand-made `hostile.atom.xml`, `README.md`). Recorded 2026-12-01, 1.2 s apart.
+- 8.1 done: `src/news/country.ts` `resolveNewsCountry` (explicit, else suggestion unless disabled, else default; returns `{country, source}`), exported from the news index.
 ## Next
 - New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
@@ -162,3 +163,4 @@
 - news-feed 2.1 done: Content API checked 2026-12-01. Confirmed (200, `public_updated_at` and `title`): `/guidance/bringing-your-pet-to-the-uk-from-ukraine`, `/bring-pet-to-great-britain`, `/evisa`. Dropped: `/homes-for-ukraine`, `/ukraine-family-scheme` (no `title`), three guessed Ukraine scheme paths (404). Ukraine scheme paths remain unconfirmed. Details in the usage log.
 - news-feed 3.1 done: `src/news/sources.ts` `parseNewsSources` (structural walk, upper-cased country keys, unique feed ids, https URLs, watched paths start with `/`, `allowedHosts` lower-cased and defaulted from feed hosts, host check at `/<COUNTRY>/feeds/<i>/url`; errors are `INVALID_SOURCES_CONFIG` plus pointer, invalid country keys report the root pointer `""` so the key is never echoed). Exported from `index.ts`; public-api pin now `['parseNewsSources','toCountryCode']`. Typecheck passes. Foundation guard currently fails only on task 2.2's uncommitted fixtures under `test/fixtures/news/` (needs a denylist scan exclusion for fixtures; not part of 3.1).
 - news-feed 3.2 done: `test/news.sources.test.ts` (valid + defaulted hosts, lower-case key re-keyed, non-object, bad key, duplicate key, http URL, duplicate feed id, bad watched path, host missing from explicit allowedHosts with exact pointer, no value echoed). Foundation denylist scan now excludes `test/fixtures/` (data, not kit source); self-test added; foundation tests pass.
+- news-feed 5.1 done: `src/news/filter.ts` `filter(items, {include?, exclude?})`, single pass, NFC case-folded `title + ' ' + summary`, exclude dominates, order preserved. Exported from `index.ts`; public-api pin now includes `filter`.
