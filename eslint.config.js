@@ -51,6 +51,19 @@ export default tseslint.config(
     },
   },
   {
+    // The app DOM smoke test reuses the kit's `mount-app` test support, which is not a public entry point.
+    // Only the relative-path pattern is lifted, and only for that one file. Everything else stays restricted.
+    files: ['apps/*/src/app.smoke.test.tsx'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          { group: ['@skeleton-key/kit/src', '@skeleton-key/kit/src/**', '@skeleton-key/kit/*/*'], message: 'D-14: import only public entry points of @skeleton-key/kit.' },
+          { group: ['**/apps/*', '@apps/*'], message: 'D-14: apps must not import each other.' },
+        ],
+      }],
+    },
+  },
+  {
     // Templates are starting points for apps: same public-entry-point rule, never import apps.
     files: ['templates/*/**/*.{ts,tsx}'],
     rules: {

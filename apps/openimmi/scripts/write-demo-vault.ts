@@ -199,7 +199,10 @@ export async function runCli(o: CliOptions): Promise<number> {
     return 1;
   }
   try {
-    await o.io.writeFile(join(o.outDir, 'manifest.json'), `${JSON.stringify(r.value.manifest, null, 2)}\n`);
+    // The in-memory demo is seeded only from the manifest, so the vault metadata file must be listed in it.
+    const vaultEntry = { path: `${openImmiConfig.dataDir}/vault.json` };
+    const manifest = { files: [...r.value.manifest.files, vaultEntry].sort((a, b) => (a.path < b.path ? -1 : 1)) };
+    await o.io.writeFile(join(o.outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await o.io.writeFile(join(o.outDir, '_openimmi', 'vault.json'), r.value.vaultText);
     if (args.regenerateMedia) {
       for (const [path, content] of r.value.files) await o.io.writeFile(join(o.outDir, path), content);

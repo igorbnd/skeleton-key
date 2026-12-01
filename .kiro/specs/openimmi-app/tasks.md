@@ -104,23 +104,23 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
     - Verify a normal build then works without `heif-enc`
     - _Requirements: 10.2, 10.7, 10.8, 10.10, 11.9, 11.14_
 
-- [ ] 7. Content-Security-Policy and headers
-  - [-] 7.1 Generate `public/_headers` at build time
+- [x] 7. Content-Security-Policy and headers
+  - [x] 7.1 Generate `public/_headers` at build time
     - `scripts/write-headers.ts` builds the header block from the kit harness `buildCsp()` and `STYLE_HASH` (scripts-only import, Deviation 4 of design.md), including `style-src-elem 'self' 'sha256-…'`, Referrer-Policy, Permissions-Policy, X-Content-Type-Options and COOP
     - Build order: root `scripts/check-style-hash.ts` (fails with `STYLE_HASH_MISMATCH` and the expected hash), then `write-headers.ts`, then `vite build`; commit the generated `_headers`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.9_
 
-  - [~] 7.2 Test the headers file
+  - [x] 7.2 Test the headers file
     - `src/headers.test.ts`: required directives present; no `unsafe-eval`, `unsafe-inline`, `http:` or `https:` origin; hash equals the current Style_Hash; a mismatched hash makes the check report `STYLE_HASH_MISMATCH`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.7_
 
 - [ ] 8. PWA and app smoke test
-  - [~] 8.1 Configure `vite-plugin-pwa` and icons
+  - [x] 8.1 Configure `vite-plugin-pwa` and icons
     - `autoUpdate`; web manifest with name, short name, start URL, display, theme colours, same-origin icons; placeholder icons committed under `public/icons/` (no third-party asset); precache shell, locales and demo-vault manifest; `CacheFirst` runtime caches for `/demo-vault/` and the libheif decoder; `NetworkOnly` for `/api/*`; `navigateFallback`; same-origin registration with no inline script
     - Add a test that inspects the built config/manifest for no cross-origin URLs and an `/api/` NetworkOnly rule
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 16.2_
 
-  - [~] 8.2 Write the app DOM smoke test
+  - [-] 8.2 Write the app DOM smoke test
     - `src/app.smoke.test.tsx` (run from repo root with `pnpm vitest run apps/openimmi/src/app.smoke.test.tsx`): mount with `openImmiConfig` using the kit's `mount-app` support and the real demo-vault files; Welcome renders; opening the demo shows the Dashboard with overdue, due-soon and upcoming counts of at least 1, a missing-expiry warning, an Unreviewed item and person and pet summaries
     - Add two files as one document in memory; ICS export has discreet titles; a failing manifest fetch shows `DEMO_LOAD_FAILED` and keeps Open folder; stale note appears with the Ukraine-linked kind; switch to Ukrainian and assert no raw key in either language; footer text correct
     - _Requirements: 6.3, 8.6, 17.4, 17.6, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6_

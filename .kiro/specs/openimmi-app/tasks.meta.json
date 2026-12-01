@@ -300,6 +300,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796121302840
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121553609
       }
     ],
     "7.2 Test the headers file": [
@@ -307,6 +312,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954865
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121557159
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121709322
       }
     ],
     "8.1 Configure `vite-plugin-pwa` and icons": [
@@ -314,6 +329,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954944
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121557668
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121709773
       }
     ],
     "8.2 Write the app DOM smoke test": [
@@ -321,6 +346,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955022
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121713063
       }
     ],
     "9. Checkpoint - everything green before production checks": [
@@ -398,6 +428,13 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796121299023
+      }
+    ],
+    "7. Content-Security-Policy and headers": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796121709562
       }
     ]
   }
