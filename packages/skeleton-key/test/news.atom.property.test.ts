@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, it } from 'vitest';
-import { normalise } from '../src/news';
-import { arbAtomEntryModel, arbHostileText, atomAllowedHosts, numRuns, renderAtomEntry } from './arbitraries';
+import { filter, merge, normalise } from '../src/news';
+import { arbAtomEntryModel, arbFilterRules, arbNewsItem, arbHostileText, atomAllowedHosts, numRuns, renderAtomEntry } from './arbitraries';
 
 const source = { id: 'src' };
 const feed = (entries: string[]): string => `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">${entries.join('')}</feed>`;
@@ -44,4 +44,22 @@ describe('news atom properties', () => {
       { numRuns },
     );
   }, 60_000);
+  // Feature: news-feed, Property 27: filter and merge preserve allowlisted https URLs
+  // **Validates: Requirements 3.8**
+  it('P27 news: filter and merge preserve allowlisted https URLs', () => {
+    const arbHostItem = fc
+      .tuple(arbNewsItem, fc.constantFrom(...atomAllowedHosts))
+      .map(([it, host]) => ({ ...it, url: it.url.replace('www.example.test', host) }));
+    const ok = (items: readonly { url: string }[]): boolean =>
+      items.every((it) => {
+        const u = new URL(it.url);
+        return u.protocol === 'https:' && (atomAllowedHosts as readonly string[]).includes(u.hostname);
+      });
+    fc.assert(
+      fc.property(fc.array(arbHostItem, { maxLength: 12 }), fc.array(arbHostItem, { maxLength: 12 }), arbFilterRules, (a, b, rules) => {
+        return ok(a) && ok(b) && ok(filter(a, rules)) && ok(merge(a, b));
+      }),
+      { numRuns },
+    );
+  });
 });
