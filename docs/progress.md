@@ -20,6 +20,8 @@
 - Task 12 (checkpoint: spec complete) done: 451 tests in 51 files pass at `FC_NUM_RUNS=1000`; lint and typecheck clean; storage-P28 to P34, P39, P40 all present and passing.
 - Task 13 done: full verification (13.1), privacy-auditor checklist with no violations (13.2), steering, usage log and progress (13.3). Push pending (see Blockers).
 
+## Spec 4 `news-feed`
+- 2.2 done: fixtures in `packages/skeleton-key/test/fixtures/news/` (3 Atom feeds trimmed 20 to 10 entries, 3 Content API JSON, hand-made `hostile.atom.xml`, `README.md`). Recorded 2026-12-01, 1.2 s apart.
 ## Next
 - New Spec-agent chat for `openimmi-app` (spec 3b). The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 
