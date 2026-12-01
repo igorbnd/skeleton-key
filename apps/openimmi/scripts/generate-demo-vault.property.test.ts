@@ -18,7 +18,7 @@ import type { GeneratorDeps } from './generate-demo-vault';
 // Property 61. Validates: Requirements 11.5, 11.6, 11.7, 11.8
 // Each run renders every demo file (twice for clause e), so the run count is
 // capped; FC_NUM_RUNS below the cap still applies.
-const numRuns = Math.min(Math.max(Number(process.env.FC_NUM_RUNS ?? 100), 1), 40);
+const numRuns = Math.min(Math.max(Number(process.env.FC_NUM_RUNS ?? 100), 1), 200);
 
 const HEIC_STUB = new Uint8Array([0, 0, 0, 12, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63]);
 const fakeEncodeHeic: GeneratorDeps = { encodeHeic: async () => ok(HEIC_STUB) };

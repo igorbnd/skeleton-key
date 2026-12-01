@@ -261,3 +261,10 @@ Gaps and decisions (most important first):
 - Results: security headers present, demo opens in 2.2 s, privacy panel shows no other-site requests, SPA fallback works for deep paths, 0 console messages.
 - Surprise: for roughly 20 s after deploy the root returned 404 while deep paths returned 200 (edge propagation). Re-test before concluding a deploy failed.
 - Not verified live: HEIC and PDF preview (verified under wrangler dev in 10.1), offline use on the live origin.
+
+## 2026-12 openimmi-app 13.1 full verification
+- `FC_NUM_RUNS=1000 pnpm test`: 115 files, 722 tests pass. `pnpm lint`, `pnpm typecheck`, `pnpm build` clean. `foundation.test.ts` passes with `apps/openimmi` present.
+- Kit src diff since the first openimmi-app commit (2209f37^): one file, `ui/index.ts`, +5 lines of re-exports: `DESIGN_TOKEN_NAMES`, `applyTheme`, `isDesignTokenName`, `STATUS_TOKEN_PAIRS`, `contrastRatio`, `relativeLuminance`, `findBoundaryViolation` (and their types). All generic and denylist-clean.
+- app-P61 cap raised from min(FC_NUM_RUNS, 40) to min(FC_NUM_RUNS, 200). At 1000 requested runs it takes about 17 s, which is acceptable.
+- Licence check: upstream libheif README says libheif is LGPL and the sample applications (heif-enc) are MIT. `THIRD_PARTY_LICENSES.md` already says that, so no change.
+- PBT findings: none. No counterexamples.
