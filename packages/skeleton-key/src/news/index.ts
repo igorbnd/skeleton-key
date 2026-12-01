@@ -1,4 +1,5 @@
 export { toCountryCode } from './types';
+export { parseNewsSources } from './sources';
 export type {
   CountryCode,
   CountrySources,

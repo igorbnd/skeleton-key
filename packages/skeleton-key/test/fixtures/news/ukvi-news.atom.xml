@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.gov.uk,2005:/search/news-and-communications</id>
+  <link rel="alternate" type="text/html" href="https://www.gov.uk"/>
+  <link rel="self" type="application/atom+xml" href="https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=uk-visas-and-immigration"/>
+  <title>News and communications from UK Visas and Immigration (UKVI)</title>
+  <updated>2026-10-29T17:30:00+00:00</updated>
+  <author>
+    <name>HM Government</name>
+  </author>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/lead-sponsor-applications-open-in-step-towards-refugee-arrivals</id>
+    <updated>2026-10-29T17:30:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/lead-sponsor-applications-open-in-step-towards-refugee-arrivals"/>
+    <title>Lead sponsor applications open in step towards refugee arrivals</title>
+    <summary type="html">Charities invited to become lead sponsors, marking a major step towards delivering the Home Secretary’s commitment to open new safe and legal routes.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/uk-resettlement-scheme-reopens-for-new-referrals</id>
+    <updated>2026-09-28T16:57:00+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/uk-resettlement-scheme-reopens-for-new-referrals"/>
+    <title>UK Resettlement Scheme reopens for new referrals</title>
+    <summary type="html">The Home Secretary has reopened the UK Resettlement Scheme, with around a quarter of referrals expected to be Afghan women and girls and Palestinian refugees.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/asylum-appeals-target-launched-for-faster-removals</id>
+    <updated>2026-08-14T09:51:00+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/asylum-appeals-target-launched-for-faster-removals"/>
+    <title>Asylum appeals target launched for faster removals</title>
+    <summary type="html">Individuals with no right to be in the UK will be deported faster as new  24-week target on asylum appeal decisions comes into force. 
+</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/universities-face-ban-on-international-students-over-visa-abuse</id>
+    <updated>2026-06-04T11:45:00+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/universities-face-ban-on-international-students-over-visa-abuse"/>
+    <title>Universities face ban on international students over visa abuse</title>
+    <summary type="html">Raised standards for recruiting foreign students come amid continued visa abuse. Student asylum claims already down 30% as government action delivers results. </summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/more-children-eligible-for-egates-in-boost-for-families-this-summer</id>
+    <updated>2026-05-14T16:49:39+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/more-children-eligible-for-egates-in-boost-for-families-this-summer"/>
+    <title>More children eligible for eGates in boost for families this summer</title>
+    <summary type="html">Access to UK eGates expanding to children aged 8 and 9 years.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/uk-enforces-digital-permission-to-travel</id>
+    <updated>2026-02-24T22:00:03+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/uk-enforces-digital-permission-to-travel"/>
+    <title>UK enforces digital permission to travel</title>
+    <summary type="html">From today (25 February), non-visa nationals will be barred from entering the UK without an Electronic Travel Authorisation (ETA) . </summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/no-permission-no-travel-uk-set-to-enforce-eta-scheme</id>
+    <updated>2025-11-24T00:00:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/no-permission-no-travel-uk-set-to-enforce-eta-scheme"/>
+    <title>No permission, no travel: UK set to enforce ETA scheme</title>
+    <summary type="html">From February 2026, visitors will not be able to travel to the UK without advance permission.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/record-numbers-of-visa-sponsor-licences-revoked-for-rule-breaking</id>
+    <updated>2025-09-11T00:00:00+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/record-numbers-of-visa-sponsor-licences-revoked-for-rule-breaking"/>
+    <title>Record numbers of visa sponsor licences revoked for rule breaking</title>
+    <summary type="html">More than twice the number of licences were revoked in the first year of this government than the year before, showing delivery of real action to secure our border.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/new-rules-to-prioritise-recruiting-care-workers-in-england</id>
+    <updated>2025-03-12T00:00:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/new-rules-to-prioritise-recruiting-care-workers-in-england"/>
+    <title>New rules to prioritise recruiting care workers in England</title>
+    <summary type="html">Employers will be required to prioritise recruiting international care workers already in England before recruiting from overseas.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/uk-to-extend-electronic-travel-to-european-visitors</id>
+    <updated>2025-03-05T00:00:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/uk-to-extend-electronic-travel-to-european-visitors"/>
+    <title>UK to extend electronic travel to European visitors</title>
+    <summary type="html">Europeans can now apply for an Electronic Travel Authorisation (ETA) to travel to the UK and will need one from 2 April 2025.</summary>
+  </entry>
+</feed>

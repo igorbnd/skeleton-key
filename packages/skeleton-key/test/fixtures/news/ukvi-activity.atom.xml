@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-GB" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.gov.uk,2005:/government/organisations/uk-visas-and-immigration</id>
+  <link rel="alternate" type="text/html" href="https://www.gov.uk/government/organisations/uk-visas-and-immigration"/>
+  <link rel="self" type="application/atom+xml" href="https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom"/>
+  <title>UK Visas and Immigration - Activity on GOV.UK</title>
+  <author>
+    <name>HM Government</name>
+  </author>
+  <updated>2026-12-01T10:51:51Z</updated>
+  <entry>
+    <id>https://www.gov.uk/government/publications/ukri-endorsement-employing-or-hosting-institutions-global-talent-visa#2026-12-01T10:51:51Z</id>
+    <updated>2026-12-01T10:51:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/ukri-endorsement-employing-or-hosting-institutions-global-talent-visa"/>
+    <title>Guidance: UKRI endorsement: employing or hosting institutions (Global Talent visa)</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>A list of employing or hosting institutions approved by UK Research and Innovation (UKRI) for Global Talent.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/ukri-endorsement-endorsed-funders-global-talent-visa#2026-12-01T10:43:27Z</id>
+    <updated>2026-12-01T10:43:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/ukri-endorsement-endorsed-funders-global-talent-visa"/>
+    <title>Guidance: UKRI endorsement: endorsed funders (Global Talent visa)</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>A list of endorsed funders approved by UK Research and Innovation (UKRI) for Global Talent. </summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers#2026-12-01T10:32:23Z</id>
+    <updated>2026-12-01T10:32:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"/>
+    <title>Guidance: Register of licensed sponsors: workers</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>List of organisations licensed to sponsor workers on the Worker and Temporary Worker immigration routes.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/register-of-licensed-sponsors-students#2026-12-01T10:32:11Z</id>
+    <updated>2026-12-01T10:32:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-students"/>
+    <title>Guidance: Register of licensed sponsors: students</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>List of institutions licensed to sponsor migrant students under the Student and Child Student routes.
+</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt#2026-12-01T08:43:26Z</id>
+    <updated>2026-12-01T08:43:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"/>
+    <title>Prove your English language abilities with a secure English language test (SELT)</title>
+    <summary>For visa or citizenship applications, you may need to prove your knowledge of English by passing a secure English language test (SELT).</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/illegal-working-penalties-uk-report#2026-11-30T11:34:38Z</id>
+    <updated>2026-11-30T11:34:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/illegal-working-penalties-uk-report"/>
+    <title>Guidance: Illegal working civil penalties for UK employers</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>A quarterly report listing the fines (civil penalties) for illegal working given to employers in the UK.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/illegal-working-civil-penalties-anonymous-uk-report#2026-11-30T11:34:33Z</id>
+    <updated>2026-11-30T11:34:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/illegal-working-civil-penalties-anonymous-uk-report"/>
+    <title>Guidance: Illegal working civil penalties national report</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>This report shows the number of illegal working civil penalties from 1 April to 30 June 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/india-tuberculosis-test-clinics-for-a-uk-visa#2026-11-26T15:53:53Z</id>
+    <updated>2026-11-26T15:53:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/india-tuberculosis-test-clinics-for-a-uk-visa"/>
+    <title>Guidance: India: tuberculosis test clinics for a UK visa</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>Where to get tested for tuberculosis (TB) in India for your UK visa application.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-nigeria#2026-11-26T12:38:45Z</id>
+    <updated>2026-11-26T12:38:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-nigeria"/>
+    <title>Guidance: Nigeria: tuberculosis test clinics for a UK visa</title>
+    <category label="Guidance" term="Guidance"/>
+    <summary>Where to get tested for tuberculosis (TB) in Nigeria for your UK visa application.</summary>
+  </entry>
+  <entry>
+    <id>https://www.gov.uk/government/statistics/statistical-compliance-for-migration-transparency-data#2026-11-26T09:30:22Z</id>
+    <updated>2026-11-26T09:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/statistics/statistical-compliance-for-migration-transparency-data"/>
+    <title>Official Statistics: Statistical compliance for Migration transparency data</title>
+    <category label="Official Statistics" term="Official Statistics"/>
+    <summary>This page contains information on the Migration transparency data’s voluntary compliance with the Code of Practice for Statistics.</summary>
+  </entry>
+</feed>

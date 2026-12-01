@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:example.invalid,2026:hostile</id>
+  <title>Hostile fixture (hand-made)</title>
+  <updated>2026-11-30T10:00:00+00:00</updated>
+  <entry>
+    <id>h1</id>
+    <title>Script <script>alert(1)</script> in title</title>
+    <link rel="alternate" href="https://www.gov.uk/government/news/script-entry"/>
+    <updated>2026-11-30T09:00:00+00:00</updated>
+    <summary type="html">&lt;p onclick="steal()"&gt;Hello&lt;/p&gt;&lt;script&gt;alert(2)&lt;/script&gt;</summary>
+  </entry>
+  <entry>
+    <id>h2</id>
+    <title onmouseover="x()">Event handler attribute</title>
+    <link rel="alternate" href="https://www.gov.uk/government/news/handler-entry"/>
+    <updated>2026-11-29T09:00:00+00:00</updated>
+    <summary><img src="x" onerror="alert(3)"/>Text after image</summary>
+  </entry>
+  <entry>
+    <id>h3</id>
+    <title>javascript: link</title>
+    <link rel="alternate" href="javascript:alert(4)"/>
+    <updated>2026-11-28T09:00:00+00:00</updated>
+    <summary>Link uses javascript scheme</summary>
+  </entry>
+  <entry>
+    <id>h4</id>
+    <title>data: link</title>
+    <link rel="alternate" href="data:text/html,&lt;script&gt;alert(5)&lt;/script&gt;"/>
+    <updated>2026-11-27T09:00:00+00:00</updated>
+    <summary>Link uses data scheme</summary>
+  </entry>
+  <entry>
+    <id>h5</id>
+    <title><![CDATA[CDATA <b>title</b> & more]]></title>
+    <link rel="alternate" href="https://www.gov.uk/government/news/cdata-entry"/>
+    <updated>2026-11-26T09:00:00+00:00</updated>
+    <summary><![CDATA[<p>CDATA <script>alert(6)</script> summary</p>]]></summary>
+  </entry>
+  <entry>
+    <id>h6</id>
+    <title>Nested &amp;lt;entities&amp;gt; &amp;amp;lt;b&amp;amp;gt;</title>
+    <link rel="alternate" href="https://www.gov.uk/government/news/nested-entities"/>
+    <updated>2026-11-25T09:00:00+00:00</updated>
+    <summary>&amp;lt;script&amp;gt;alert(7)&amp;lt;/script&amp;gt;</summary>
+  </entry>
+  <entry>
+    <id>h7</id>
+    <title>Off-host link</title>
+    <link rel="alternate" href="https://evil.example.com/phish"/>
+    <updated>2026-11-24T09:00:00+00:00</updated>
+    <summary>Host is not allowlisted</summary>
+  </entry>
+  <entry>
+    <id>h8</id>
+    <link rel="alternate" href="https://www.gov.uk/government/news/no-title"/>
+    <updated>2026-11-23T09:00:00+00:00</updated>
+    <summary>This entry has no title</summary>
+  </entry>
+  <entry>
+    <id>h9</id>
+    <title>Entry without a link</title>
+    <updated>2026-11-22T09:00:00+00:00</updated>
+    <summary>This entry has no link</summary>
+  </entry>
+  <entry>
+    <id>h10</id>
+    <title>Entry without a date</title>
+    <link rel="alternate" href="https://www.gov.uk/government/news/no-date"/>
+    <summary>This entry has no date</summary>
+  </entry>
+</feed>

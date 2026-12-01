@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.gov.uk,2005:/search/news-and-communications</id>
+  <link rel="alternate" type="text/html" href="https://www.gov.uk"/>
+  <link rel="self" type="application/atom+xml" href="https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=home-office"/>
+  <title>News and communications from Home Office</title>
+  <updated>2026-12-01T09:48:43+00:00</updated>
+  <author>
+    <name>HM Government</name>
+  </author>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/tech-companies-urged-to-step-up-action-to-protect-brits-from-online-scams</id>
+    <updated>2026-12-01T09:48:43+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/tech-companies-urged-to-step-up-action-to-protect-brits-from-online-scams"/>
+    <title>Tech companies urged to step up action to protect Brits from online scams</title>
+    <summary type="html">New Ofcom rules to require tech companies to improve their detection and prevention of financial scams on their social media platforms have received government backing today.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/nearly-100-million-boost-to-tackle-violence-against-women-and-girls</id>
+    <updated>2026-11-30T13:44:57+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/nearly-100-million-boost-to-tackle-violence-against-women-and-girls"/>
+    <title>Nearly £100 million boost to tackle violence against women and girls</title>
+    <summary type="html">Funding includes over £70 million for behaviour change programmes, plus over £23 million for helplines and advocacy services.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/tougher-crossbow-controls-to-protect-lives</id>
+    <updated>2026-11-30T12:20:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/tougher-crossbow-controls-to-protect-lives"/>
+    <title>Tougher crossbow controls to protect lives</title>
+    <summary type="html">Sales of crossbows and broadhead arrows to be banned to keep the public safe. Existing crossbow owners will need a licence and will face police checks.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/publications/international-symposium-on-lawful-access-2026</id>
+    <updated>2026-11-27T13:48:34+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/publications/international-symposium-on-lawful-access-2026"/>
+    <title>International Symposium on Lawful Access 2026</title>
+    <summary type="html">Co-chairs&amp;#39; readout from the 2026 meeting of the International Symposium on Lawful Access (ISLA), co-chaired by the UK and Sweden.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/how-the-government-has-gripped-the-migration-system-in-6-charts</id>
+    <updated>2026-11-26T15:07:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/how-the-government-has-gripped-the-migration-system-in-6-charts"/>
+    <title>How the government has gripped the migration system in 6 charts</title>
+    <summary type="html">Six charts showing the government’s progress over 2 years in reducing migration, small boat crossings and asylum pressures, while increasing returns.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/biggest-shake-up-of-stalking-laws-in-over-a-decade</id>
+    <updated>2026-11-26T14:56:33+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/biggest-shake-up-of-stalking-laws-in-over-a-decade"/>
+    <title>Biggest shake-up of stalking laws in over a decade</title>
+    <summary type="html">Police and prosecutors to be given stronger powers to crack down on perpetrators under new standalone stalking offence.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/home-office-and-mobile-networks-dial-up-the-fight-against-fraud</id>
+    <updated>2026-11-25T12:08:09+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/home-office-and-mobile-networks-dial-up-the-fight-against-fraud"/>
+    <title>Home Office and mobile networks dial up the fight against fraud</title>
+    <summary type="html">Billions of scam calls and messages have been blocked as the government and Britain&amp;#39;s biggest mobile networks team up to crack down on criminals. </summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/world-leading-licensing-scheme-for-knife-sellers</id>
+    <updated>2026-11-25T07:00:04+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/world-leading-licensing-scheme-for-knife-sellers"/>
+    <title>World leading licensing scheme for knife sellers</title>
+    <summary type="html">Government to take forward plans for new licensing scheme covering businesses and private sellers of knives to keep dangerous weapons off streets.
+</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/strongest-ever-protections-for-domestic-abuse-victims-rolled-out</id>
+    <updated>2026-11-24T11:42:00+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/strongest-ever-protections-for-domestic-abuse-victims-rolled-out"/>
+    <title>Strongest ever protections for domestic abuse victims rolled out</title>
+    <summary type="html">Strong new domestic abuse protection notices and domestic abuse protection orders will be rolled out across England and Wales starting tomorrow.</summary>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities</id>
+    <updated>2026-11-19T16:58:18+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities"/>
+    <title>More asylum hotels closed as reforms ease pressure on communities</title>
+    <summary type="html">Eight more asylum hotels closed across the UK.</summary>
+  </entry>
+</feed>
