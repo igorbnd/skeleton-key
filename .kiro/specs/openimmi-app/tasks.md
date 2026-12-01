@@ -149,13 +149,13 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
     - Add every dependency from this spec to `THIRD_PARTY_LICENSES.md` with its licence (including `heif-enc` as a dev-time tool, not shipped)
     - _Requirements: 14.4, 19.1, 19.2, 19.3, 19.4, 19.6_
 
-- [ ] 13. Wrap-up
+- [x] 13. Wrap-up
   - [x] 13.1 Full verification
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build`; confirm the foundation guard (`foundation.test.ts`) passes with `apps/openimmi` present and that `git diff` shows no change under `packages/skeleton-key/src` (or a justified, generic, denylist-clean change)
     - Record any property failure's shrunk counterexample and the code-or-property decision under "PBT findings"
     - _Requirements: 17.1, 17.2, 17.4, 20.5, 20.6, 1.7_
 
-  - [-] 13.2 Privacy audit, conventions, log and push
+  - [x] 13.2 Privacy audit, conventions, log and push
     - Invoke the `privacy-auditor` agent on the spec diff (`package.json`, `pnpm-lock.yaml`, `_headers`, worker-free config, service worker) and fix violations
     - Update `.kiro/steering/tech.md` with the `app-P<n>` naming and the `apps/openimmi` commands, and `structure.md` if conventions changed
     - Append a dated entry to `docs/kiro-usage-log.md` (Kiro features used, decisions and deviations, PBT findings, surprises) and update `docs/progress.md`; commit and push; give the human the planning-pass handoff prompt for spec `news-feed`
