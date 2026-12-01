@@ -8,79 +8,79 @@ Property tests (`app-P60` to `app-P64`) are required tasks and are not marked op
 
 ## Tasks
 
-- [ ] 1. Scaffold `apps/openimmi`
-  - [-] 1.1 Create the workspace package and build files
+- [x] 1. Scaffold `apps/openimmi`
+  - [x] 1.1 Create the workspace package and build files
     - Add `apps/openimmi/package.json` (`@skeleton-key/kit` as `workspace:*`; dev dependencies `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`, `wrangler`, `tsx`, `pdf-lib`, `pngjs`; scripts `dev`, `build`, `deploy`, `typecheck`), `tsconfig.json` extending `tsconfig.base.json` (`jsx: react-jsx`, `include: ["src", "scripts"]`), `vite.config.ts`, `index.html` and `wrangler.jsonc` (name `openimmi`, assets `./dist`, SPA fallback, `observability.enabled: false`, `compatibility_date`, no `main`, `kv_namespaces` or `triggers`)
     - Verify `pnpm-workspace.yaml` includes `apps/*`, root Vitest globs cover `apps/openimmi/{src,scripts}/**`, and the ESLint `apps/*` import restriction applies; change root config only if a gap is found, and log it
     - Run `pnpm install`; record each added dependency's licence and network-call check for the design's table (pin versions as in design.md)
     - _Requirements: 1.1, 1.2, 1.3, 1.6, 1.7, 1.8, 1.9, 14.1, 14.2, 14.3, 14.4, 16.2, 16.4_
 
-- [ ] 2. Locales, config and config properties
-  - [~] 2.1 Write `en.json`, `uk.json` and `uk.review.json`
+- [x] 2. Locales, config and config properties
+  - [x] 2.1 Write `en.json`, `uk.json` and `uk.review.json`
     - Define every `c.*` key used by the config (member types, fields, categories, date kinds, official notes copied word for word from `planning/research/pet-travel-gb.md`, follow-up label, stale note stating the Ukraine page was last updated 30 March 2023, folder template and disclaimer, document number field)
     - Write natural Ukrainian using the design's Glossary_Table; same keys and `{placeholder}` names; `one/few/many/other` plural groups; official notes start with "GOV.UK:" and keep the English meaning; do not redefine the kit's `ui.disclaimer`
     - Create an empty `uk.review.json`
     - _Requirements: 5.4, 5.5, 5.8, 5.9, 5.10, 6.1, 6.2, 6.3, 7.1, 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 8.5, 8.7_
 
-  - [~] 2.2 Write `src/config.ts`
+  - [x] 2.2 Write `src/config.ts`
     - Export `openImmiConfig = defineApp({...})`: `id: 'openimmi'`, `name: 'OpenImmi'`, `dataDir: '_openimmi'`, `demoVault: 'demo-vault/manifest.json'`, `news: { defaultCountry: 'GB', sources: 'config/news-sources.json' }`
     - `person` and `pet` member types with fields; six person categories (`other` offered to both); eight pet categories with `uploadFolder: '06 Pets'`, `pet-microchip` as the sole owner of the `06 Pets` alias; six generic and five pet date kinds with `officialNote`, `officialLink` (GOV.UK only), `recurringByDefault` on `rabies-booster-due`, `followUp` on `blood-test-sample`, `officialStaleNote` per Deviation 3 of design.md; the `uk-ukraine-schemes` folder template; `documentFields` with `number`; `locales` from the two JSON files; `theme` values mirrored from `theme.css`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.6, 5.7, 5.8, 5.10, 5.11, 6.4_
 
-  - [~] 2.3 Write config unit tests
+  - [x] 2.3 Write config unit tests
     - `src/config.test.ts`: `defineApp(openImmiConfig)` does not throw; broken copies (duplicate category id, `dataDir: 'openimmi'`, `http://` or `javascript:` `officialLink`, unknown member type) throw messages containing `DUPLICATE_ID`, `INVALID_DATA_DIR`, `INVALID_CONFIG`, `UNKNOWN_MEMBER_TYPE`
     - Assert every template folder infers a category defined in the config and `categoriesFor` includes/excludes pet categories per member type (examples backing P22/P23 at app level)
     - `src/config-guard.test.ts`: AST walk asserting every `label`, `plural`, `officialNote`, `officialStaleNote`, `disclaimer` value is a key-shaped string; no `console.*` in `apps/openimmi/src`; no `fetch`/`XMLHttpRequest`
     - Assert the English `officialNote` texts equal the quoted rows of `pet-travel-gb.md` and `rabies-booster-due` equals the required sentence
     - _Requirements: 3.5, 3.6, 3.7, 4.8, 4.9, 5.4, 5.5, 16.1, 16.3_
 
-  - [~] 2.4 Write property test for config invariants
+  - [x] 2.4 Write property test for config invariants
     - **Property 60: Config invariants hold for every date kind and the config as a whole (app-P60)**
     - `fc.constantFrom(...openImmiConfig.dateKinds)`: `defaultLeadDays` is a non-negative safe integer; any `officialLink` starts with `https://www.gov.uk/`; `defineApp` does not throw
     - File: `apps/openimmi/src/config.property.test.ts`; name `app-P60 config: date kind invariants`
     - **Validates: Requirements 5.12, 3.5**
 
-  - [~] 2.5 Write property test for locale completeness and parity
+  - [x] 2.5 Write property test for locale completeness and parity
     - **Property 62: Locale keys are complete, parity-matched, and resolvable (app-P62)**
     - Every key referenced by the config resolves to a non-empty string in the merged English catalogue; `uk.json` has exactly the keys of `en.json` with equal placeholder sets; every plural group has `one/few/many/other` in `uk.json`; failures list the missing keys
     - File: `apps/openimmi/src/i18n-completeness.test.ts`; name `app-P62 locales: completeness and parity` (static check, plain `it` with loops, as justified in design.md)
     - **Validates: Requirements 7.4, 7.5, 8.1, 8.2**
 
-  - [~] 2.6 Write property test for boundary phrases
+  - [x] 2.6 Write property test for boundary phrases
     - **Property 63: No locale value contains a boundary phrase or an unattributed rule (app-P63)**
     - `fc.constantFrom(...Object.entries(merged en))` and the same for `uk`: `findBoundaryViolation(value)` is undefined (report key and phrase on failure); rule-shaped English values (digit followed by day/hour/month unit) contain `GOV.UK:`
     - File: `apps/openimmi/src/boundary-phrases.property.test.ts`; name `app-P63 locales: no boundary phrases`
     - **Validates: Requirements 6.1, 6.2, 6.5, 6.6**
 
-- [ ] 3. Theme
-  - [~] 3.1 Write `src/theme.css` and its test
+- [x] 3. Theme
+  - [x] 3.1 Write `src/theme.css` and its test
     - Override only `--sk-color-accent`, `--sk-color-accent-contrast` and `--sk-color-surface` for light, dark and `prefers-color-scheme`; no `@import`, remote `url()` or component selectors
     - `src/theme.test.ts`: parse custom properties and assert they equal `openImmiConfig.theme`, every key passes the kit's `isDesignTokenName`, and the forbidden substrings are absent
     - _Requirements: 9.1, 9.2, 9.3_
 
-  - [~] 3.2 Write property test for theme contrast
+  - [x] 3.2 Write property test for theme contrast
     - **Property 64: Every theme token override meets AA contrast in both schemes (app-P64)**
     - `fc.constantFrom(...STATUS_TOKEN_PAIRS, ...appOwnPairs)` in light and dark, using the kit's `contrastRatio`, at least 4.5:1; failure reports token names and ratio
     - File: `apps/openimmi/src/theme.property.test.ts`; name `app-P64 theme: AA contrast`
     - **Validates: Requirements 9.4, 9.5**
 
-- [ ] 4. Thin entry point
-  - [~] 4.1 Write `src/main.tsx` and its test
+- [x] 4. Thin entry point
+  - [x] 4.1 Write `src/main.tsx` and its test
     - Under 20 lines: render `<SkeletonKeyApp config={openImmiConfig} />` and import `./theme.css`; catch service-worker registration failure and pass only the code `SERVICE_WORKER_UNAVAILABLE`, with no console output
     - `src/main.test.ts`: line count below 20; TypeScript AST shows no JSX text and no string literals other than import specifiers and `SERVICE_WORKER_UNAVAILABLE`
     - Confirm `pnpm --filter openimmi typecheck` passes
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 13.8, 17.3_
 
-- [~] 5. Checkpoint - config, locales, theme and entry point
+- [x] 5. Checkpoint - config, locales, theme and entry point
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Demo vault generator
-  - [~] 6.1 Define the demo template
+  - [x] 6.1 Define the demo template
     - `scripts/demo-template.ts` with `DemoTemplate`, `DemoDocumentSpec`, `DemoDateSpec`, `DemoFileSpec` types and the fictional household (Olena, Mykola, Sofiia, dog Bublyk; first names only)
     - Documents: two-file HEIC passport (front/back, with expiry), scanned-style PDF permit letter (no expiry), two PNGs, one `.eml`, at least two pet categories; one unlinked PNG in `01 Identity`; dates covering overdue, due-soon, upcoming, done, `rabies-booster-due` (recurring) and `health-certificate-issued`; every file at most 1 MiB
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.9, 10.10_
 
-  - [~] 6.2 Implement `scripts/generate-demo-vault.ts`
+  - [-] 6.2 Implement `scripts/generate-demo-vault.ts`
     - Pure `generateDemoVault(today, template, config, deps)` returning `Result<GenerateResult, { code; detail? }>` with codes `INVALID_TODAY`, `INVALID_TEMPLATE`, `HEIF_ENCODER_MISSING`, `WATERMARK_FAILED`
     - Dates via core `addDays` only; `vault.json` via `serializeVault`; text/eml watermark banner, `pdf-lib` PDF diagonal watermark, `pngjs` PNG band, HEIC through injected `encodeHeic`; HEIC encoder check runs before any render; no `fs`, no clock, no console; `detail` uses pointers, never file names
     - Write `scripts/generate-demo-vault.test.ts` with examples for each error code and watermark text presence in every rendered file

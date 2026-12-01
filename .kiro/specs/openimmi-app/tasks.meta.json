@@ -1,5 +1,18 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.2 Write property test for theme contrast": {
+      "status": "passed",
+      "lastRunTimestamp": 1796118354367
+    },
+    "2.4 Write property test for config invariants": {
+      "status": "passed",
+      "lastRunTimestamp": 1796118465381
+    },
+    "2.6 Write property test for boundary phrases": {
+      "status": "passed",
+      "lastRunTimestamp": 1796118520555
+    }
+  },
   "executionHistory": {
     "1.1 Create the workspace package and build files": [
       {
@@ -11,6 +24,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117960377
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118106812
       }
     ],
     "2.1 Write `en.json`, `uk.json` and `uk.review.json`": [
@@ -18,6 +36,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953322
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118112408
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118225496
       }
     ],
     "2.2 Write `src/config.ts`": [
@@ -25,6 +53,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953458
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118317633
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118430523
       }
     ],
     "2.3 Write config unit tests": [
@@ -32,6 +70,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953538
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118435526
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118537769
       }
     ],
     "2.4 Write property test for config invariants": [
@@ -39,6 +87,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953621
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118435648
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118537916
       }
     ],
     "2.5 Write property test for locale completeness and parity": [
@@ -46,6 +104,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953705
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118435750
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118538238
       }
     ],
     "2.6 Write property test for boundary phrases": [
@@ -53,6 +121,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953798
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118436541
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118539255
       }
     ],
     "3.1 Write `src/theme.css` and its test": [
@@ -60,6 +138,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117953909
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118112597
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118314467
       }
     ],
     "3.2 Write property test for theme contrast": [
@@ -67,6 +155,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954040
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118318052
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118431015
       }
     ],
     "4.1 Write `src/main.tsx` and its test": [
@@ -74,6 +172,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954122
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118437039
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118539852
       }
     ],
     "5. Checkpoint - config, locales, theme and entry point": [
@@ -81,6 +189,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954205
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118543033
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118619948
       }
     ],
     "6.1 Define the demo template": [
@@ -88,6 +206,16 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954283
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118624196
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118698402
       }
     ],
     "6.2 Implement `scripts/generate-demo-vault.ts`": [
@@ -95,6 +223,11 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117954377
+      },
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118701244
       }
     ],
     "6.3 Write property test for the generator": [
@@ -186,6 +319,34 @@
         "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
         "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
         "timestamp": 1796117955624
+      }
+    ],
+    "1. Scaffold `apps/openimmi`": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118106918
+      }
+    ],
+    "3. Theme": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118431137
+      }
+    ],
+    "2. Locales, config and config properties": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118539334
+      }
+    ],
+    "4. Thin entry point": [
+      {
+        "executionId": "33cce1da-e0b4-458f-9e3c-9c0d3f94c71a",
+        "chatSessionId": "sess_b636e9f6-6c31-4ebb-9511-da920542ce51",
+        "timestamp": 1796118539935
       }
     ]
   }
