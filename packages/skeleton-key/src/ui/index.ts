@@ -12,3 +12,4 @@ export { DESIGN_TOKEN_NAMES, applyTheme, isDesignTokenName } from './theme';
 export type { DesignTokenName, ThemeTarget } from './theme';
 export { STATUS_TOKEN_PAIRS, contrastRatio, relativeLuminance } from './theme/contrast';
 export type { StatusName, StatusTokenPair } from './theme/contrast';
+export { findBoundaryViolation } from './boundary-phrases';
