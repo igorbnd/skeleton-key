@@ -319,3 +319,6 @@ Checked with `curl -A "skeleton-key-news-research" https://www.gov.uk/api/conten
 | `/guidance/support-for-family-members-of-british-nationals-and-people-settled-in-the-uk-ukraine-family-scheme-and-ukraine-extension-scheme` | 404 | n/a | n/a | drop |
 
 Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine scheme paths stay unconfirmed. The Ukraine pet page was last updated 2023-03-30, consistent with the UI's out-of-date flag.
+
+### 2026-12-01 news-feed 3.3: sources parser property test
+- PBT findings: none. Property 8 passed first run (valid configs accepted with upper-case keys and feed hosts allowlisted; 8 mutation kinds all rejected with `INVALID_SOURCES_CONFIG`, no sentinel in the error; `fc.anything()` never throws).

@@ -490,3 +490,103 @@ export const arbPagerSequence: fc.Arbitrary<{ initialCount: number; events: Page
     { maxLength: 60 },
   ),
 });
+
+// ---- news sources config (news-feed task 3.3) ----
+const newsHosts = ['www.gov.uk', 'news.example.net', 'feeds.example.org'] as const;
+/** Two ASCII letters, upper or lower case. */
+export const arbCountryCode: fc.Arbitrary<string> = fc
+  .tuple(fc.constantFrom(...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')), fc.constantFrom(...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')))
+  .map(([a, b]) => a + b);
+export type ArbFeedSourceConfig = { id: string; url: string; include?: string[]; exclude?: string[] };
+const arbTerms = fc.array(fc.stringMatching(/^[a-z]{1,8}$/), { maxLength: 4 });
+export const arbFeedSourceConfig: fc.Arbitrary<ArbFeedSourceConfig> = fc
+  .record(
+    {
+      id: fc.stringMatching(/^[a-z][a-z0-9-]{0,8}$/),
+      url: fc
+        .tuple(fc.constantFrom(...newsHosts), fc.stringMatching(/^[a-z0-9/]{0,12}$/))
+        .map(([h, p]) => `https://${h}/${p}`),
+      include: arbTerms,
+      exclude: arbTerms,
+    },
+    { requiredKeys: ['id', 'url'] },
+  );
+/** A valid raw sources config (unknown-typed JSON): 1..3 countries, 1..3 feeds each, unique feed ids. */
+export const arbSourcesConfigValid: fc.Arbitrary<Record<string, unknown>> = fc
+  .uniqueArray(arbCountryCode, { minLength: 1, maxLength: 3, selector: (c) => c.toUpperCase() })
+  .chain((codes) =>
+    fc.tuple(
+      ...codes.map((code) =>
+        fc
+          .record(
+            {
+              label: fc.string({ maxLength: 20 }),
+              attribution: fc.string({ maxLength: 40 }),
+              feeds: fc.array(arbFeedSourceConfig, { minLength: 1, maxLength: 3 }),
+              watchedPages: fc.array(fc.stringMatching(/^[a-z0-9/-]{0,12}$/).map((s) => `/${s}`), { maxLength: 3 }),
+              withHosts: fc.boolean(),
+            },
+            { requiredKeys: ['label', 'attribution', 'feeds'] },
+          )
+          .map(({ withHosts, feeds, ...rest }) => {
+            const uniqueFeeds = feeds.map((f, i) => ({ ...f, id: `${f.id}${i}` }));
+            const hosts = [...new Set(uniqueFeeds.map((f) => new URL(f.url).hostname))];
+            return [
+              code,
+              { ...rest, feeds: uniqueFeeds, ...(withHosts ? { allowedHosts: [...hosts, 'extra.example.com'] } : {}) },
+            ] as const;
+          }),
+      ),
+    ),
+  )
+  .map((entries) => Object.fromEntries(entries));
+type NewsFeedLoose = { id?: string; url: string; include?: unknown[] };
+type NewsCountryLoose = { feeds: { id?: string; url: string; include?: unknown[] }[]; watchedPages?: unknown; allowedHosts?: unknown; label?: unknown };
+export const newsLeakSentinel = 'zqxleak7';
+export type NewsConfigMutation = { input: unknown; mutation: string };
+/** Takes a valid config and breaks it in one way; every offending value contains `newsLeakSentinel`. */
+export const arbSourcesConfigInvalid: fc.Arbitrary<NewsConfigMutation> = fc
+  .tuple(
+    arbSourcesConfigValid,
+    fc.constantFrom(
+      'non-object',
+      'bad-country-key',
+      'http-url',
+      'duplicate-feed-id',
+      'bad-watched-path',
+      'host-not-allowed',
+      'bad-include',
+      'bad-label',
+    ),
+  )
+  .map(([valid, mutation]) => {
+    const cfg = structuredClone(valid) as Record<string, NewsCountryLoose>;
+    const key = Object.keys(cfg)[0] as string;
+    const c = cfg[key] as NewsCountryLoose;
+    const s = newsLeakSentinel;
+    switch (mutation) {
+      case 'non-object':
+        return { input: [s], mutation };
+      case 'bad-country-key':
+        cfg[`${s}`] = c;
+        break;
+      case 'http-url':
+        (c.feeds[0] as NewsFeedLoose).url = `http://${s}.example.com/`;
+        break;
+      case 'duplicate-feed-id':
+        c.feeds.push({ ...(c.feeds[0] as NewsFeedLoose), url: `https://${new URL((c.feeds[0] as NewsFeedLoose).url).hostname}/${s}` });
+        break;
+      case 'bad-watched-path':
+        c.watchedPages = [s];
+        break;
+      case 'host-not-allowed':
+        c.allowedHosts = [s + '.example.com'];
+        break;
+      case 'bad-include':
+        (c.feeds[0] as NewsFeedLoose).include = [s, 5];
+        break;
+      default:
+        c.label = { s };
+    }
+    return { input: cfg, mutation };
+  });
