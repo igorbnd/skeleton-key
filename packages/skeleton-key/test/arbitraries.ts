@@ -590,3 +590,94 @@ export const arbSourcesConfigInvalid: fc.Arbitrary<NewsConfigMutation> = fc
     }
     return { input: cfg, mutation };
   });
+
+// ---- news filter (task 5.3) ----
+const newsWordPool = ['alpha', 'Beta', 'GAMMA', 'delta', 'épsilon', 'Zeta', 'ukr', 'Київ', 'ÉCOLE', 'sponsor'];
+const arbNewsText = fc
+  .array(fc.constantFrom(...newsWordPool, 'x', 'ab', '1'), { maxLength: 6 })
+  .map((w) => w.join(' '));
+
+/** A NewsItem with an https URL on an allowlisted host, plain-text title/summary and ISO publishedAt. */
+export const arbNewsItem: fc.Arbitrary<import('../src/news/types').NewsItem> = fc
+  .record({
+    id: fc.stringMatching(/^[0-9a-f]{16}$/),
+    title: arbNewsText,
+    path: fc.stringMatching(/^[a-z0-9-]{1,12}$/),
+    publishedAt: fc
+      .integer({ min: Date.UTC(2000, 0, 1), max: Date.UTC(2100, 0, 1) })
+      .map((ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z')),
+    source: fc.constantFrom('ukvi-news', 'home-office-news', 'watched:/a'),
+    kind: fc.constantFrom('news' as const, 'page-updated' as const),
+    summary: arbNewsText,
+  })
+  .map(({ path, ...rest }) => ({ ...rest, url: `https://www.gov.uk/${path}` }));
+
+/** Include/exclude term lists drawn from the same word pool (plus case/NFD variants) so matches are common. */
+const arbNewsTerm = fc
+  .constantFrom(...newsWordPool, 'x', 'ab', 'alpha beta', 'e\u0301psilon')
+  .chain((t) => fc.constantFrom(t, t.toUpperCase(), t.toLowerCase(), t.normalize('NFD')));
+export const arbFilterRules: fc.Arbitrary<{ include?: string[]; exclude?: string[] }> = fc.record(
+  {
+    include: fc.array(arbNewsTerm, { maxLength: 3 }),
+    exclude: fc.array(arbNewsTerm, { maxLength: 3 }),
+  },
+  { requiredKeys: [] },
+);
+
+// ---- news: Atom entry model (task 4.3) ----
+export const atomAllowedHosts = ['www.gov.uk', 'news.example.net'] as const;
+const hostileFragments = [
+  '<script>alert(1)</script>', '</title>', '<![CDATA[', ']]>', '&lt;b&gt;', '&amp;lt;', '&#60;', '&#x3C;script&#x3E;',
+  '<img src=x onerror=alert(1)>', '<', '>', '&', '&#0;', '&#xD800;', '&#99999999;', '"', "'", '\u0000', '😀', 'Привіт',
+] as const;
+/** Text mixing ordinary words with markup, entities, CDATA markers and astral characters. */
+export const arbHostileText: fc.Arbitrary<string> = fc
+  .array(fc.oneof(fc.constantFrom(...hostileFragments), fc.stringMatching(/^[a-zA-Z0-9 ]{0,12}$/), fc.string({ maxLength: 6 })), { maxLength: 8 })
+  .map((parts) => parts.join(''));
+
+export type AtomEntryModel = {
+  title: string | null;
+  href: string | null;
+  rel: 'alternate' | 'self' | null;
+  date: string | null;
+  summary: string | null;
+  useContent: boolean;
+  cdata: boolean;
+};
+const arbHref = fc.oneof(
+  fc.constantFrom(...atomAllowedHosts).chain((h) => fc.stringMatching(/^[a-z0-9/-]{0,12}$/).map((p) => `https://${h}/${p}`)),
+  fc.constantFrom(
+    'http://www.gov.uk/x', 'javascript:alert(1)', 'data:text/html,<script>1</script>', 'https://evil.example.com/x',
+    '//www.gov.uk/x', 'not a url', '', 'https://www.gov.uk.evil.example/x',
+  ),
+);
+export const arbAtomEntryModel: fc.Arbitrary<AtomEntryModel> = fc.record({
+  title: fc.option(arbHostileText, { nil: null }),
+  href: fc.option(arbHref, { nil: null }),
+  rel: fc.constantFrom('alternate', 'self', null),
+  date: fc.option(
+    fc.oneof(
+      fc.date({ min: new Date('1990-01-01T00:00:00Z'), max: new Date('2100-01-01T00:00:00Z'), noInvalidDate: true }).map((d) => d.toISOString()),
+      fc.constantFrom('garbage', '', '2026-13-45'),
+    ),
+    { nil: null },
+  ),
+  summary: fc.option(arbHostileText, { nil: null }),
+  useContent: fc.boolean(),
+  cdata: fc.boolean(),
+});
+
+const xmlEscape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Renders a model as an Atom `<entry>`. Hostile text is sometimes XML-escaped, sometimes raw or CDATA-wrapped. */
+export function renderAtomEntry(m: AtomEntryModel): string {
+  const wrap = (s: string): string => (m.cdata && !s.includes(']]>') ? `<![CDATA[${s}]]>` : s);
+  const parts: string[] = [];
+  if (m.title !== null) parts.push(`<title>${wrap(m.title)}</title>`);
+  if (m.href !== null) parts.push(`<link${m.rel ? ` rel="${m.rel}"` : ''} href="${m.href.replace(/"/g, '&quot;')}"/>`);
+  if (m.date !== null) parts.push(`<updated>${m.date}</updated>`);
+  if (m.summary !== null) {
+    const tag = m.useContent ? 'content' : 'summary';
+    parts.push(`<${tag}>${m.cdata ? wrap(m.summary) : xmlEscape(m.summary)}</${tag}>`);
+  }
+  return `<entry>${parts.join('')}</entry>`;
+}
