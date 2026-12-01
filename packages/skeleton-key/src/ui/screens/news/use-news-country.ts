@@ -41,6 +41,9 @@ export function loadSuggestedCountry(): Promise<CountryCode | null> {
 export function resetSuggestedCountryForTest(): void {
   whereRequest = null;
 }
+/** A change plus the storage error when the vault save failed (the preference was still kept). */
+export type NewsCommit = NewsChange & { saveError?: SaveError };
+type SaveError = Extract<Awaited<ReturnType<ReturnType<typeof useSession>['save']>>, { ok: false }>['error'];
 export interface NewsCountryState {
   /** Null when the app has no news. */
   country: CountryCode | null;
@@ -48,8 +51,8 @@ export interface NewsCountryState {
   suggestionsDisabled: boolean;
   /** False until the stored preferences were read. */
   ready: boolean;
-  choose(raw: unknown): Promise<NewsChange>;
-  setSuggestionsDisabled(disabled: boolean): Promise<NewsChange>;
+  choose(raw: unknown): Promise<NewsCommit>;
+  setSuggestionsDisabled(disabled: boolean): Promise<NewsCommit>;
 }
 export type { NewsSettingsErrorCode };
 export function useNewsCountry(config: AppConfig): NewsCountryState {
@@ -99,7 +102,7 @@ export function useNewsCountry(config: AppConfig): NewsCountryState {
     [vault, session],
   );
   const commit = useCallback(
-    async (change: NewsChange): Promise<NewsChange> => {
+    async (change: NewsChange): Promise<NewsCommit> => {
       if (!change.ok) return change;
       await setPreference(change.prefWrite.key, change.prefWrite.value);
       setStored((s) => ({
@@ -109,7 +112,10 @@ export function useNewsCountry(config: AppConfig): NewsCountryState {
           ? { country: change.prefWrite.value }
           : { disabled: change.prefWrite.value }),
       }));
-      if (change.nextVault !== null) await save(change.nextVault);
+      if (change.nextVault !== null) {
+        const res = await save(change.nextVault);
+        if (!res.ok) return { ...change, saveError: res.error };
+      }
       return change;
     },
     [setPreference, save],

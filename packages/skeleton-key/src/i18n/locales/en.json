@@ -430,5 +430,6 @@
   "ui.settings.news.saved": "Saved",
   "ui.privacy.news.api": "Asking for headlines sends only a country code to /api/news. Nothing from your folder is sent.",
   "ui.privacy.news.where": "Before you choose a country, /api/where reads your approximate country at the edge once. It stores and logs nothing.",
-  "ui.privacy.news.sources": "Your browser never contacts the news source sites. The server collects the headlines and shows everyone the same list for a country."
+  "ui.privacy.news.sources": "Your browser never contacts the news source sites. The server collects the headlines and shows everyone the same list for a country.",
+  "ui.settings.news.invalid": "Choose a country with two letters, for example GB."
 }

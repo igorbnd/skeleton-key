@@ -114,6 +114,9 @@ export function Privacy({ config }: { config: AppConfig }): ReactNode {
             {t('ui.privacy.news.heading')}
           </h2>
           <p>{t('ui.privacy.news.text')}</p>
+          <p>{t('ui.privacy.news.api')}</p>
+          <p>{t('ui.privacy.news.where')}</p>
+          <p>{t('ui.privacy.news.sources')}</p>
         </section>
       ) : null}
       <ForgetFolder />

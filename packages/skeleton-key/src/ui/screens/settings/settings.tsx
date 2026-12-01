@@ -27,7 +27,7 @@ import {
 } from '../../forms/settings';
 import type { ColorScheme, ExportScope } from '../../forms/settings';
 import type { UiErrorCode } from '../../errors';
-import { NewsSlot } from '../../app/news-slot';
+import { NewsSection } from './news-section';
 import { ForgetFolder, VaultData } from './vault-data';
 import './settings.css';
 
@@ -347,11 +347,11 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
       )}
 
       {config.news !== null ? (
-        <section className="sk-set-section" aria-labelledby="sk-set-news">
+        <section className="sk-set-section" aria-labelledby="sk-set-news" data-slot="news">
           <h2 id="sk-set-news" className="sk-subheading">
             {t('ui.settings.news.heading')}
           </h2>
-          <NewsSlot config={config} />
+          <NewsSection config={config} />
         </section>
       ) : null}
 

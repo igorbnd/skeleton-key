@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import type { AppConfig } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { useI18n } from '../../app/i18n-provider';
+import { CountryBanner } from './country-banner';
 import { capItems, formatNewsDate, parseNewsResponse, sourceLabelKey } from './news-model';
 import type { NewsView } from './news-model';
 import { useNewsCountry } from './use-news-country';
@@ -17,7 +18,7 @@ export interface NewsPanelProps {
   config: AppConfig;
   /** 5 on the Dashboard, 10 on Welcome. */
   maxItems: number;
-  /** Slot for the Country_Banner (task 16.2). Rendered above the list in every state. */
+  /** Overrides the built-in Country_Banner. Rendered above the list in every state. */
   banner?: ReactNode;
 }
 
@@ -33,7 +34,7 @@ export function NewsPanel({ config, maxItems, banner }: NewsPanelProps): ReactNo
 
 function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode {
   const { t, tPlural, locale } = useI18n();
-  const { country, ready } = useNewsCountry(config);
+  const { country, source, ready, choose } = useNewsCountry(config);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const headingId = useId();
@@ -159,8 +160,15 @@ function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode
       <h2 id={headingId} className="sk-news-heading">
         {t('ui.news.title' satisfies MessageKey)}
       </h2>
-      {/* Country_Banner slot (task 16.2) */}
-      {banner}
+      {banner ??
+        (country !== null && source !== null ? (
+          <CountryBanner
+            country={country}
+            source={source}
+            countries={[config.news?.defaultCountry ?? country, country]}
+            onChoose={choose}
+          />
+        ) : null)}
       {body}
     </section>
   );
