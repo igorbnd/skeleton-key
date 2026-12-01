@@ -46,5 +46,6 @@ describe('news sources property', () => {
       }),
       { numRuns },
     );
-  });
+    // Four assertions share this test; at FC_NUM_RUNS=1000 they take over 60 s, so the timeout is raised.
+  }, 300_000);
 });
