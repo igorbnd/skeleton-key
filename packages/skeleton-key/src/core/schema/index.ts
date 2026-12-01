@@ -22,6 +22,9 @@ import { toRelPath } from '../paths';
 import { err, ok } from '../result';
 import type { Result } from '../result';
 import type { Vault, VaultError } from './types';
+// Zod's JIT probes `new Function`, which a strict CSP (no 'unsafe-eval') reports as a violation even though the
+// throw is caught. Vault files are small, so the interpreted path costs nothing. Must run before any schema is built.
+z.config({ jitless: true });
 
 const IsoDateLike = z.string().refine((s) => isValidIsoDate(s));
 

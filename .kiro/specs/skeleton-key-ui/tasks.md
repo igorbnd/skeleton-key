@@ -263,54 +263,54 @@ Conventions for every task:
   - Run the full suite, typecheck and lint, and review harness screenshots for every route in both schemes. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 25.4, 27.7_
 
-- [ ] 15. Add documents
+- [x] 15. Add documents
   - [x] 15.1 Implement the Drop_Zone, Add dialog and explanation
     - Drop zone and "Add documents" button only with `capabilities.addFiles`, otherwise the explanation. Dialog with members, category (intersection), title, mode, resolved destination folder, the copies-not-moves text, `buildAddPlan` errors, progress state, call to `session.addDocuments`, success selection and announcement, failure message that says copied files remain as "Unreviewed", and a note when a file name changed. No delete, rename, move or overwrite action anywhere.
     - Visual loop.
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 15.15, 15.16, 15.17_
-  - [-] 15.2 Add smoke tests for adding documents
+  - [x] 15.2 Add smoke tests for adding documents
     - In the demo, adding two files as one document creates one document with two files in memory. A read-only fixture shows the explanation and no drop zone. A forced `addDocuments` failure shows the "Unreviewed" message.
     - _Requirements: 15.2, 15.7, 15.14, 15.16, 27.4_
 
-- [ ] 16. Preview pipeline for PDF, image, text and other
-  - [~] 16.1 Implement pure preview helpers
+- [x] 16. Preview pipeline for PDF, image, text and other
+  - [x] 16.1 Implement pure preview helpers
     - `src/ui/preview/`: `chooseStrategy(fileKind, heicNativeSupported)`, `truncateUtf8(bytes, max)` cutting on a UTF-8 boundary, and `clampPagerIndex`.
     - _Requirements: 13.1, 13.2, 13.5, 13.6, 13.8, 13.9_
-  - [~] 16.2 Write property test for UTF-8 truncation
+  - [x] 16.2 Write property test for UTF-8 truncation
     - **Property 57: UTF-8 truncation never splits a code point**
     - File `test/ui.truncate.property.test.ts`, cap 1,048,576 bytes, arbitrary bytes and valid UTF-8 strings.
     - **Validates: Requirements 13.6**
-  - [~] 16.3 Write property test for the pager
+  - [x] 16.3 Write property test for the pager
     - **Property 59: The pager index always stays in range and tracks a changing file count**
     - File `test/ui.pager.property.test.ts`. Add `arbPagerSequence` to `test/arbitraries.ts`.
     - **Validates: Requirements 13.8, 13.9**
-  - [~] 16.4 Implement the preview components
+  - [x] 16.4 Implement the preview components
     - PDF `iframe`, image `img`, text `pre` with truncation notice, "other" panel with icon and details, "Open / save a copy" download, pager with keyboard arrows, spinner with label, `NOT_FOUND` and other storage code states with "Try again". Create blob URLs only here, revoke on close, on page change and on session close, and write nothing to disk, IndexedDB, Cache API or storage. No network request.
     - Visual loop for each kind.
     - _Requirements: 13.3, 13.4, 13.5, 13.7, 13.8, 13.10, 13.11, 13.12, 13.13, 13.14, 13.15, 13.16, 13.17, 23.1_
-  - [~] 16.5 Add preview smoke tests
+  - [x] 16.5 Add preview smoke tests
     - With stubbed `URL.createObjectURL` and `revokeObjectURL`: each kind renders the right element, paging revokes the previous URL, closing revokes all, and a `NOT_FOUND` read shows the missing state.
     - _Requirements: 13.3, 13.4, 13.10, 13.11, 13.14, 27.4_
 
 - [ ] 17. HEIC preview with a self-hosted decoder
-  - [~] 17.1 Implement downscale and the preview cache
+  - [x] 17.1 Implement downscale and the preview cache
     - `src/ui/preview/heic.ts` (`downscale`) and `src/ui/preview/cache.ts` (`createPreviewCache` with Map-based LRU, capacity 20, single-owner revocation).
     - _Requirements: 14.4, 14.5, 14.6, 14.7, 14.8_
-  - [~] 17.2 Write property test for downscale
+  - [x] 17.2 Write property test for downscale
     - **Property 58: Downscaling keeps aspect ratio, respects the cap, never enlarges, and never returns a zero dimension**
     - File `test/ui.downscale.property.test.ts`.
     - **Validates: Requirements 14.5**
-  - [~] 17.3 Write property test for the preview cache
+  - [x] 17.3 Write property test for the preview cache
     - **Property 44: Preview cache stays bounded, tracks recency, and revokes exactly once**
     - File `test/ui.preview-cache.property.test.ts`, with an array-based reference LRU and a revoke log.
     - **Validates: Requirements 14.6, 14.7, 14.8**
-  - [~] 17.4 Add the decoder, native check and HEIC rendering
+  - [x] 17.4 Add the decoder, native check and HEIC rendering
     - Confirm `libheif-js` 1.23.5 and its LGPL-3.0 licence again, and re-run the greps for network calls, `eval` and `new Function`. If the licence is unclear, stop and ask the human.
     - Ship the unmodified bundle as a separate asset with its notice in `THIRD_PARTY_LICENSES.md`. Add the worker client (`createHeicWorkerDecoder`), the one-time native check with a bundled sample under 2 KiB, lazy loading on the first non-native HEIC preview, `HEIC_UNSUPPORTED` and `HEIC_DECODE_FAILED` states with "Open / save a copy" and worker termination, and cache use with revocation.
     - Check in the harness under the architecture CSP that the worker and WebAssembly run.
     - Visual loop.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.9, 14.10, 14.11, 14.12, 14.13, 14.14, 14.15, 26.3, 26.6_
-  - [~] 17.5 Add HEIC smoke tests
+  - [x] 17.5 Add HEIC smoke tests
     - With stubbed `Image` and a fake worker: native support skips the decoder, non-native loads it once, decode failure shows `HEIC_DECODE_FAILED`, missing Worker shows `HEIC_UNSUPPORTED`.
     - _Requirements: 14.2, 14.3, 14.9, 14.10, 27.4_
 

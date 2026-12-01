@@ -55,6 +55,22 @@
     "4.16 Write property test for export and import": {
       "status": "passed",
       "lastRunTimestamp": 1796074467682
+    },
+    "16.2 Write property test for UTF-8 truncation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796081331830
+    },
+    "16.3 Write property test for the pager": {
+      "status": "passed",
+      "lastRunTimestamp": 1796081354538
+    },
+    "17.2 Write property test for downscale": {
+      "status": "passed",
+      "lastRunTimestamp": 1796081406139
+    },
+    "17.3 Write property test for the preview cache": {
+      "status": "passed",
+      "lastRunTimestamp": 1796081425451
     }
   },
   "executionHistory": {
@@ -1078,6 +1094,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796081040035
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081146456
       }
     ],
     "16.1 Implement pure preview helpers": [
@@ -1085,6 +1106,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072846784
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081149483
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081202731
       }
     ],
     "16.2 Write property test for UTF-8 truncation": [
@@ -1092,6 +1123,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072846910
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081205948
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081364809
       }
     ],
     "16.3 Write property test for the pager": [
@@ -1099,6 +1140,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847012
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081206984
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081365078
       }
     ],
     "16.4 Implement the preview components": [
@@ -1106,6 +1157,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847114
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081371185
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081555825
       }
     ],
     "16.5 Add preview smoke tests": [
@@ -1113,6 +1174,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847216
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081559136
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796082229588
       }
     ],
     "17.1 Implement downscale and the preview cache": [
@@ -1120,6 +1191,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847329
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081207764
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081366273
       }
     ],
     "17.2 Write property test for downscale": [
@@ -1127,6 +1208,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847432
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081371329
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081553887
       }
     ],
     "17.3 Write property test for the preview cache": [
@@ -1134,6 +1225,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847582
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081372221
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081554930
       }
     ],
     "17.4 Add the decoder, native check and HEIC rendering": [
@@ -1141,6 +1242,16 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847698
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796082233647
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086000040
       }
     ],
     "17.5 Add HEIC smoke tests": [
@@ -1148,6 +1259,11 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796072847796
+      },
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796086003271
       }
     ],
     "18. Checkpoint: preview and add flows complete": [
@@ -1274,6 +1390,20 @@
         "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
         "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
         "timestamp": 1796080671484
+      }
+    ],
+    "15. Add documents": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796081146574
+      }
+    ],
+    "16. Preview pipeline for PDF, image, text and other": [
+      {
+        "executionId": "fba575f6-f634-462e-a7de-def0f6c1fafb",
+        "chatSessionId": "sess_f16af5b3-62e2-49ed-87c5-cc426bbb185a",
+        "timestamp": 1796082229725
       }
     ]
   }
