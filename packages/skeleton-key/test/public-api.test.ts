@@ -37,6 +37,6 @@ describe('storage and platform entry points', () => {
 
   it('pins the news runtime exports and resolves the subpath', () => {
     // Extend this list as news modules are added (normalise, filter, merge, createNewsWorker, ...).
-    expect(Object.keys(news).sort()).toEqual(['buildPageUpdatedItem', 'canonicalUrl', 'fetchWatchedPage', 'filter', 'merge', 'normalise', 'parseNewsSources', 'parseSnapshot', 'resolveNewsCountry', 'runScheduledRefresh', 'serializeSnapshot', 'toCountryCode']);
+    expect(Object.keys(news).sort()).toEqual(['buildPageUpdatedItem', 'canonicalUrl', 'createNewsWorker', 'fetchWatchedPage', 'filter', 'merge', 'normalise', 'parseNewsSources', 'parseSnapshot', 'resolveNewsCountry', 'runScheduledRefresh', 'serializeSnapshot', 'toCountryCode']);
   });
 });

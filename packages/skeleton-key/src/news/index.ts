@@ -9,6 +9,8 @@ export { buildPageUpdatedItem, fetchWatchedPage } from './watched-pages';
 export type { ContentApiRecord } from './watched-pages';
 export { runScheduledRefresh } from './refresh';
 export type { CountrySummary, RefreshEnv, RunSummary } from './refresh';
+export { createNewsWorker } from './worker';
+export type { NewsWorker, NewsWorkerEnv, NewsWorkerOptions } from './worker';
 export { parseSnapshot, serializeSnapshot } from './snapshot';
 export type {
   CountryCode,
