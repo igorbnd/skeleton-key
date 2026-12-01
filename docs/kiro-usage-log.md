@@ -338,3 +338,8 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - Re-ran core-P1, core-P3, core-P4 (and the rest of `schema.property` / `migrations.property`) with `FC_NUM_RUNS=1000` against the `Vault` arbitrary that now generates `newsCountry` and `newsSuggestionDisabled`. All 39 tests in the four schema/migration files pass. No counterexamples, no code changes.
 - Surprise: at 1000 runs the default 5 s Vitest timeout fails the heavier schema properties (core-P6, core-P7 and others). This is a time limit, not a property failure. Passing `--testTimeout=300000` fixes it; CI-strength runs of these files need that flag.
 - Added unit tests in `test/schema.test.ts`: a vault without the new fields parses and serialises without adding them and is byte-stable; valid fields round-trip; bad `newsCountry` (`gb`, `GBR`, `G`, empty, `G1`) is rejected with `INVALID_SCHEMA` at `/settings/newsCountry`.
+
+## news-feed 14.5: Glovebox needs no change (Requirement 10.10)
+- `apps/glovebox` does not exist yet (spec 5 creates it), so there is no Glovebox typecheck or test suite to run. `ls apps` shows only `openimmi`.
+- Check: `git log --stat --oneline 9358d77..HEAD -- apps/glovebox templates` prints nothing across the 41 commits since 9358d77, and `git status --short -- apps/glovebox` is empty. No file under `apps/glovebox` changed in this spec.
+- Kit changes are generic and config-driven (`config.news === null` renders no news UI), so a future Glovebox with `news: null` needs no change. Re-run its typecheck and tests when spec 5 adds it.
