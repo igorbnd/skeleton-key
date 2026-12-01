@@ -22,7 +22,8 @@ function decodeEntities(s: string): string {
 }
 
 function stripTags(s: string): string {
-  return s.replace(/<[^>]*>/g, ' ');
+  // Drop script/style elements together with their text, then every remaining tag.
+  return s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<[^>]*>/g, ' ');
 }
 
 /**
