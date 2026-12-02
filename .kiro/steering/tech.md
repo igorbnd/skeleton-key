@@ -38,6 +38,9 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - CSP exception: one pinned `style-src-elem 'sha256-…'` hash for the react-remove-scroll stylesheet. `scripts/check-style-hash.ts` fails when the installed stylesheet changes. The hash assumes a 0 scrollbar gap. Each app's `_headers` carries it; `apps/openimmi/scripts/write-headers.ts` generates `public/_headers` from the harness `buildCsp()` and `STYLE_HASH`.
 - App theming: `config.theme` stays `{}` and the colours live in `apps/<name>/src/theme.css`. The kit's `applyTheme` writes inline root styles that beat the CSS dark-mode overrides.
 - Assets-only Workers must not declare an `ASSETS` binding without `main` (wrangler rejects it). `apps/openimmi` has `main`, `ASSETS`, KV `NEWS` and the cron; Glovebox stays assets-only.
+- Visual refresh dependencies (both self-hosted, no network calls, checked in the usage log): `@fontsource-variable/source-serif-4` (OFL-1.1, display font, weight axis, latin/cyrillic subsets) and `country-flag-icons` (MIT, `react/3x2` flags via `flagsForCountries`). Both are listed in `THIRD_PARTY_LICENSES.md`. No other new dependency.
+- UI refresh property tests are `ui-P60` to `ui-P66` (kit numbering; separate from `app-P60` to `app-P64`): P60 contrast symmetric and bounded, P61 contrast matrix, P62 failing override reported, P63 `FlagIcon` never throws, P64 `FlagIcon` no network, P65 `flagsForCountries` pure projection, P66 Ukrainian headings in the display font.
+- Visual checks: evidence goes in `docs/visual-check/` (`welcome-vs-reference.md`, `issues.md`, screenshots) from the Chrome DevTools MCP at 1280 and 390 px, light and dark, `en` and `uk`. The human runs the dev server; never start it in the agent shell.
 - Optional `DateKind` fields: `followUp { label, afterMonths }` and `officialStaleNote` (message key).
 
 ## News conventions
