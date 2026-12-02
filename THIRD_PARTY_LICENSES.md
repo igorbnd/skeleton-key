@@ -9,6 +9,7 @@ Runtime assets shipped with the apps. All are self-hosted and make no network re
 
 ## Icons
 
+- **country-flag-icons**, version 1.6.20. Licence: MIT. Flags are rendered as inline SVG from the `country-flag-icons/react/3x2` components, imported by named subpath only. No network access. https://gitlab.com/catamphetamine/country-flag-icons
 - **Lucide**, via `lucide-react` 1.84.0. Licence: ISC. Rendered as inline SVG from tree-shaken components. https://lucide.dev
 
 ## Other runtime dependencies

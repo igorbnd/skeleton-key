@@ -37,6 +37,7 @@
     "@radix-ui/react-toggle-group": "1.2.1",
     "@radix-ui/react-tooltip": "1.4.1",
     "@radix-ui/react-visually-hidden": "1.2.13",
+    "country-flag-icons": "1.6.20",
     "fast-check": "^4.11.0",
     "libheif-js": "1.23.5",
     "lucide-react": "1.84.0",
