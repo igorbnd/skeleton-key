@@ -28,12 +28,12 @@ export interface StatusTokenPair {
 
 /** Copied literally from tokens.css and tokens.dark.css. Update both together. */
 export const STATUS_TOKEN_PAIRS: readonly StatusTokenPair[] = [
-  { scheme: 'light', status: 'overdue', fg: '#b42318', bg: '#fdeceb' },
-  { scheme: 'light', status: 'due-soon', fg: '#8a5300', bg: '#fff3dc' },
-  { scheme: 'light', status: 'upcoming', fg: '#1d5fa8', bg: '#e8f1fc' },
-  { scheme: 'light', status: 'done', fg: '#2f6b3c', bg: '#e9f5ec' },
-  { scheme: 'dark', status: 'overdue', fg: '#ff8a80', bg: '#3a1d1b' },
-  { scheme: 'dark', status: 'due-soon', fg: '#f2b24c', bg: '#33270f' },
-  { scheme: 'dark', status: 'upcoming', fg: '#7db4f0', bg: '#14263a' },
-  { scheme: 'dark', status: 'done', fg: '#8fcb9b', bg: '#15291a' },
+  { scheme: 'light', status: 'overdue', fg: '#a53f2a', bg: '#f8e6e0' },
+  { scheme: 'light', status: 'due-soon', fg: '#8f5614', bg: '#f8ecd9' },
+  { scheme: 'light', status: 'upcoming', fg: '#0e5a57', bg: '#e4efed' },
+  { scheme: 'light', status: 'done', fg: '#1f6e41', bg: '#e2f2e7' },
+  { scheme: 'dark', status: 'overdue', fg: '#f09a85', bg: '#3a1f19' },
+  { scheme: 'dark', status: 'due-soon', fg: '#e8b25f', bg: '#35260f' },
+  { scheme: 'dark', status: 'upcoming', fg: '#5fc2bb', bg: '#1b2f2d' },
+  { scheme: 'dark', status: 'done', fg: '#7fcf98', bg: '#17291d' },
 ];

@@ -1,24 +1,33 @@
 /* Design tokens, dark scheme: system preference, unless the user chose light. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --sk-color-bg: #12171d;
-    --sk-color-surface: #1a2129;
-    --sk-color-text: #e8ecf0;
-    --sk-color-text-muted: #a8b3bf;
-    --sk-color-border: #2e3844;
+    --sk-color-bg: #171512;
+    --sk-color-bg-deep: #100f0d;
+    --sk-color-surface: #201d19;
+    --sk-color-surface-2: #27231e;
+    --sk-color-text: #f1ece2;
+    --sk-color-text-secondary: #d6d0c4;
+    --sk-color-text-muted: #a8a193;
+    --sk-color-border: #3a352d;
+    --sk-color-border-strong: #7d766a;
     --sk-scrim: rgb(0 0 0 / 60%);
-    --sk-color-accent: #6cc4d6;
-    --sk-color-accent-contrast: #0b1115;
-    --sk-color-focus: #6cc4d6;
+    --sk-color-accent: #5fc2bb;
+    --sk-color-accent-hover: #80d3cc;
+    --sk-color-accent-soft: #1b2f2d;
+    --sk-color-accent-faint: #172321;
+    --sk-color-accent-contrast: #0b1b1a;
+    --sk-color-focus: #5fc2bb;
+    --sk-color-nav-active-bg: #ece6da;
+    --sk-color-nav-active-fg: #171512;
 
-    --sk-color-status-overdue-fg: #ff8a80;
-    --sk-color-status-overdue-bg: #3a1d1b;
-    --sk-color-status-due-soon-fg: #f2b24c;
-    --sk-color-status-due-soon-bg: #33270f;
-    --sk-color-status-upcoming-fg: #7db4f0;
-    --sk-color-status-upcoming-bg: #14263a;
-    --sk-color-status-done-fg: #8fcb9b;
-    --sk-color-status-done-bg: #15291a;
+    --sk-color-status-overdue-fg: #f09a85;
+    --sk-color-status-overdue-bg: #3a1f19;
+    --sk-color-status-due-soon-fg: #e8b25f;
+    --sk-color-status-due-soon-bg: #35260f;
+    --sk-color-status-upcoming-fg: #5fc2bb;
+    --sk-color-status-upcoming-bg: #1b2f2d;
+    --sk-color-status-done-fg: #7fcf98;
+    --sk-color-status-done-bg: #17291d;
 
     --sk-color-member-amber: #e0a63c;
     --sk-color-member-teal: #4fc3c3;
@@ -29,6 +38,8 @@
     --sk-color-member-slate: #98a4b3;
 
     --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
+    --sk-shadow-low: 0 1px 1px rgb(0 0 0 / 30%), 0 2px 6px rgb(0 0 0 / 35%);
+    --sk-shadow-soft: 0 12px 32px rgb(0 0 0 / 45%);
 
     color-scheme: dark;
   }
@@ -36,24 +47,33 @@
 
 /* Explicit choice from Settings. */
 :root[data-theme='dark'] {
-  --sk-color-bg: #12171d;
-  --sk-color-surface: #1a2129;
-  --sk-color-text: #e8ecf0;
-  --sk-color-text-muted: #a8b3bf;
-  --sk-color-border: #2e3844;
+  --sk-color-bg: #171512;
+  --sk-color-bg-deep: #100f0d;
+  --sk-color-surface: #201d19;
+  --sk-color-surface-2: #27231e;
+  --sk-color-text: #f1ece2;
+  --sk-color-text-secondary: #d6d0c4;
+  --sk-color-text-muted: #a8a193;
+  --sk-color-border: #3a352d;
+  --sk-color-border-strong: #7d766a;
   --sk-scrim: rgb(0 0 0 / 60%);
-  --sk-color-accent: #6cc4d6;
-  --sk-color-accent-contrast: #0b1115;
-  --sk-color-focus: #6cc4d6;
+  --sk-color-accent: #5fc2bb;
+  --sk-color-accent-hover: #80d3cc;
+  --sk-color-accent-soft: #1b2f2d;
+  --sk-color-accent-faint: #172321;
+  --sk-color-accent-contrast: #0b1b1a;
+  --sk-color-focus: #5fc2bb;
+  --sk-color-nav-active-bg: #ece6da;
+  --sk-color-nav-active-fg: #171512;
 
-  --sk-color-status-overdue-fg: #ff8a80;
-  --sk-color-status-overdue-bg: #3a1d1b;
-  --sk-color-status-due-soon-fg: #f2b24c;
-  --sk-color-status-due-soon-bg: #33270f;
-  --sk-color-status-upcoming-fg: #7db4f0;
-  --sk-color-status-upcoming-bg: #14263a;
-  --sk-color-status-done-fg: #8fcb9b;
-  --sk-color-status-done-bg: #15291a;
+  --sk-color-status-overdue-fg: #f09a85;
+  --sk-color-status-overdue-bg: #3a1f19;
+  --sk-color-status-due-soon-fg: #e8b25f;
+  --sk-color-status-due-soon-bg: #35260f;
+  --sk-color-status-upcoming-fg: #5fc2bb;
+  --sk-color-status-upcoming-bg: #1b2f2d;
+  --sk-color-status-done-fg: #7fcf98;
+  --sk-color-status-done-bg: #17291d;
 
   --sk-color-member-amber: #e0a63c;
   --sk-color-member-teal: #4fc3c3;
@@ -64,6 +84,8 @@
   --sk-color-member-slate: #98a4b3;
 
   --sk-elevation-2: 0 8px 24px rgb(0 0 0 / 50%);
+  --sk-shadow-low: 0 1px 1px rgb(0 0 0 / 30%), 0 2px 6px rgb(0 0 0 / 35%);
+  --sk-shadow-soft: 0 12px 32px rgb(0 0 0 / 45%);
 
   color-scheme: dark;
 }
