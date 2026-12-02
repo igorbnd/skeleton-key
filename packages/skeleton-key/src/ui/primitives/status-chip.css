@@ -2,14 +2,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sk-space-1);
+  max-width: 100%;
   padding: 2px var(--sk-space-3);
-  border: 1px solid var(--chip-fg);
-  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--chip-fg) 35%, transparent);
+  border-radius: var(--sk-radius-pill);
   background: var(--chip-bg);
   color: var(--chip-fg);
   font-size: 0.9rem;
   font-weight: 600;
-  white-space: nowrap;
 }
 .sk-chip-count {
   font-variant-numeric: tabular-nums;
