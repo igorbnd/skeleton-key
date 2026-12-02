@@ -429,3 +429,7 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - **Feature:** spec task execution.
 - **Output:** `apps/glovebox/src/theme.css` (cool slate page, rust-orange accent #b3430b light / #ff9a5c dark; light, system-dark and `data-theme` blocks, tokens only). The glovebox entries are enabled in the `ui-P61` matrix through `appThemeMatrix` in `ui.contrast.property.test.ts`; all pairs pass.
 - **Deviation:** `apps/glovebox` does not exist as a workspace package yet (spec 5 builds it). Only the theme file was created, as the design's deviations table allows. The theme defines every matrix token itself, so the test passes empty kit base values.
+
+## ui-visual-refresh task 10 checkpoint
+- Foundation guard failed: kit test `ui.contrast.property.test.ts` named the apps `openimmi` and `glovebox`. Moved the app matrix checks into `apps/openimmi/src/theme.property.test.ts` (new `app-P64` matrix test via the kit's `matrixFromTokens`). Glovebox already had its own matrix test. Removed the now-unused `test/support/theme-css.ts`. No property weakened.
+- PBT findings: none. Full suite (978 tests), lint and typecheck pass.

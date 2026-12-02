@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { STATUS_TOKEN_PAIRS, contrastRatio } from '@skeleton-key/kit/ui';
+import { STATUS_TOKEN_PAIRS, contrastRatio, matrixFromTokens } from '@skeleton-key/kit/ui';
 
 // Property 64 (app-P64). Validates: Requirements 9.4, 9.5.
 // Does not import config.ts: the app's own pairs are parsed from theme.css.
@@ -65,7 +65,21 @@ const statusPairs: NamedPair[] = STATUS_TOKEN_PAIRS.map((p) => ({
   bg: p.bg,
 }));
 
+const matrixEntries = (['light', 'dark'] as const).flatMap((scheme) =>
+  matrixFromTokens('openimmi', scheme, blockFor(`:root[data-theme='${scheme}']`)),
+);
 describe('theme.css', () => {
+  it('app-P64 theme: every contrast matrix pair meets its required ratio', () => {
+    expect(new Set(matrixEntries.map((e) => e.scheme))).toEqual(new Set(['light', 'dark']));
+    fc.assert(
+      fc.property(fc.constantFrom(...matrixEntries), (e) => {
+        const ratio = contrastRatio(e.fg, e.bg);
+        expect(ratio >= e.minRatio, `${e.scheme} ${e.name}: ${ratio.toFixed(2)}:1 (< ${e.minRatio})`).toBe(true);
+      }),
+      { numRuns },
+    );
+  });
+
   it('app-P64 theme: AA contrast', () => {
     fc.assert(
       fc.property(fc.constantFrom(...statusPairs, ...themeStatusPairs, ...appOwnPairs), (pair) => {

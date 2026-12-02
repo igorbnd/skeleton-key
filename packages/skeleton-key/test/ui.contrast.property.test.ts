@@ -2,7 +2,6 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { CONTRAST_MATRIX, STATUS_TOKEN_PAIRS, checkContrastMatrix, contrastRatio, type ContrastEntry } from '../src/ui/theme/contrast';
 import { numRuns } from './arbitraries';
-import { appThemeMatrix } from './support/theme-css';
 
 describe('ui-P54 contrast: every status token pair meets AA in both schemes', () => {
   it('table covers 4 statuses in both schemes', () => {
@@ -46,21 +45,11 @@ describe('ui-P60 contrast: ratio is symmetric and bounded', () => {
 });
 
 describe('ui-P61 contrast: every matrix pair meets its required ratio', () => {
-  // Kit theme plus the app themes enabled so far (openimmi joins in task 7.1).
-  // Glovebox defines every matrix token itself, so it needs no kit base values.
-  const glovebox = appThemeMatrix('glovebox', new URL('../../../apps/glovebox/src/theme.css', import.meta.url), {
-    light: {},
-    dark: {},
-  });
-  const openimmi = appThemeMatrix('openimmi', new URL('../../../apps/openimmi/src/theme.css', import.meta.url), {
-    light: {},
-    dark: {},
-  });
-  const enabled = [...CONTRAST_MATRIX.filter((e) => e.theme === 'kit'), ...openimmi, ...glovebox];
-  it('covers the kit and openimmi themes in both schemes', () => {
-    for (const theme of ['kit', 'openimmi']) {
-      expect(new Set(enabled.filter((e) => e.theme === theme).map((e) => e.scheme))).toEqual(new Set(['light', 'dark']));
-    }
+  // Kit theme only. App theme matrices are checked in each app's theme.property.test.ts,
+  // because the kit tests must stay free of app names.
+  const enabled = CONTRAST_MATRIX.filter((e) => e.theme === 'kit');
+  it('covers the kit theme in both schemes', () => {
+    expect(new Set(enabled.map((e) => e.scheme))).toEqual(new Set(['light', 'dark']));
   });
   it('ui-P61 contrast: contrastRatio(fg, bg) >= minRatio for every pair', () => {
     // Feature: ui-visual-refresh, Property 2: Every token pair in the contrast matrix meets its required ratio
