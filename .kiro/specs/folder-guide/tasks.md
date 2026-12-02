@@ -42,7 +42,7 @@ Header notes:
     - _Properties: P2, P3 (record half)_
 
 - [ ] 2. The Guide screen and shell wiring
-  - [ ] 2.1 Render the Guide
+  - [x] 2.1 Render the Guide
     - Create `guide.tsx`, `toc.tsx` (activation scrolls with `scrollIntoView()` and focuses the `h2` with `tabIndex={-1}`, leaves the hash at `#/guide`, `href` is the route hash), `repository-link.tsx` (renders nothing when `repositoryLink(config)` is null), and `guide.css` (tokens only, `scroll-margin-top`, sticky TOC on wide screens, normal block on narrow). `Guide({ config, backTo })` renders back link, intro, TOC, ten sections, empty-state sentences, the inline `ui.guide.example.unavailable` notice, and the closing link to `#/privacy`. Notes use an icon and a visible word. No `dangerouslySetInnerHTML`
     - Tests in `test/ui.guide.test.tsx` (jsdom, run from the repo root): `ui-P71 guide: renders for any valid config` and `ui-P69 guide: anchors unique and TOC targets exist` (DOM half; click leaves `window.location.hash` at `#/guide` and moves focus), `ui-P70 guide: no hard-coded app names or data folders` (random `dataDir` and `id`; en and uk), no fetch (the fetch guard), plural rendering in uk, and `ui-P74 guide: repository link renders only when set` (set and unset). `numRuns` capped at 50
     - _Requirements: 1.7, 4.1, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 4.10, 4.11, 7.4, 7.6, 10.6, 10.7, 10.8, 11.1, 11.5, 11.7, 12.2, 12.3, 12.4_
