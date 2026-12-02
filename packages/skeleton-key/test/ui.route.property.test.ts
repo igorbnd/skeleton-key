@@ -13,6 +13,7 @@ const KNOWN_PATHS = [
   '/settings',
   '/privacy',
   '/guide',
+  '/news',
   '/timeline',
   '/library',
 ];
@@ -51,6 +52,7 @@ const route: fc.Arbitrary<Route> = fc.oneof(
     { screen: 'settings' },
     { screen: 'privacy' },
     { screen: 'guide' },
+    { screen: 'news' },
     { screen: 'not-found' },
     { screen: 'timeline' },
     { screen: 'library' },
@@ -118,6 +120,14 @@ describe('ui-P56 route: hash codec round-trips and is total', () => {
       expect(parseHash(h)).toEqual({ screen: 'welcome' });
     }
   });
+  // Feature: news-page, Property 1: route codec round-trips, including news
+  it('news route parses from #/news and #/news?x=1; unknown screens stay not-found', () => {
+    expect(parseHash('#/news')).toEqual({ screen: 'news' });
+    expect(parseHash('#/news?x=1')).toEqual({ screen: 'news' });
+    expect(serializeHash({ screen: 'news' })).toBe('#/news');
+    expect(parseHash('#/newsx')).toEqual({ screen: 'not-found' });
+  });
+
   // Feature: folder-guide, Property 1: route codec round-trips, including guide
   it('guide route parses from #/guide and #/guide?x=1; unknown screens stay not-found', () => {
     expect(parseHash('#/guide')).toEqual({ screen: 'guide' });

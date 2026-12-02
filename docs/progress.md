@@ -283,3 +283,6 @@
 - 9.1 partly done: dev server was running. Checked the guide (1280 dark en, 390 light en), welcome block and privacy link at 390, no horizontal scroll. Fixed the sticky TOC height. Screenshots cannot be saved (MCP roots exclude this repo); uk, light 1280, session nav and keyboard walk not covered. Details in `docs/visual-check/folder-guide/folder-guide.md`. A human should finish those.
 - 10.1 done: privacy-auditor checklist applied by hand to the spec diff, no violations (usage log).
 - 11.1 and 11.2 done: `FC_NUM_RUNS=1000 pnpm test` 177 files / 1098 tests pass; lint, typecheck, build, style-hash pass; `_headers` unchanged. Steering (`tech.md`, `structure.md`) and usage log updated. **folder-guide complete.** Human: confirm `repositoryUrl`, finish the visual check items listed in `docs/visual-check/folder-guide/folder-guide.md`, fill manual checklist 1.3, 3, 8 (not gating), then `git push`.
+
+## news-page 1.1
+- 1.1 done: `#/news` route in route.ts, Shell heading key, ui-P56 extended. Spec gained Requirement 13 and task 10 (Glovebox colours); later tasks renumbered.

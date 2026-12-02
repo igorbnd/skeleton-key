@@ -30,6 +30,7 @@ export type Route =
   | { screen: 'settings' }
   | { screen: 'privacy' }
   | { screen: 'guide' }
+  | { screen: 'news' }
   | { screen: 'not-found' };
 
 const STATUSES: readonly Status[] = ['overdue', 'due-soon', 'upcoming', 'done'];
@@ -123,6 +124,8 @@ export function parseHash(hash: string): Route {
       return { screen: 'privacy' };
     case '/guide':
       return { screen: 'guide' };
+    case '/news':
+      return { screen: 'news' };
     case '/timeline': {
       const filter = timelineFilter(q);
       return filter ? { screen: 'timeline', filter } : { screen: 'timeline' };
