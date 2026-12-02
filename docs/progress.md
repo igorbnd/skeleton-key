@@ -289,3 +289,6 @@
 
 ## news-page 2.1
 - 2.1 done: maxItems optional, hideHeading prop; news tests green.
+
+## news-page 2.2
+- 2.2 done: NewsScreen, newsBackTarget, news-screen CSS, keys ui.nav.news and ui.news.back.* (en, uk).

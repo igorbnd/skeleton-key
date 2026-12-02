@@ -28,7 +28,7 @@ Header notes:
     - In `screens/news/news-panel.tsx` make `maxItems` optional (`shown = maxItems === undefined ? items : capItems(items, maxItems)`), add `hideHeading` (no `h2`; section gets `aria-label={t('ui.news.title')}` instead of `aria-labelledby`), and call `useNewsCountry(config, …)` unchanged for now. Keep `capItems` exported. Existing callers still pass a number, so nothing else changes
     - No new test here: the panel's new props are exercised through the News screen in task 3.1. Run the existing news tests to confirm no change
     - _Requirements: 3.2, 3.3, 3.11_
-  - [ ] 2.2 Add the News screen, back target and keys
+  - [x] 2.2 Add the News screen, back target and keys
     - Create `screens/news/news-link-model.ts` with `newsBackTarget(isOpen)` only for now (the link model comes in task 6), and `screens/news/news-screen.tsx` (`NewsScreen({ config, backTo })`: `p.sk-news-back` with `ArrowLeft`, the back link using `ui.news.back.dashboard` or `ui.news.back.welcome`, then `<NewsPanel config hideHeading />` with no cap). Add `.sk-news-back` styling to `news-panel.css` (tokens only). Add keys `ui.news.back.dashboard`, `ui.news.back.welcome` and `ui.nav.news` in en and draft uk
     - Test here: `newsBackTarget(true)` gives the dashboard route and `newsBackTarget(false)` the welcome route (`test/ui.news-link-model.property.test.ts`, example cases). The screen itself needs the Shell, so its jsdom tests are written in task 3.1
     - _Requirements: 3.1, 3.12, 9.1_

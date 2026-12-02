@@ -80,3 +80,11 @@
 .sk-news-summary {
   margin: var(--sk-space-2) 0 0;
 }
+.sk-news-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-4);
+}
+.sk-news-back {
+  margin: 0;
+}
