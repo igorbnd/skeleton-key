@@ -64,7 +64,7 @@ describe('ui-P61 contrast: every matrix pair meets its required ratio', () => {
 });
 
 describe('ui-P62 contrast: a failing override is reported by theme, scheme and pair', () => {
-  const themeId = fc.constantFrom('kit', 'openimmi', 'glovebox');
+  const themeId = fc.constantFrom('kit', 'app-a', 'app-b');
   const scheme = fc.constantFrom('light' as const, 'dark' as const);
   const pairName = fc.constantFrom(...CONTRAST_MATRIX.map((e) => e.name));
   const minRatio = fc.constantFrom(3 as const, 4.5 as const);
