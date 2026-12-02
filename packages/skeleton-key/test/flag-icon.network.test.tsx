@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FlagIcon, FlagProvider } from '../src/ui/primitives/flag-icon-view';
 
@@ -13,7 +13,7 @@ afterEach(() => {
 
 describe('ui-P64 flag-icon: FlagIcon performs no network access', () => {
   // Feature: ui-visual-refresh, Property 5: Flag_Icon performs no network access
-  it('ui-P64 flag-icon: rendering configured, unknown, empty and long codes triggers no fetch, XHR or image source', () => {
+  it('ui-P64 flag-icon: rendering configured, unknown, empty and long codes triggers no fetch, XHR or image source', async () => {
     // **Validates: Requirements 7.4, 14.4**
     const fetchSpy = vi.fn();
     const xhrSpy = vi.fn();
@@ -42,6 +42,10 @@ describe('ui-P64 flag-icon: FlagIcon performs no network access', () => {
           <FlagIcon code={code} />
         </FlagProvider>,
       );
+      // Let the provider's loading effect settle before inspecting the DOM.
+      await act(async () => {
+        await Promise.resolve();
+      });
       for (const el of Array.from(container.querySelectorAll('*'))) {
         for (const attr of ['src', 'href', 'xlink:href']) {
           expect(el.getAttribute(attr) ?? '').toBe('');
@@ -53,5 +57,39 @@ describe('ui-P64 flag-icon: FlagIcon performs no network access', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(xhrSpy).not.toHaveBeenCalled();
     expect(imageTags).toEqual([]);
+  });
+});
+
+describe('flag-icon: FLAG_LOAD_FAILED text fallback', () => {
+  it('renders the country name as text and reports only the code when the flag import rejects', async () => {
+    // **Validates: Requirements 7.5**
+    vi.resetModules();
+    vi.doMock('country-flag-icons/react/3x2', () => {
+      throw new Error('load failed');
+    });
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const view = await import('../src/ui/primitives/flag-icon-view');
+      const { container, getByText } = render(
+        <view.FlagProvider codes={['GB']}>
+          <view.FlagIcon code="GB" />
+          <span>United Kingdom</span>
+        </view.FlagProvider>,
+      );
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      expect(getByText('United Kingdom')).toBeTruthy();
+      expect(container.querySelector('[data-flag]')?.getAttribute('data-flag')).toBe('fallback');
+      expect(errorSpy).toHaveBeenCalledTimes(1);
+      expect(errorSpy).toHaveBeenCalledWith('FLAG_LOAD_FAILED');
+      expect(warnSpy).not.toHaveBeenCalled();
+      expect(logSpy).not.toHaveBeenCalled();
+    } finally {
+      vi.doUnmock('country-flag-icons/react/3x2');
+      vi.resetModules();
+    }
   });
 });

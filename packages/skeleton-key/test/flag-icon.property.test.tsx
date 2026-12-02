@@ -1,4 +1,4 @@
-import { cleanup, render, waitFor } from '@testing-library/react';
+import { act, cleanup, render, waitFor } from '@testing-library/react';
 import fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import { FlagIcon, FlagProvider } from '../src/ui/primitives/flag-icon-view';
@@ -33,14 +33,15 @@ const arbCode = fc.oneof(
 
 describe('ui-P63 flag-icon: FlagIcon never throws and returns a flag or the fallback', () => {
   // Feature: ui-visual-refresh, Property 4: Flag_Icon never throws and always returns a flag or the fallback
-  it('ui-P63 flag-icon: any string renders exactly one flag or fallback, hidden from assistive tech', () => {
+  it('ui-P63 flag-icon: any string renders exactly one flag or fallback, hidden from assistive tech', async () => {
     // **Validates: Requirements 7.1, 7.2, 7.3, 14.4, 14.5**
-    fc.assert(
-      fc.property(arbCode, (code) => {
+    await fc.assert(
+      fc.asyncProperty(arbCode, async (code) => {
         const root = renderCode(code);
-        const key = code.trim().toUpperCase();
-        void key;
-        // Flags load asynchronously, so a configured code may still show the fallback here.
+        // Let the provider's loading effect settle; the result is a flag or the fallback.
+        await act(async () => {
+          await Promise.resolve();
+        });
         expectOneOf(root, null);
         cleanup();
       }),

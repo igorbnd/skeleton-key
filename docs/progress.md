@@ -232,3 +232,4 @@
 - Deferred: eyebrow before the Welcome heading (needs shell markup), one unnamed small touch target, form-field id/name hint (6 fields), session-state screens not swept, 500 kB chunk warning.
 - Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter` (run its planning pass first). `apps/glovebox` has only `src/theme.css` and its parity test so far.
 - glovebox-app-and-starter 2.1 done: flags load lazily (OpenImmi main chunk 888.20 to 652.16 kB). Next: 2.2, 2.3.
+- glovebox-app-and-starter 2.3 done: ui-P63/ui-P64 settle the provider with `await act`; new FLAG_LOAD_FAILED fallback test (country name as text, only the code logged). Next: wave 1 remainder, then checkpoint 3.
