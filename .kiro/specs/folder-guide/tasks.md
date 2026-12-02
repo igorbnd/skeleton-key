@@ -72,7 +72,7 @@ Header notes:
   - [x] 5.2 Document the field and the override
     - Add `repositoryUrl` (optional, `INVALID_CONFIG`) to the AppConfig reference in `docs/foundation.md`, and one sentence that an app can override `ui.guide.example.*` through its locale file. Run the foundation-doc tests
     - _Requirements: 10.10, 13.3_
-  - [ ] 5.3 Wording and product-name guards
+  - [x] 5.3 Wording and product-name guards
     - Extend `test/ui.guide-i18n.test.ts`: `ui-P68 guide-i18n: keys, slots and plurals complete in en and uk` (every `referencedKeys()` key in both languages, plural groups complete, every `{slot}` declared and used, `ui.guide.example.*` and `ui.guide.fields.*` present); the four product names appear only in `ui.guide.cloud.*` and in no kit source file; `ui.guide.cloud.*` and `ui.guide.source.*` contain none of the banned promise words in either language, and `ui.guide.source.*` contains none of "contribut", "welcome", "fork", "pull request", "issue" (en) or "долуч", "запрошу", "внесок" (uk); `findBoundaryViolation` over every `ui.guide.*` and `ui.welcome.start.*` string in en and uk; kit `src` contains no `github.com` literal and no repository URL
     - Confirm `foundation.test.ts` still passes with the new sources and locale text
     - _Requirements: 8.9, 8.10, 8.11, 8.12, 8.13, 9.4, 10.1, 10.9, 11.2, 11.3_
