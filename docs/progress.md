@@ -281,3 +281,4 @@
 - 7.1 done: Ukrainian guide copy reviewed and aligned with existing uk labels (glossary in the usage log); ui-P68, boundary check and i18n completeness pass.
 - 8.1 done: `docs/testing/storage-manual.md` section 8 added (unfilled) and a line under section 3 for claim C31. Filling sections 1.3, 3 and 8 is a human task that does not gate shipping.
 - 9.1 partly done: dev server was running. Checked the guide (1280 dark en, 390 light en), welcome block and privacy link at 390, no horizontal scroll. Fixed the sticky TOC height. Screenshots cannot be saved (MCP roots exclude this repo); uk, light 1280, session nav and keyboard walk not covered. Details in `docs/visual-check/folder-guide/folder-guide.md`. A human should finish those.
+- 10.1 done: privacy-auditor checklist applied by hand to the spec diff, no violations (usage log).

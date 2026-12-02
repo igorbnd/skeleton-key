@@ -591,3 +591,11 @@ Every `ui.guide.*` English string was read against ledger rows C1 to C37 (design
 Welcome start block: C1, C2, C7, C9, within ledger.
 ## 2026-12-03: folder-guide 7.1 Ukrainian guide copy
 Reviewed every uk string under `ui.guide.*`, `ui.nav.guide`, `ui.welcome.start.*` and `ui.privacy.guideLink`. Glossary used: тека (folder), файл даних (data file), сховище (vault), відсутній (Missing), непереглянутий (Unreviewed), «Перезавантажити з диска» and «Зберегти мою версію як копію» (match `ui.session.conflict.*`), «Додати документи» (matches `ui.add.button`), «Головна» (matches `ui.nav.dashboard`). Rewrote the back links, the moves text ("відсутній", not "зниклий"), the conflict labels, the add-documents sentence and the vault.json key-order sentence. Plural groups (one, few, many, other) for the file limit and backup count are complete. A native-speaker read is still advisable.
+## 2026-12-03: folder-guide 10.1 privacy audit of the spec diff
+Applied `.kiro/agents/privacy-auditor.json` by hand to `git diff 0254ba3..HEAD` (35 files; the agent was not invocable from this session). Result: no violations.
+- Network: no `fetch`, XHR, WebSocket or beacon in the new code. The Guide is static; its tests stub `fetch` and assert it is never called. The repository link is a plain anchor (`rel="noopener noreferrer"`, no `target`); following it is a navigation, not a `connect-src` request.
+- Dependencies and CSP: no `package.json`, `pnpm-lock.yaml` or `_headers` change. Icons come from the installed `lucide-react`.
+- Logging and storage: no `console`, no IndexedDB or other storage, no blob URLs, no `dangerouslySetInnerHTML`. Errors stay codes (`EXAMPLE_INVALID`, `INVALID_CONFIG` at `/repositoryUrl`).
+- Files: no delete or overwrite API; the only storage change exports `MAX_BACKUPS` (value 10).
+- Only `target="_blank"` is on the config-supplied folder-template link, with `noopener noreferrer`, the same pattern as the Library's create-folders dialog.
+- Kit source holds no repository URL (a test scans `src` for `github.com`); the URL lives in the two app configs.

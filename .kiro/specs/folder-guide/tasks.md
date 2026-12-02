@@ -100,7 +100,7 @@ Header notes:
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
 - [ ] 10. Privacy audit
-  - [ ] 10.1 Run privacy-auditor on the diff
+  - [x] 10.1 Run privacy-auditor on the diff
     - Run the `privacy-auditor` agent on the spec's diff (`git diff` of the files this spec touched). Check: no request from the Guide, no new dependency, CSP unchanged, no logging, the Repository_Link is a plain anchor with `rel="noopener noreferrer"` and no `target`, IndexedDB untouched. Fix any violation and record the result in the usage log
     - _Requirements: 10.8, 11.5, 11.6, 11.7_
 
