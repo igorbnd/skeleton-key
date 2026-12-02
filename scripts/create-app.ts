@@ -21,6 +21,8 @@ export type CreateAppDeps = {
 
 export const NAME_PATTERN = /^[a-z][a-z0-9-]{1,30}$/;
 const SKIP_DIRS = new Set(['node_modules', 'dist']);
+// The template's own tests hold placeholder tokens as identifiers, so a substituted copy would not parse.
+const TEST_FILE = /\.test\.tsx?$/;
 const TEXT_EXT = /\.(json|jsonc|ts|tsx|css|html|md|svg|txt)$|^_headers$/;
 
 export function titleCase(name: string): string {
@@ -62,6 +64,7 @@ function copyTree(src: string, dest: string, rel: string, name: string, deps: Cr
       copyTree(join(src, e.name), join(dest, e.name), rel === '' ? e.name : `${rel}/${e.name}`, name, deps);
       continue;
     }
+    if (TEST_FILE.test(e.name)) continue;
     const data = deps.readFile(join(src, e.name));
     const fileRel = rel === '' ? e.name : `${rel}/${e.name}`;
     const out = TEXT_EXT.test(e.name) ? Buffer.from(substitute(fileRel, data.toString('utf8'), name), 'utf8') : data;
