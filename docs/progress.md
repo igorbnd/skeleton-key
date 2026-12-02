@@ -275,3 +275,4 @@
 - 3.1 done: `welcome/where-to-start.tsx` after the hero, before the cards (callout card with a plain list and a guide link), CSS in `welcome.css`; `ui.welcome-start.test.tsx`.
 - 4.1 done: guide link paragraph in the privacy panel; test added to `ui.privacy-smoke.test.tsx`.
 - 5.1 done: `repositoryUrl: https://github.com/igorbnd/skeleton-key` set in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts` (the origin remote without `.git`, as instructed; **the human should confirm it**). Starter left unset. App config, ast-guard and create-app tests pass.
+- 5.2 done: `docs/foundation.md` notes the Guide and the `ui.guide.example.*` override (the `repositoryUrl` row landed in 1.3). Doc tests pass.

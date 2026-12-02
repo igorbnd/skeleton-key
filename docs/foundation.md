@@ -99,6 +99,8 @@ Codes are returned by `defineApp` (and `validateAppConfig`). "none" means `defin
 | `tagline` | `MessageKey` | optional | `INVALID_CONFIG` (empty, or missing from a locale) |
 | `repositoryUrl` | `string` (https URL) | optional | `INVALID_CONFIG` at `/repositoryUrl` (not https, no host, credentials, whitespace) |
 
+The kit ships a Guide screen at `#/guide` ("How your folder works"). It reads `dataDir`, `categories`, `folderTemplates` and `repositoryUrl` from the config, and an app can override its sample text (`ui.guide.example.*`) through its locale file, because app strings merge over the kit's.
+
 `validateAgainstConfig(vault, config)` checks a loaded vault against the config. It returns warnings (`UNKNOWN_CATEGORY`, `UNKNOWN_DATE_KIND`, `UNKNOWN_MEMBER_TYPE`, `CATEGORY_NOT_ALLOWED_FOR_MEMBER`) and never rejects the vault.
 
 ## Extension points

@@ -69,7 +69,7 @@ Header notes:
     - Read the remote with `git remote get-url origin` (design records `https://github.com/igorbnd/skeleton-key.git`) and check for a `repository` field in `package.json`. **Stop and ask the human to confirm the URL** (without `.git`). Note it as "the hackathon repository URL; may change when OpenImmi moves to its own repository, so it is only a config value". Confirm before editing. If it cannot be determined, ask; never invent one. Then set `repositoryUrl` in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts`. Leave `templates/starter` unset
     - Run the app config tests, `create-app` identical-tree property (`app-P66`) and the app `ast-guard` tests
     - _Requirements: 10.9_
-  - [ ] 5.2 Document the field and the override
+  - [x] 5.2 Document the field and the override
     - Add `repositoryUrl` (optional, `INVALID_CONFIG`) to the AppConfig reference in `docs/foundation.md`, and one sentence that an app can override `ui.guide.example.*` through its locale file. Run the foundation-doc tests
     - _Requirements: 10.10, 13.3_
   - [ ] 5.3 Wording and product-name guards
