@@ -24,7 +24,7 @@ describe('public API', () => {
 describe('storage and platform entry points', () => {
   it('pins the storage runtime exports', () => {
     expect(Object.keys(storage).sort()).toEqual([
-      'DEFAULT_MAX_FILES', 'FileInputAdapter', 'FsAccessAdapter', 'MemoryAdapter', 'SESSION_ERROR_CODES', 'STORAGE_ERROR_CODES', 'createEmptyVault',
+      'DEFAULT_MAX_FILES', 'FileInputAdapter', 'FsAccessAdapter', 'MAX_BACKUPS', 'MemoryAdapter', 'SESSION_ERROR_CODES', 'STORAGE_ERROR_CODES', 'createEmptyVault',
       'errorCode', 'mapDomError', 'mapLimit', 'openSession', 'storageErrorKey', 'subtleSha256', 'toHex',
     ]);
   });

@@ -39,7 +39,7 @@ Adapters and the vault session. Errors are values (`Result`), never thrown.
 - Adapters: `FsAccessAdapter` (read-write, Chromium), `FileInputAdapter` (read-only, download to save), `MemoryAdapter` (demo and tests).
 - Session: `openSession`, `createEmptyVault`, `SESSION_ERROR_CODES`.
 - Errors: `STORAGE_ERROR_CODES`, `errorCode`, `mapDomError`, `storageErrorKey`.
-- Helpers: `DEFAULT_MAX_FILES`, `mapLimit`, `subtleSha256`, `toHex`.
+- Helpers: `DEFAULT_MAX_FILES`, `MAX_BACKUPS` (10, newest backups kept), `mapLimit`, `subtleSha256`, `toHex`.
 
 ### `@skeleton-key/kit/platform`
 Browser capabilities. `storage` never imports it. The UI wires the two.
@@ -97,6 +97,7 @@ Codes are returned by `defineApp` (and `validateAppConfig`). "none" means `defin
 | `theme` | `Record<string, string>` | required | none. Keep it `{}` and put colours in `theme.css`. |
 | `demoVault` | `string` (path under `public/`) | required | none |
 | `tagline` | `MessageKey` | optional | `INVALID_CONFIG` (empty, or missing from a locale) |
+| `repositoryUrl` | `string` (https URL) | optional | `INVALID_CONFIG` at `/repositoryUrl` (not https, no host, credentials, whitespace) |
 
 `validateAgainstConfig(vault, config)` checks a loaded vault against the config. It returns warnings (`UNKNOWN_CATEGORY`, `UNKNOWN_DATE_KIND`, `UNKNOWN_MEMBER_TYPE`, `CATEGORY_NOT_ALLOWED_FOR_MEMBER`) and never rejects the vault.
 

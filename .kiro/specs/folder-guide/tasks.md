@@ -27,7 +27,7 @@ Header notes:
     - Property test in `test/config.property.test.ts`: `core-P47 config: repositoryUrl validation` over `fc.webUrl()` mapped to https, http, `javascript:`, `data:`, `ftp:`, credentials, whitespace and control characters, the empty string and `fc.string()`; assert the exact accept/reject rule, no throw, no change to other pointers, an absent field validates as before, and `defineApp` throws with the same code and pointer. Add example tests in `test/config.test.ts`
     - _Requirements: 10.2, 10.3, 10.4, 10.5_
     - _Properties: P9 (core-P47)_
-  - [ ] 1.3 Export `MAX_BACKUPS`
+  - [x] 1.3 Export `MAX_BACKUPS`
     - Change `const MAX_BACKUPS` to `export const` in `storage/direct-adapter.ts` and add `export { MAX_BACKUPS }` to `storage/index.ts`. Value stays 10. If the pinned-export test in `docs/foundation.md` tooling requires it, add the name to `docs/foundation.md`. Run the storage tests to confirm no behaviour change
     - _Requirements: 6.8, 13.3_
   - [ ] 1.4 Build the Guide model

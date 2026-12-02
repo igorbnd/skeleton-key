@@ -15,7 +15,7 @@ import type {
   WriteOutcome,
 } from './types';
 
-const MAX_BACKUPS = 10;
+export const MAX_BACKUPS = 10;
 const MAX_NAME_RETRIES = 3;
 
 const encoder = new TextEncoder();
