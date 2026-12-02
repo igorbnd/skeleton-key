@@ -237,3 +237,5 @@
 - glovebox-app-and-starter 2.3 done: ui-P63/ui-P64 settle the provider with `await act`; new FLAG_LOAD_FAILED fallback test (country name as text, only the code logged). Next: wave 1 remainder, then checkpoint 3.
 ## Spec 5 `glovebox-app-and-starter`
 - 1.3 done: root `tsx ^4.19.0` devDependency (already in the tree transitively; lockfile adds only the root specifier), scripts `create-app` and `foundation:stats`; Vitest projects cover `templates/*/{src,scripts}` (node and dom) and `scripts/**` (`apps/*` already matches glovebox); ESLint app rule now covers `apps/*/{src,worker,scripts}` and `templates/*/src`, with the one documented exception `apps/*/scripts/write-headers.ts` (kit harness CSP import). `pnpm lint` and `pnpm typecheck` clean; no leftover errors.
+
+- 3 done (checkpoint: shared tooling and kit change): `pnpm vitest run apps/openimmi scripts` plus foundation guard and flag tests (26 files, 151 tests) pass; `pnpm lint` and `pnpm typecheck` clean. No fixes needed.
