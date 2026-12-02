@@ -197,7 +197,7 @@ Conventions:
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.7_
 
 - [ ] 14. Full verification
-  - [~] 14.1 Run the full suite at CI strength
+  - [x] 14.1 Run the full suite at CI strength
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build`. Confirm `foundation.test.ts` and the ESLint import rules pass, the missing-key and boundary-phrase tests pass, and the jsdom smoke tests pass with only the deliberate assertion changes. Record any PBT findings in the usage log
     - _Requirements: 8.6, 12.1, 14.1, 14.2, 14.3, 14.6, 14.7_
 

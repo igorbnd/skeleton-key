@@ -473,3 +473,8 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
   - No storage, adapter or permission code touched, so create-only and user-gesture rules are unaffected. No new error values.
   - Foundation: no domain words in the kit (guard test passes). Flag icons render inline SVG and are keyed by country code from config, not by vault data.
 - Fixes needed: none.
+
+## 2026-12-02 ui-visual-refresh 14.1: full verification
+- Ran `FC_NUM_RUNS=1000 pnpm test` (150 files, 978 tests passed), `pnpm lint`, `pnpm typecheck`, `pnpm build`: all clean. Foundation denylist, ESLint import rules, missing-key, boundary-phrase and jsdom smoke tests pass.
+- PBT findings: none. No properties weakened, no assertions changed.
+- The build's rewrite of `apps/openimmi/public/demo-vault/_openimmi/vault.json` was reverted with git checkout.

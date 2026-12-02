@@ -220,3 +220,4 @@
 - 12.3 done: visual issues 1 to 7 fixed and re-checked (see docs/visual-check/issues.md). Next: 12.4.
 - ui-visual-refresh 12.4 done: 0 third-party requests and no CSP violation on the production build under the real `_headers` CSP (byte-unchanged); recorded in `docs/visual-check/issues.md`. Next: 13.1 privacy-auditor.
 - ui-visual-refresh 13.1 done: privacy-auditor checklist applied manually to the spec diff (agent not invocable from the sub-agent). No violations, no fixes; recorded in the usage log. Next: 14.1.
+- ui-visual-refresh 14.1 done: `FC_NUM_RUNS=1000 pnpm test` (150 files, 978 tests), `pnpm lint`, `pnpm typecheck` and `pnpm build` all pass; foundation, import-rule, missing-key, boundary-phrase and jsdom smoke tests included and green. No PBT findings. Demo vault rewrite reverted. Next: 15.1.
