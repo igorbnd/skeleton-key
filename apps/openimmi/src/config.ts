@@ -83,7 +83,7 @@ const petDateKinds: DateKindConfig[] = [
 ];
 
 export const openImmiConfig: AppConfig = defineApp({
-  id: 'openimmi', name: 'OpenImmi', dataDir: '_openimmi',
+  id: 'openimmi', name: 'OpenImmi', tagline: 'c.tagline', dataDir: '_openimmi',
   demoVault: 'demo-vault/manifest.json',
   news: { defaultCountry: 'GB', sources: 'config/news-sources.json' },
   memberTypes: [person, pet],
