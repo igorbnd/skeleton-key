@@ -84,7 +84,7 @@ Header notes:
     - _Requirements: 5.3, 8.1, 8.4, 8.6, 8.7, 8.9, 8.10, 9.2_
 
 - [ ] 7. Natural Ukrainian copy
-  - [ ] 7.1 Rewrite the Ukrainian guide strings
+  - [x] 7.1 Rewrite the Ukrainian guide strings
     - Rewrite every provisional `uk` string under `ui.guide.*`, `ui.nav.guide`, `ui.welcome.start.*` and `ui.privacy.guideLink` as natural Ukrainian (not word for word), using "тека" for folder, correct plural groups (one, few, many, other) and the same placeholders. Re-run `ui-P68`, the boundary-phrase check and `i18n.completeness`. Note any glossary terms in the usage log
     - _Requirements: 11.3, 11.4_
     - _Properties: P3_

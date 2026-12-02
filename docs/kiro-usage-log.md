@@ -589,3 +589,5 @@ Every `ui.guide.*` English string was read against ledger rows C1 to C37 (design
 | boundaries | C12, C34 | within ledger. |
 | source | C36, C37 | one licence sentence and the link. No invitation words (test-enforced). |
 Welcome start block: C1, C2, C7, C9, within ledger.
+## 2026-12-03: folder-guide 7.1 Ukrainian guide copy
+Reviewed every uk string under `ui.guide.*`, `ui.nav.guide`, `ui.welcome.start.*` and `ui.privacy.guideLink`. Glossary used: тека (folder), файл даних (data file), сховище (vault), відсутній (Missing), непереглянутий (Unreviewed), «Перезавантажити з диска» and «Зберегти мою версію як копію» (match `ui.session.conflict.*`), «Додати документи» (matches `ui.add.button`), «Головна» (matches `ui.nav.dashboard`). Rewrote the back links, the moves text ("відсутній", not "зниклий"), the conflict labels, the add-documents sentence and the vault.json key-order sentence. Plural groups (one, few, many, other) for the file limit and backup count are complete. A native-speaker read is still advisable.
