@@ -58,13 +58,14 @@ describe('Welcome', () => {
     const { container } = mountApp({ config: withTemplate });
     expect(container.textContent ?? '').not.toMatch(/\bui\.[a-z]+(\.[A-Za-z]+)+/);
   });
-  it('renders the News_Slot only when news is configured, and requests nothing (7.7, 7.8)', () => {
+  it('renders the News_Link_Card only when news is configured, and requests nothing (7.7, 7.8)', () => {
     const a = mountApp({ config: fixtureAppConfig.twoTypes });
-    expect(a.container.querySelector('[data-slot="news"]')).not.toBeNull();
+    expect(a.container.querySelector('[data-slot="news-link"]')).not.toBeNull();
+    expect(a.container.querySelector('[data-slot="news"]')).toBeNull();
     expect(a.requested).toEqual([]);
     cleanup();
     const b = mountApp({ config: fixtureAppConfig.oneTypeNoNews });
-    expect(b.container.querySelector('[data-slot="news"]')).toBeNull();
+    expect(b.container.querySelector('[data-slot="news-link"]')).toBeNull();
     expect(b.requested).toEqual([]);
   });
   it('shows a loading state until the demo opens, then leaves Welcome (7.9)', async () => {

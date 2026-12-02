@@ -1,5 +1,5 @@
 // Country_Banner, picker and /api/where call counts (Req 11.3, 11.4, 13.1, 13.4, 13.6, 14.3, 15.1; 15.1 hook cases).
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import en from '../src/i18n/locales/en.json';
 import { resetSuggestedCountryForTest } from '../src/ui/screens/news/use-news-country';
@@ -86,20 +86,24 @@ describe('Country picker', () => {
   });
 });
 describe('/api/where call counts', () => {
-  it('is called exactly once with no choice and suggestions enabled, across screens', async () => {
+  it('is called exactly once on the News screen with no choice, and by no other screen', async () => {
     const fake = installNewsFake({ where: 'GB' });
-    mountApp({ config, env: freshIndexedDb().env });
+    mountApp({ config, hash: '#/news', env: freshIndexedDb().env });
     await screen.findByText('Headline 1');
-    fireEvent.click(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }));
-    await waitFor(() => expect(screen.getByRole('navigation')).toBeTruthy());
-    await screen.findByText('Headline 1');
+    expect(fake.whereCalls()).toHaveLength(1);
+    for (const h of ['#/welcome', '#/settings', '#/privacy']) {
+      act(() => {
+        window.location.hash = h;
+      });
+      await waitFor(() => expect(document.querySelector('h1')).toBeTruthy());
+    }
     expect(fake.whereCalls()).toHaveLength(1);
   });
   it('is never called once a country was chosen', async () => {
     const db = freshIndexedDb();
     await db.write(APP, 'newsCountry', 'GB');
     const fake = installNewsFake({ where: 'FR' });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     await screen.findByText('Headline 1');
     expect(fake.whereCalls()).toHaveLength(0);
   });
@@ -107,14 +111,14 @@ describe('/api/where call counts', () => {
     const db = freshIndexedDb();
     await db.write(APP, 'newsSuggestionDisabled', 'true');
     const fake = installNewsFake({ where: 'FR' });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     await screen.findByText('Headline 1');
     expect(fake.whereCalls()).toHaveLength(0);
     expect(fake.newsCalls()).toEqual(['/api/news?country=XX']);
   });
   it('is not called again after the user chooses from a suggestion', async () => {
     const fake = installNewsFake({ where: 'GB' });
-    mountApp({ config, env: freshIndexedDb().env });
+    mountApp({ config, hash: '#/news', env: freshIndexedDb().env });
     await screen.findByText('Headline 1');
     fireEvent.click(screen.getByRole('button', { name: en['ui.news.banner.use'] }));
     await screen.findByText(interp(en['ui.news.banner.showing'], { country: name('GB') }));

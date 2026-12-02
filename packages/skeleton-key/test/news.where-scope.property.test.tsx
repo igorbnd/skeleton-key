@@ -10,7 +10,7 @@ import { mountApp } from './support/mount-app';
 import { freshIndexedDb, installNewsFake } from './support/news-ui';
 
 // Flipped to true in tasks 6.2 and 7.1, when Welcome and the Dashboard stop mounting the news panel.
-const CARDS_LANDED = false;
+const CARDS_LANDED = false; // Welcome landed in 6.2; the Dashboard card lands in 7.1.
 const numRuns = Math.min(Number(process.env.FC_NUM_RUNS ?? 100), 25);
 const config = fixtureAppConfig.twoTypes;
 const SCREENS = ['welcome', 'dashboard', 'library', 'timeline', 'members', 'settings', 'privacy', 'guide', 'news'] as const;
@@ -45,8 +45,7 @@ describe('news-P68 where: requested only on the news screen before a choice', ()
   const rows = SCREENS.flatMap((s) => (['none', 'explicit', 'disabled'] as const).map((st) => [s, st] as const));
   it.each(rows)('screen %s, state %s', async (s, st) => {
     // Until the cards land, opening the demo lands on the Dashboard, whose panel asks once.
-    if (!CARDS_LANDED && (s === 'welcome' || NEEDS_SESSION.has(s)) && st === 'none') return;
-    if (!CARDS_LANDED && s === 'welcome') return;
+    if (!CARDS_LANDED && NEEDS_SESSION.has(s) && st === 'none') return;
     const fake = installNewsFake({ where: 'FR' });
     mountApp({ config, env: (await seed(st)).env });
     if (NEEDS_SESSION.has(s) || s === 'dashboard') {

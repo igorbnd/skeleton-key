@@ -1,0 +1,31 @@
+/* News link card (news-page). Tokens only. */
+.sk-news-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--sk-space-2) var(--sk-space-3);
+  max-width: 70ch;
+}
+.sk-news-link > p,
+.sk-news-link > a {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.sk-news-link h2 {
+  margin: 0;
+}
+.sk-news-link-icon {
+  display: inline-flex;
+  color: var(--sk-color-accent);
+}
+.sk-news-link-country {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+}
+.sk-news-link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-1);
+  min-height: 40px;
+}

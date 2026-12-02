@@ -1,5 +1,5 @@
 // Welcome screen (Req 7). Works without a vault. Makes no request of its own: the demo manifest
-// is fetched only after the user clicks "Try the demo", and the News_Slot is empty here.
+// is fetched only after the user clicks "Try the demo", and the News_Link_Card only links to the News screen.
 import { FileText, FolderOpen, Laptop, Lock, PlayCircle, RefreshCw, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -8,7 +8,7 @@ import type { AppConfig } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { errorMessageKey } from '../../app/error-message';
 import { useI18n } from '../../app/i18n-provider';
-import { NewsSlot } from '../../app/news-slot';
+import { NewsLinkCard } from '../news/news-link-card';
 import { useSession } from '../../app/session-provider';
 import { WhereToStart } from './where-to-start';
 import './welcome.css';
@@ -145,7 +145,7 @@ export function Welcome({ config }: { config: AppConfig }): ReactNode {
           </li>
         ))}
       </ul>
-      <NewsSlot config={config} maxItems={10} />
+      <NewsLinkCard config={config} />
       <ol className="sk-welcome-steps">
         {STEPS.map(({ title, description }, index) => (
           <li key={title} className="sk-welcome-step">

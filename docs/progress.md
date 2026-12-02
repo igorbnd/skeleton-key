@@ -304,3 +304,6 @@
 
 ## news-page 6.1
 - 6.1 done: newsLinkModel (href, countryCode, countryName) with ui-P78 property.
+
+## news-page 6.2
+- 6.2 done: NewsLinkCard + news-link.css + keys ui.news.card.*; Welcome shows the card instead of the 10-item list; ui-P76 (Welcome) and ui-P78 DOM half in news.route-gating; welcome, panel (12 of 12, none on Welcome) and country-ui where-count tests updated; Welcome row of news-P68 enabled.

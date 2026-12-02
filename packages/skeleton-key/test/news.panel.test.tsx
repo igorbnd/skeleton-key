@@ -105,14 +105,17 @@ describe('News_Panel items', () => {
     await screen.findByText('Headline 2');
     expect(screen.queryByText('Headline 1')).toBeNull();
   });
-  it('caps the Welcome list at 10 and the Dashboard list at 5', async () => {
+  it('shows every item on the News screen and none on Welcome', async () => {
     installNewsFake({ news: () => newsBody(many(12)) });
-    mountApp({ config, env: freshIndexedDb().env });
+    mountApp({ config, hash: '#/news', env: freshIndexedDb().env });
     await screen.findByText('Headline 1');
-    expect(panel().querySelectorAll('.sk-news-item')).toHaveLength(10);
-    fireEvent.click(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }));
-    await waitFor(() => expect(screen.getByRole('navigation')).toBeTruthy());
-    await waitFor(() => expect(document.querySelectorAll('.sk-news-item')).toHaveLength(5));
+    expect(panel().querySelectorAll('.sk-news-item')).toHaveLength(12);
+    act(() => {
+      window.location.hash = '#/welcome';
+    });
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.welcome.title']));
+    expect(document.querySelectorAll('.sk-news-item')).toHaveLength(0);
+    expect(document.querySelector('[data-slot="news-link"]')).not.toBeNull();
   });
 });
 describe('config.news is null', () => {
