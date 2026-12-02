@@ -20,6 +20,7 @@
   "ui.nav.privacy": "Where is my data?",
   "ui.nav.main": "Main navigation",
   "ui.nav.skip": "Skip to content",
+  "ui.header.logo": "Shield logo",
   "ui.welcome.title": "Your folder is the database",
   "ui.welcome.promise": "Files stay in your folder. Nothing is sent to a server.",
   "ui.welcome.openFolder": "Open folder",

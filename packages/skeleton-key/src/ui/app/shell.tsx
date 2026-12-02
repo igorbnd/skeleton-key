@@ -125,14 +125,39 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {t('ui.nav.skip')}
       </a>
       <header className="sk-header">
-        <p className="sk-app-name">{config.name}</p>
+        <div className="sk-header-brand">
+          <svg
+            className="sk-header-logo"
+            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            role="img"
+            aria-label={t('ui.header.logo')}
+          >
+            <path d="M12 3 5 6v5c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V6l-7-3z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <p className="sk-app-name sk-wrap">{config.name}</p>
+          {config.tagline !== undefined ? (
+            <>
+              <span className="sk-header-rule" aria-hidden="true" />
+              <p className="sk-header-tagline sk-wrap">{t(config.tagline as MessageKey)}</p>
+            </>
+          ) : null}
+        </div>
         {isOpen ? (
-          <nav className="sk-nav" aria-label={t('ui.nav.main')}>
+          <nav className="sk-nav sk-nav-group" aria-label={t('ui.nav.main')}>
             <ul>
               {NAV.map(({ screen: s, key, Icon }) => (
                 <li key={s}>
                   <a
                     href={serializeHash({ screen: s })}
+                    className={screen === s ? 'sk-nav-pill-active' : undefined}
                     {...(screen === s ? { 'aria-current': 'page' as const } : {})}
                   >
                     <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
