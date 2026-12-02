@@ -47,6 +47,8 @@ export const gloveboxConfig: AppConfig = defineApp({
     },
   ],
   demoVault: 'demo-vault/manifest.json',
+  // The hackathon repository. Only a config value: it changes when the app moves to its own repository.
+  repositoryUrl: 'https://github.com/igorbnd/skeleton-key',
   // Empty on purpose: colours live in theme.css (light and dark), see apps/openimmi.
   theme: {},
   locales: { en, uk },

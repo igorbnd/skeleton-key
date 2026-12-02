@@ -65,7 +65,7 @@ Header notes:
     - _Requirements: 3.1, 3.2_
 
 - [ ] 5. Repository link in the apps, docs and wording guards
-  - [ ] 5.1 Set `repositoryUrl` in the apps
+  - [x] 5.1 Set `repositoryUrl` in the apps
     - Read the remote with `git remote get-url origin` (design records `https://github.com/igorbnd/skeleton-key.git`) and check for a `repository` field in `package.json`. **Stop and ask the human to confirm the URL** (without `.git`). Note it as "the hackathon repository URL; may change when OpenImmi moves to its own repository, so it is only a config value". Confirm before editing. If it cannot be determined, ask; never invent one. Then set `repositoryUrl` in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts`. Leave `templates/starter` unset
     - Run the app config tests, `create-app` identical-tree property (`app-P66`) and the app `ast-guard` tests
     - _Requirements: 10.9_

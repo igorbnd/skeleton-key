@@ -85,6 +85,8 @@ const petDateKinds: DateKindConfig[] = [
 export const openImmiConfig: AppConfig = defineApp({
   id: 'openimmi', name: 'OpenImmi', tagline: 'c.tagline', dataDir: '_openimmi',
   demoVault: 'demo-vault/manifest.json',
+  // The hackathon repository. Only a config value: it changes when the app moves to its own repository.
+  repositoryUrl: 'https://github.com/igorbnd/skeleton-key',
   news: { defaultCountry: 'GB', sources: 'config/news-sources.json' },
   memberTypes: [person, pet],
   categories: [...personCategories, ...petCategories],

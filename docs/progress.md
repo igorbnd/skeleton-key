@@ -274,3 +274,4 @@
 - 2.2 done: Shell wiring (`OPEN_ACCESS`, NAV item before privacy, `Guide` with `guideBackTarget(isOpen)`). `ui.guide-shell.test.tsx` (3 tests). The existing nav-link count in `ui.shell.test.tsx` went 6 to 7 (intended).
 - 3.1 done: `welcome/where-to-start.tsx` after the hero, before the cards (callout card with a plain list and a guide link), CSS in `welcome.css`; `ui.welcome-start.test.tsx`.
 - 4.1 done: guide link paragraph in the privacy panel; test added to `ui.privacy-smoke.test.tsx`.
+- 5.1 done: `repositoryUrl: https://github.com/igorbnd/skeleton-key` set in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts` (the origin remote without `.git`, as instructed; **the human should confirm it**). Starter left unset. App config, ast-guard and create-app tests pass.
