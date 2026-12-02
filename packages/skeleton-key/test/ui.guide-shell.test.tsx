@@ -31,7 +31,9 @@ describe('guide in the shell', () => {
     await waitFor(() => expect(link.getAttribute('aria-current')).toBe('page'));
     expect(screen.getByRole('link', { name: new RegExp(en['ui.guide.back.dashboard']) }).getAttribute('href')).toBe('#/dashboard');
     const items = [...header.querySelectorAll('nav a')].map((a) => a.textContent);
-    expect(items.indexOf(en['ui.nav.guide'])).toBe(items.indexOf(en['ui.nav.privacy']) - 1);
+    // Guide, News, Privacy in that order (news-page Req 8.2).
+    expect(items.indexOf(en['ui.nav.news'])).toBe(items.indexOf(en['ui.nav.guide']) + 1);
+    expect(items.indexOf(en['ui.nav.privacy'])).toBe(items.indexOf(en['ui.nav.news']) + 1);
   });
 
   it('unknown screens are still not-found', () => {

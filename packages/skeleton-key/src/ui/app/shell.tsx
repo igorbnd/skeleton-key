@@ -1,5 +1,5 @@
 // App shell (Req 5): skip link, header with the app name, navigation, main region and footer.
-import { BookOpen, CalendarDays, LayoutDashboard, Library as LibraryIcon, ShieldCheck, Settings, Users } from 'lucide-react';
+import { BookOpen, CalendarDays, LayoutDashboard, Library as LibraryIcon, Newspaper, ShieldCheck, Settings, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
@@ -8,6 +8,8 @@ import type { MessageKey } from '../../i18n';
 import { applyColorScheme, COLOR_SCHEME_PREF, LOCALE_PREF, parseColorScheme } from '../forms/settings';
 import { Dashboard } from '../screens/dashboard/dashboard';
 import { Guide } from '../screens/guide/guide';
+import { newsBackTarget } from '../screens/news/news-link-model';
+import { NewsScreen } from '../screens/news/news-screen';
 import { guideBackTarget } from '../screens/guide/model';
 import { Library } from '../screens/library/library';
 import { Settings as SettingsScreen } from '../screens/settings/settings';
@@ -34,11 +36,12 @@ const NAV: readonly { screen: Exclude<Screen, 'welcome' | 'not-found'>; key: Mes
   { screen: 'members', key: 'ui.nav.members', Icon: Users },
   { screen: 'settings', key: 'ui.nav.settings', Icon: Settings },
   { screen: 'guide', key: 'ui.nav.guide', Icon: BookOpen },
+  { screen: 'news', key: 'ui.nav.news', Icon: Newspaper },
   { screen: 'privacy', key: 'ui.nav.privacy', Icon: ShieldCheck },
 ];
 
 /** Screens that need no open session (Req 5.5). */
-const OPEN_ACCESS: ReadonlySet<Screen> = new Set<Screen>(['welcome', 'privacy', 'guide', 'settings', 'not-found']);
+const OPEN_ACCESS: ReadonlySet<Screen> = new Set<Screen>(['welcome', 'privacy', 'guide', 'news', 'settings', 'not-found']);
 
 const HEADING_KEY: Record<Screen, MessageKey> = {
   welcome: 'ui.welcome.title',
@@ -59,7 +62,10 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
   const { route, navigate } = useHashRoute();
   // The demo leaves permissionState at idle, so an open session is what counts as open.
   const isOpen = session !== null;
-  const effective: Route = !isOpen && !OPEN_ACCESS.has(route.screen) ? { screen: 'welcome' } : route;
+  const newsOn = config.news !== null;
+  // The news route exists only when the app configures news (news-page Req 2).
+  const gated: Route = route.screen === 'news' && !newsOn ? { screen: 'not-found' } : route;
+  const effective: Route = !isOpen && !OPEN_ACCESS.has(gated.screen) ? { screen: 'welcome' } : gated;
   const screen = effective.screen;
 
   // Blocking session state (Req 8.6 to 8.11, 8.16). Open-time errors count only while no session is open.
@@ -158,7 +164,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {isOpen ? (
           <nav className="sk-nav sk-nav-group" aria-label={t('ui.nav.main')}>
             <ul>
-              {NAV.map(({ screen: s, key, Icon }) => (
+              {NAV.filter((n) => n.screen !== 'news' || newsOn).map(({ screen: s, key, Icon }) => (
                 <li key={s}>
                   <a
                     href={serializeHash({ screen: s })}
@@ -189,6 +195,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {screen === 'settings' && !replaceRoute ? <SettingsScreen config={config} /> : null}
         {screen === 'privacy' && !replaceRoute ? <Privacy config={config} /> : null}
         {screen === 'guide' && !replaceRoute ? <Guide config={config} backTo={guideBackTarget(isOpen)} /> : null}
+        {screen === 'news' && !replaceRoute ? <NewsScreen config={config} backTo={newsBackTarget(isOpen)} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>

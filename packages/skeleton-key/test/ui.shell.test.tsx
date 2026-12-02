@@ -70,7 +70,18 @@ describe('shell smoke', () => {
     expect(requested.every((u) => u.startsWith('https://app.test/'))).toBe(true);
   });
 
-  it.each(['dashboard', 'library', 'timeline', 'members', 'settings', 'privacy'])(
+  it('with a session and no news, the nav has 7 links and #/news is not-found', async () => {
+    mountApp({ config: fixtureAppConfig.oneTypeNoNews });
+    await openDemo();
+    expect(document.querySelectorAll('header nav a')).toHaveLength(7);
+    act(() => {
+      window.location.hash = '#/news';
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.notFound.title']),
+    );
+  });
+  it.each(['dashboard', 'library', 'timeline', 'members', 'settings', 'privacy', 'news'])(
     'with a session, route %s renders and is the only aria-current link',
     async (target) => {
       mountApp({ config });
@@ -80,7 +91,7 @@ describe('shell smoke', () => {
       });
       await waitFor(() =>
         expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
-          en[`ui.nav.${target}` as 'ui.nav.dashboard'],
+          target === 'news' ? en['ui.news.title'] : en[`ui.nav.${target}` as 'ui.nav.dashboard'],
         ),
       );
       const current = screen.getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page');
@@ -139,7 +150,7 @@ describe('shell header, active pill and keyboard access', () => {
     const { container } = mountApp({ config });
     await openDemo();
     const links = Array.from(container.querySelectorAll<HTMLAnchorElement>('.sk-nav a'));
-    expect(links.length).toBe(7);
+    expect(links.length).toBe(8);
     for (const a of links) {
       expect(a.getAttribute('href')).toMatch(/^#\//);
       expect(a.tabIndex).toBeGreaterThanOrEqual(0);

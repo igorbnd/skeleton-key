@@ -292,3 +292,6 @@
 
 ## news-page 2.2
 - 2.2 done: NewsScreen, newsBackTarget, news-screen CSS, keys ui.nav.news and ui.news.back.* (en, uk).
+
+## news-page 3.1
+- 3.1 done: Shell nav item (after Guide), OPEN_ACCESS, gate on config.news; tests news.screen, ui-P77 (ui.news-nav), ui-P75 (news.route-gating); shell/guide-shell tests updated (nav 7→8, order).
