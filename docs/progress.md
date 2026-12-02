@@ -252,3 +252,4 @@
 - glovebox-app-and-starter 4.8 done: Glovebox build passes; `dist/` has `_headers`, demo vault and manifest; no cross-origin loads; flag chunk is a lazy `import()` only (not in index.html). Main chunk 644.76 kB vs OpenImmi 652.16 kB. Logged in the usage log.
 ## Spec 5 `glovebox-app-and-starter`
 - 6.2 done: `scripts/create-app.ts` (`createApp`, `runCreateApp`, codes `INVALID_APP_NAME`/`APP_EXISTS`/`TEMPLATE_MISSING`/`COPY_FAILED`; `dataDir` = `_<name>` with hyphens kept; replaces the literal `"name": "starter"` in `package.json`) and `scripts/create-app.test.ts` (6 tests).
+- 5 done (checkpoint): 37 test files / 216 tests pass for apps/glovebox, apps/openimmi, scripts, templates and the foundation guard; `pnpm lint` and `pnpm typecheck` clean. No fixes needed.
