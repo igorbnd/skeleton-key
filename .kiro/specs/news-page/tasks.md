@@ -91,7 +91,7 @@ Header notes:
     - _Properties: P7_
 
 - [ ] 10. OpenImmi uses the Glovebox colour style
-  - [ ] 10.1 Copy the Glovebox token values into OpenImmi's theme
+  - [x] 10.1 Copy the Glovebox token values into OpenImmi's theme
     - Make `apps/openimmi/src/theme.css` carry the same token values as `apps/glovebox/src/theme.css` in the light, system-dark and `data-theme` dark blocks (same token set, copied values, no cross-app import, no new token). Keep OpenImmi's own comment, name, tagline and locale. Align `THEME_COLOR` and `BACKGROUND_COLOR` in `apps/openimmi/scripts/pwa-options.ts` and the colours in `apps/openimmi/scripts/generate-icons.ts` with Glovebox's, and regenerate the icons (the generator needs only `pngjs`)
     - Update tests deliberately: `apps/glovebox/src/theme.property.test.ts` drops the "differs from OpenImmi" assertions and keeps literal values, completeness and contrast; `apps/openimmi/src/theme.property.test.ts` gains a literal-value and token-set completeness check; `app-P64` and `ui-P61` must pass. Update `.kiro/steering/design.md` and the README look line if they describe a distinct palette
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_

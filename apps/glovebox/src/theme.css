@@ -1,6 +1,6 @@
 /* Glovebox theme: overrides design tokens only (cool slate page, rust-orange accent).
    Token names: packages/skeleton-key/src/ui/theme/index.ts DESIGN_TOKEN_NAMES.
-   Deliberately unlike the OpenImmi theme (warm cream page, teal or blue accent). */
+   OpenImmi carries the same values (human decision, news-page Requirement 13). */
 :root[data-theme='light'],
 :root:not([data-theme='dark']) {
   --sk-color-bg: #eef1f4;

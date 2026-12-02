@@ -1,87 +1,89 @@
-/* OpenImmi theme: the Kept look (warm cream paper, teal accent). Overrides token values only.
-   Token names: packages/skeleton-key/src/ui/theme/index.ts DESIGN_TOKEN_NAMES.
-   Values come from the ui-visual-refresh design tables (AA-adjusted). config.theme stays {}. */
+/* OpenImmi theme: same colour style as Glovebox by human decision (news-page Requirement 13): cool slate page,
+   rust-orange accent. Values are copied, not imported. Overrides token values only.
+   Token names: packages/skeleton-key/src/ui/theme/index.ts DESIGN_TOKEN_NAMES. config.theme stays {}. */
 :root[data-theme='light'],
 :root:not([data-theme='dark']) {
-  --sk-color-bg: #f7f3ec;
-  --sk-color-bg-deep: #efe8dc;
-  --sk-color-surface: #fffdf9;
-  --sk-color-surface-2: #fbf8f2;
-  --sk-color-text: #1d2422;
-  --sk-color-text-secondary: #3a423f;
-  --sk-color-text-muted: #5c625c;
-  --sk-color-border: #e9e1d3;
-  --sk-color-border-strong: #8a8579;
-  --sk-color-accent: #0e5a57;
-  --sk-color-accent-hover: #0a4643;
-  --sk-color-accent-soft: #e4efed;
-  --sk-color-accent-faint: #f1f7f5;
+  --sk-color-bg: #eef1f4;
+  --sk-color-bg-deep: #e2e7ec;
+  --sk-color-surface: #ffffff;
+  --sk-color-surface-2: #f6f8fa;
+  --sk-color-text: #14202b;
+  --sk-color-text-secondary: #2f3d4a;
+  --sk-color-text-muted: #566472;
+  --sk-color-border: #d5dce3;
+  --sk-color-border-strong: #6f7d8b;
+  --sk-color-accent: #b3430b;
+  --sk-color-accent-hover: #8f3407;
+  --sk-color-accent-soft: #fbe9dd;
+  --sk-color-accent-faint: #fdf4ed;
   --sk-color-accent-contrast: #ffffff;
-  --sk-color-focus: #0e5a57;
-  --sk-color-nav-active-bg: #1d2422;
-  --sk-color-nav-active-fg: #fffdf9;
-  --sk-color-status-overdue-fg: #a53f2a;
-  --sk-color-status-overdue-bg: #f8e6e0;
-  --sk-color-status-due-soon-fg: #8f5614;
-  --sk-color-status-due-soon-bg: #f8ecd9;
-  --sk-color-status-upcoming-fg: #0e5a57;
-  --sk-color-status-upcoming-bg: #e4efed;
-  --sk-color-status-done-fg: #1f6e41;
-  --sk-color-status-done-bg: #e2f2e7;
+  --sk-color-focus: #b3430b;
+  --sk-color-nav-active-bg: #14202b;
+  --sk-color-nav-active-fg: #ffffff;
+  --sk-color-status-overdue-fg: #a8281f;
+  --sk-color-status-overdue-bg: #fbe4e1;
+  --sk-color-status-due-soon-fg: #7d4e00;
+  --sk-color-status-due-soon-bg: #fbecc9;
+  --sk-color-status-upcoming-fg: #1d5a99;
+  --sk-color-status-upcoming-bg: #e0ecf8;
+  --sk-color-status-done-fg: #1d6a3a;
+  --sk-color-status-done-bg: #dff0e5;
 }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --sk-color-bg: #171512;
-    --sk-color-bg-deep: #100f0d;
-    --sk-color-surface: #201d19;
-    --sk-color-surface-2: #27231e;
-    --sk-color-text: #f1ece2;
-    --sk-color-text-secondary: #d6d0c4;
-    --sk-color-text-muted: #a8a193;
-    --sk-color-border: #3a352d;
-    --sk-color-border-strong: #7d766a;
-    --sk-color-accent: #5fc2bb;
-    --sk-color-accent-hover: #80d3cc;
-    --sk-color-accent-soft: #1b2f2d;
-    --sk-color-accent-faint: #172321;
-    --sk-color-accent-contrast: #0b1b1a;
-    --sk-color-focus: #5fc2bb;
-    --sk-color-nav-active-bg: #ece6da;
-    --sk-color-nav-active-fg: #171512;
-    --sk-color-status-overdue-fg: #f09a85;
-    --sk-color-status-overdue-bg: #3a1f19;
-    --sk-color-status-due-soon-fg: #e8b25f;
-    --sk-color-status-due-soon-bg: #35260f;
-    --sk-color-status-upcoming-fg: #5fc2bb;
-    --sk-color-status-upcoming-bg: #1b2f2d;
-    --sk-color-status-done-fg: #7fcf98;
-    --sk-color-status-done-bg: #17291d;
+    --sk-color-bg: #11161c;
+    --sk-color-bg-deep: #0b0f13;
+    --sk-color-surface: #192028;
+    --sk-color-surface-2: #1f2832;
+    --sk-color-text: #eaeff4;
+    --sk-color-text-secondary: #cbd4dd;
+    --sk-color-text-muted: #9aa8b6;
+    --sk-color-border: #2e3946;
+    --sk-color-border-strong: #6d7c8c;
+    --sk-color-accent: #ff9a5c;
+    --sk-color-accent-hover: #ffb27f;
+    --sk-color-accent-soft: #3a2314;
+    --sk-color-accent-faint: #2a1c13;
+    --sk-color-accent-contrast: #1a0e06;
+    --sk-color-focus: #ff9a5c;
+    --sk-color-nav-active-bg: #e8edf2;
+    --sk-color-nav-active-fg: #11161c;
+    --sk-color-status-overdue-fg: #ff9d92;
+    --sk-color-status-overdue-bg: #3d1c19;
+    --sk-color-status-due-soon-fg: #f0c05a;
+    --sk-color-status-due-soon-bg: #3a2c0c;
+    --sk-color-status-upcoming-fg: #8ec1f2;
+    --sk-color-status-upcoming-bg: #14283d;
+    --sk-color-status-done-fg: #86d19d;
+    --sk-color-status-done-bg: #15301f;
   }
 }
+
 :root[data-theme='dark'] {
-  --sk-color-bg: #171512;
-  --sk-color-bg-deep: #100f0d;
-  --sk-color-surface: #201d19;
-  --sk-color-surface-2: #27231e;
-  --sk-color-text: #f1ece2;
-  --sk-color-text-secondary: #d6d0c4;
-  --sk-color-text-muted: #a8a193;
-  --sk-color-border: #3a352d;
-  --sk-color-border-strong: #7d766a;
-  --sk-color-accent: #5fc2bb;
-  --sk-color-accent-hover: #80d3cc;
-  --sk-color-accent-soft: #1b2f2d;
-  --sk-color-accent-faint: #172321;
-  --sk-color-accent-contrast: #0b1b1a;
-  --sk-color-focus: #5fc2bb;
-  --sk-color-nav-active-bg: #ece6da;
-  --sk-color-nav-active-fg: #171512;
-  --sk-color-status-overdue-fg: #f09a85;
-  --sk-color-status-overdue-bg: #3a1f19;
-  --sk-color-status-due-soon-fg: #e8b25f;
-  --sk-color-status-due-soon-bg: #35260f;
-  --sk-color-status-upcoming-fg: #5fc2bb;
-  --sk-color-status-upcoming-bg: #1b2f2d;
-  --sk-color-status-done-fg: #7fcf98;
-  --sk-color-status-done-bg: #17291d;
+  --sk-color-bg: #11161c;
+  --sk-color-bg-deep: #0b0f13;
+  --sk-color-surface: #192028;
+  --sk-color-surface-2: #1f2832;
+  --sk-color-text: #eaeff4;
+  --sk-color-text-secondary: #cbd4dd;
+  --sk-color-text-muted: #9aa8b6;
+  --sk-color-border: #2e3946;
+  --sk-color-border-strong: #6d7c8c;
+  --sk-color-accent: #ff9a5c;
+  --sk-color-accent-hover: #ffb27f;
+  --sk-color-accent-soft: #3a2314;
+  --sk-color-accent-faint: #2a1c13;
+  --sk-color-accent-contrast: #1a0e06;
+  --sk-color-focus: #ff9a5c;
+  --sk-color-nav-active-bg: #e8edf2;
+  --sk-color-nav-active-fg: #11161c;
+  --sk-color-status-overdue-fg: #ff9d92;
+  --sk-color-status-overdue-bg: #3d1c19;
+  --sk-color-status-due-soon-fg: #f0c05a;
+  --sk-color-status-due-soon-bg: #3a2c0c;
+  --sk-color-status-upcoming-fg: #8ec1f2;
+  --sk-color-status-upcoming-bg: #14283d;
+  --sk-color-status-done-fg: #86d19d;
+  --sk-color-status-done-bg: #15301f;
 }

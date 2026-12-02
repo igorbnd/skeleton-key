@@ -93,6 +93,19 @@ describe('theme.css', () => {
     );
   });
 
+  it('app-P64 theme: carries the Glovebox colour style (literal values) and every colour token', async () => {
+    const light = blockFor(`:root[data-theme='light']`);
+    const dark = blockFor(`:root[data-theme='dark']`);
+    expect(light['--sk-color-bg']).toBe('#eef1f4');
+    expect(light['--sk-color-accent']).toBe('#b3430b');
+    expect(dark['--sk-color-bg']).toBe('#11161c');
+    expect(dark['--sk-color-accent']).toBe('#ff9a5c');
+    const { DESIGN_TOKEN_NAMES } = await import('@skeleton-key/kit/ui');
+    for (const [scheme, decls] of [['light', light], ['dark', dark]] as const) {
+      const missing = DESIGN_TOKEN_NAMES.filter((n) => n.startsWith('--sk-color-') && decls[n] === undefined);
+      expect(missing, `openimmi ${scheme}`).toEqual([]);
+    }
+  });
   it('covers both schemes with own pairs and status pairs', () => {
     expect(appOwnPairs.map((p) => p.scheme)).toEqual(['light', 'light', 'dark', 'dark']);
     expect(statusPairs).toHaveLength(8);

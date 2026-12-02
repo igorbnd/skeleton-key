@@ -20,13 +20,13 @@ Source of truth for values: `packages/skeleton-key/src/ui/tokens.css` and `token
 - Shadows are layered and soft: `--sk-shadow-low` on cards (with a 1px `--sk-color-border` hairline), `--sk-shadow-soft` on popovers, menus and dialogs, `--sk-shadow-accent` under primary buttons. `--sk-elevation-1/-2` remain declared for compatibility but components do not read `-2`.
 
 ## Colour tokens (CSS variables; themes override values only)
-Warm paper palette with one deep-teal accent. Key light values: `--sk-color-bg` #f7f3ec, `-bg-deep` #efe8dc, `-surface` #fffdf9, `-surface-2` #fbf8f2, `-text` #1d2422, `-text-secondary` #3a423f, `-text-muted` #5c625c, `-border` #e9e1d3, `-border-strong` #8a8579, `-accent` #0e5a57, `-accent-hover` #0a4643, `-accent-soft` #e4efed, `-accent-faint` #f1f7f5, `-nav-active-bg` #1d2422 / `-fg` #fffdf9. Dark is a warm charcoal (`-bg` #171512, `-surface` #201d19, `-accent` #5fc2bb, nav active is a light pill). Do not copy values elsewhere; read the CSS.
+The kit's default tokens are a warm paper palette with one deep-teal accent (read `tokens.css`). Both apps override them with the **same** palette by human decision (news-page Requirement 13): a cool slate page (`--sk-color-bg` #eef1f4 light, #11161c dark) with a rust-orange accent (`--sk-color-accent` #b3430b light, #ff9a5c dark). `apps/openimmi/src/theme.css` and `apps/glovebox/src/theme.css` carry copied values, with no cross-app import. Do not copy values elsewhere; read the CSS.
 
 Status uses paired tokens `--sk-color-status-{overdue,due-soon,upcoming,done}-fg` and `-bg` (soft tint). Chips are tinted pills with icon plus word, never colour alone.
 
 Contrast: `CONTRAST_MATRIX` in `contrast.ts` lists every required pair for the kit, OpenImmi and Glovebox in light and dark (text 4.5:1; focus and `border-strong` 3:1). `ui-P61` fails the suite with theme, scheme and pair named. Never hard-code a colour literal in component CSS.
 
-- App `theme.css` changes token values only, never component CSS, and lists only names in `DESIGN_TOKEN_NAMES`. `config.theme` stays `{}`. Glovebox keeps a visibly different accent. Respect `prefers-color-scheme` with the `data-theme` override.
+- App `theme.css` changes token values only, never component CSS, and lists only names in `DESIGN_TOKEN_NAMES`. `config.theme` stays `{}`. Each app's theme is tested for completeness and contrast on its own; the two apps share one palette (human decision, news-page Requirement 13, superseding the ui-visual-refresh rule that Glovebox keeps a different accent). Respect `prefers-color-scheme` with the `data-theme` override.
 
 ## Icons and flags
 - **Lucide** via `lucide-react` (ISC), imported per icon, stroke 1.75, size 16/20. Status icons: overdue `AlertCircle`, due soon `Clock`, upcoming `CalendarDays`, done `CheckCircle2`.

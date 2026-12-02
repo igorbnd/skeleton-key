@@ -110,11 +110,16 @@ describe('glovebox theme.css', () => {
     expect(tokens.light['--sk-color-accent']).toBe('#b3430b');
     expect(tokens.dark['--sk-color-bg']).toBe('#11161c');
     expect(tokens.dark['--sk-color-accent']).toBe('#ff9a5c');
-    // Differs from the OpenImmi accents (deep teal #0e5a57 light, #5fc2bb dark).
-    expect(tokens.light['--sk-color-accent']).not.toBe('#0e5a57');
-    expect(tokens.dark['--sk-color-accent']).not.toBe('#5fc2bb');
+    // OpenImmi carries the same values by human decision (news-page Requirement 13), so the
+    // old "visibly different accent" assertion is gone. Completeness is asserted below.
   });
 
+  it('app-P64 theme: every design token is present in light and dark', () => {
+    for (const scheme of schemes) {
+      const missing = DESIGN_TOKEN_NAMES.filter((n) => n.startsWith('--sk-color-') && tokens[scheme][n] === undefined);
+      expect(missing, `glovebox ${scheme}`).toEqual([]);
+    }
+  });
   it('app-P64 theme: no @import, remote url() or font declaration', () => {
     expect(rawCss).not.toMatch(/@import/i);
     expect(rawCss).not.toMatch(/url\s*\(/i);

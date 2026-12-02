@@ -9,9 +9,9 @@ import { PNG } from 'pngjs';
 // Original geometry, no emblem, no third-party asset. Run: `tsx scripts/generate-icons.ts`.
 
 type Rgb = readonly [number, number, number];
-const ACCENT: Rgb = [0x1d, 0x5f, 0xa8];
-const PAGE: Rgb = [0xfb, 0xfa, 0xf7];
-const LINE: Rgb = [0x9f, 0xbc, 0xdc];
+const ACCENT: Rgb = [0xb3, 0x43, 0x0b];
+const PAGE: Rgb = [0xee, 0xf1, 0xf4];
+const LINE: Rgb = [0xe0, 0xa5, 0x85];
 
 function inRoundRect(x: number, y: number, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
   if (x < x0 || x >= x1 || y < y0 || y >= y1) return false;

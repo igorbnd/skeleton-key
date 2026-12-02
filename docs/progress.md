@@ -316,3 +316,6 @@
 
 ## news-page 9.1
 - 9.1 done: Reviewed new uk strings against existing labels («Головна», «стартова сторінка», «теки», «Новини»); no wording changes needed. ui-P79, completeness and foundation tests pass.
+
+## news-page 10.1
+- 10.1 done: OpenImmi theme.css now carries Glovebox's token values (3 blocks); PWA theme/background colours and icon generator colours aligned (#b3430b / #eef1f4), icons regenerated with pngjs only; glovebox theme test drops the 'differs' assertions and gains completeness; openimmi theme test gains literal and completeness checks; design.md steering and README updated.

@@ -14,7 +14,7 @@ Skeleton Key is a local-first template for record-keeping apps where the user's 
 | i18n engine and generic strings (en, uk) | `packages/skeleton-key/src/i18n` | domain strings | domain strings |
 | Optional news module | `packages/skeleton-key/src/news` | GOV.UK sources config | not enabled (`news: null`) |
 | Domain | `apps/*/src/config.ts` | person and pet members, immigration categories, pet travel date kinds | vehicle and property members, MOT, insurance, tax and service kinds, annual recurrence |
-| Look | `apps/*/src/theme.css` | calm, document-like theme | its own theme |
+| Look | `apps/*/src/theme.css` | calm, document-like theme (slate and rust-orange) | the same colour values, in its own file |
 | Demo | `apps/*/public/demo-vault/` | a family of three and a dog | a car and a flat |
 
 Measured with `pnpm foundation:stats` (non-blank lines, tests, fixtures, locales and generated files excluded):
@@ -48,7 +48,7 @@ OpenImmi keeps immigration documents and key dates in one place for people and p
 
 **Live:** https://glovebox.bond777.workers.dev
 
-Glovebox keeps renewals for a car and a home: MOT, insurance, road tax, servicing, warranties, boiler and gas safety, and tenancy or mortgage papers. Most dates repeat every year. It uses the same kit with a different config, its own theme and a demo vault of a car and a flat. It has no news feed and no server code. Its data folder is `_glovebox/`.
+Glovebox keeps renewals for a car and a home: MOT, insurance, road tax, servicing, warranties, boiler and gas safety, and tenancy or mortgage papers. Most dates repeat every year. It uses the same kit with a different config, its own theme file (same colour style as OpenImmi) and a demo vault of a car and a flat. It has no news feed and no server code. Its data folder is `_glovebox/`.
 
 ### Fictional specimens
 Each demo vault is fictional, and every file is watermarked "SPECIMEN, NOT A REAL DOCUMENT". There are no national emblems and no copies of real document designs. Dates are generated relative to today, so the dashboard always shows overdue, due-soon and upcoming items.
