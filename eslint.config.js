@@ -40,7 +40,7 @@ export default tseslint.config(
   {
     // D-14: apps import only public entry points of the kit, and never each other.
     // Public entry points: core, storage, platform, ui, i18n (and news later). `@skeleton-key/kit/ui` and `/i18n` are one segment, so the deep-path pattern below allows them.
-    files: ['apps/*/src/**/*.{ts,tsx}', 'apps/*/worker/**/*.ts'],
+    files: ['apps/*/src/**/*.{ts,tsx}', 'apps/*/worker/**/*.ts', 'apps/*/scripts/**/*.ts', 'templates/*/src/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [
@@ -71,6 +71,19 @@ export default tseslint.config(
         patterns: [
           { group: ['@skeleton-key/kit/src', '@skeleton-key/kit/src/**', '@skeleton-key/kit/*/*', '**/packages/skeleton-key', '**/packages/skeleton-key/**'], message: 'D-14: import only public entry points of @skeleton-key/kit (no deep or internal paths, no relative paths into packages/skeleton-key).' },
           { group: ['**/apps/*', '@apps/*'], message: 'D-14: templates must not import apps.' },
+        ],
+      }],
+    },
+  },
+  {
+    // The one exception to D-14 for scripts: a wrapper may import the kit harness CSP (relative path) so the CSP string has one source.
+    // Everything else stays restricted, including deep `@skeleton-key/kit/*/*` paths and imports of other apps.
+    files: ['apps/*/scripts/write-headers.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          { group: ['@skeleton-key/kit/src', '@skeleton-key/kit/src/**', '@skeleton-key/kit/*/*'], message: 'D-14: import only public entry points of @skeleton-key/kit.' },
+          { group: ['**/apps/*', '@apps/*'], message: 'D-14: apps must not import each other.' },
         ],
       }],
     },

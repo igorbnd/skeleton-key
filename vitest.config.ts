@@ -11,7 +11,7 @@ export default defineConfig({
           ...shared,
           name: 'node',
           environment: 'node',
-          include: ['packages/*/{src,test}/**/*.test.ts', 'apps/*/{src,test,scripts}/**/*.test.ts', 'scripts/**/*.test.ts'],
+          include: ['packages/*/{src,test}/**/*.test.ts', 'apps/*/{src,test,scripts}/**/*.test.ts', 'templates/*/{src,scripts}/**/*.test.ts', 'scripts/**/*.test.ts'],
         },
       },
       {
@@ -21,7 +21,7 @@ export default defineConfig({
           ...shared,
           name: 'dom',
           environment: 'jsdom',
-          include: ['packages/*/{src,test}/**/*.test.tsx', 'apps/*/{src,test}/**/*.test.tsx'],
+          include: ['packages/*/{src,test}/**/*.test.tsx', 'apps/*/{src,test}/**/*.test.tsx', 'templates/*/{src,scripts}/**/*.test.tsx'],
         },
       },
     ],
