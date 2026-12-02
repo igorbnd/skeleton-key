@@ -1,0 +1,89 @@
+/* Glovebox theme: overrides design tokens only (cool slate page, rust-orange accent).
+   Token names: packages/skeleton-key/src/ui/theme/index.ts DESIGN_TOKEN_NAMES.
+   Deliberately unlike the OpenImmi theme (warm cream page, teal or blue accent). */
+:root[data-theme='light'],
+:root:not([data-theme='dark']) {
+  --sk-color-bg: #eef1f4;
+  --sk-color-bg-deep: #e2e7ec;
+  --sk-color-surface: #ffffff;
+  --sk-color-surface-2: #f6f8fa;
+  --sk-color-text: #14202b;
+  --sk-color-text-secondary: #2f3d4a;
+  --sk-color-text-muted: #566472;
+  --sk-color-border: #d5dce3;
+  --sk-color-border-strong: #6f7d8b;
+  --sk-color-accent: #b3430b;
+  --sk-color-accent-hover: #8f3407;
+  --sk-color-accent-soft: #fbe9dd;
+  --sk-color-accent-faint: #fdf4ed;
+  --sk-color-accent-contrast: #ffffff;
+  --sk-color-focus: #b3430b;
+  --sk-color-nav-active-bg: #14202b;
+  --sk-color-nav-active-fg: #ffffff;
+  --sk-color-status-overdue-fg: #a8281f;
+  --sk-color-status-overdue-bg: #fbe4e1;
+  --sk-color-status-due-soon-fg: #7d4e00;
+  --sk-color-status-due-soon-bg: #fbecc9;
+  --sk-color-status-upcoming-fg: #1d5a99;
+  --sk-color-status-upcoming-bg: #e0ecf8;
+  --sk-color-status-done-fg: #1d6a3a;
+  --sk-color-status-done-bg: #dff0e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --sk-color-bg: #11161c;
+    --sk-color-bg-deep: #0b0f13;
+    --sk-color-surface: #192028;
+    --sk-color-surface-2: #1f2832;
+    --sk-color-text: #eaeff4;
+    --sk-color-text-secondary: #cbd4dd;
+    --sk-color-text-muted: #9aa8b6;
+    --sk-color-border: #2e3946;
+    --sk-color-border-strong: #6d7c8c;
+    --sk-color-accent: #ff9a5c;
+    --sk-color-accent-hover: #ffb27f;
+    --sk-color-accent-soft: #3a2314;
+    --sk-color-accent-faint: #2a1c13;
+    --sk-color-accent-contrast: #1a0e06;
+    --sk-color-focus: #ff9a5c;
+    --sk-color-nav-active-bg: #e8edf2;
+    --sk-color-nav-active-fg: #11161c;
+    --sk-color-status-overdue-fg: #ff9d92;
+    --sk-color-status-overdue-bg: #3d1c19;
+    --sk-color-status-due-soon-fg: #f0c05a;
+    --sk-color-status-due-soon-bg: #3a2c0c;
+    --sk-color-status-upcoming-fg: #8ec1f2;
+    --sk-color-status-upcoming-bg: #14283d;
+    --sk-color-status-done-fg: #86d19d;
+    --sk-color-status-done-bg: #15301f;
+  }
+}
+
+:root[data-theme='dark'] {
+  --sk-color-bg: #11161c;
+  --sk-color-bg-deep: #0b0f13;
+  --sk-color-surface: #192028;
+  --sk-color-surface-2: #1f2832;
+  --sk-color-text: #eaeff4;
+  --sk-color-text-secondary: #cbd4dd;
+  --sk-color-text-muted: #9aa8b6;
+  --sk-color-border: #2e3946;
+  --sk-color-border-strong: #6d7c8c;
+  --sk-color-accent: #ff9a5c;
+  --sk-color-accent-hover: #ffb27f;
+  --sk-color-accent-soft: #3a2314;
+  --sk-color-accent-faint: #2a1c13;
+  --sk-color-accent-contrast: #1a0e06;
+  --sk-color-focus: #ff9a5c;
+  --sk-color-nav-active-bg: #e8edf2;
+  --sk-color-nav-active-fg: #11161c;
+  --sk-color-status-overdue-fg: #ff9d92;
+  --sk-color-status-overdue-bg: #3d1c19;
+  --sk-color-status-due-soon-fg: #f0c05a;
+  --sk-color-status-due-soon-bg: #3a2c0c;
+  --sk-color-status-upcoming-fg: #8ec1f2;
+  --sk-color-status-upcoming-bg: #14283d;
+  --sk-color-status-done-fg: #86d19d;
+  --sk-color-status-done-bg: #15301f;
+}

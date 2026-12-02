@@ -424,3 +424,8 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - **Feature:** spec task execution (shell checks).
 - **Output:** `country-flag-icons` 1.6.20 (MIT) added to `packages/skeleton-key`. Entry added to `THIRD_PARTY_LICENSES.md`. No type shim needed: the package ships `index.d.ts` for `country-flag-icons/react/3x2` and per-flag declarations.
 - **Checks:** `package.json` has no `preinstall`/`install`/`postinstall` script. `grep -RnE 'fetch\(|XMLHttpRequest|sendBeacon|https?://' react/3x2 --include='*.js' --include='*.cjs'` matched nothing (the only URLs in that tree are comments in `.d.ts` files linking to StackOverflow and a cheatsheet). Top-level `index.js` and `index.cjs.js` contain none of `fetch(`, `XMLHttpRequest`, `sendBeacon`.
+
+## 2026-12 ui-visual-refresh 8.1: Glovebox theme
+- **Feature:** spec task execution.
+- **Output:** `apps/glovebox/src/theme.css` (cool slate page, rust-orange accent #b3430b light / #ff9a5c dark; light, system-dark and `data-theme` blocks, tokens only). The glovebox entries are enabled in the `ui-P61` matrix through `appThemeMatrix` in `ui.contrast.property.test.ts`; all pairs pass.
+- **Deviation:** `apps/glovebox` does not exist as a workspace package yet (spec 5 builds it). Only the theme file was created, as the design's deviations table allows. The theme defines every matrix token itself, so the test passes empty kit base values.
