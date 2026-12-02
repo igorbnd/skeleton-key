@@ -313,3 +313,6 @@
 
 ## news-page 8.1
 - 8.1 done: Reworded ui.welcome.footer.privacy, ui.privacy.news.text/.where (en, uk); ui.privacy.news.link + link in privacy block; ui-P79 test (ui.news-page-i18n.test.ts); news.privacy tests extended. Guide strings checked: none name news with the welcome page, no ledger change.
+
+## news-page 9.1
+- 9.1 done: Reviewed new uk strings against existing labels («Головна», «стартова сторінка», «теки», «Новини»); no wording changes needed. ui-P79, completeness and foundation tests pass.

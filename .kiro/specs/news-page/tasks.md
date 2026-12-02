@@ -85,7 +85,7 @@ Header notes:
     - _Properties: P7_
 
 - [ ] 9. Natural Ukrainian copy
-  - [ ] 9.1 Review and finalise the Ukrainian strings
+  - [x] 9.1 Review and finalise the Ukrainian strings
     - Read the new and reworded Ukrainian strings next to the existing labels («Головна», «стартова сторінка», «тека», «Новини»). Fix wording that reads as a word-for-word translation. Re-run `ui-P79`, `i18n.completeness`, the boundary-phrase checks and `foundation.test.ts`. Note glossary choices for the usage log
     - _Requirements: 9.1, 9.2, 9.3_
     - _Properties: P7_
