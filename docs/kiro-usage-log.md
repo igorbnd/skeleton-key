@@ -478,3 +478,25 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - Ran `FC_NUM_RUNS=1000 pnpm test` (150 files, 978 tests passed), `pnpm lint`, `pnpm typecheck`, `pnpm build`: all clean. Foundation denylist, ESLint import rules, missing-key, boundary-phrase and jsdom smoke tests pass.
 - PBT findings: none. No properties weakened, no assertions changed.
 - The build's rewrite of `apps/openimmi/public/demo-vault/_openimmi/vault.json` was reverted with git checkout.
+## 2026-12-02 ui-visual-refresh: spec closed
+- **Kiro features used:** spec workflow (requirements, design, tasks with a wave graph; `tasks.meta.json` tracks it), steering (`design.md` rewritten, `tech.md` extended in 15.1), property-based testing (fast-check, `ui-P60` to `ui-P66`), Chrome DevTools MCP (reference capture, route sweeps, CSP and network checks), the `privacy-auditor` checklist (applied by hand), plain shell for builds and git.
+- **Output:** warm palette and token set (light and dark), Source Serif 4 display face (Cyrillic subsets), 18px cards, layered shadows, pill buttons and a segmented nav, a restructured welcome page, restyled screens, `FlagIcon` with `flagsForCountries` and `FlagProvider`, optional `AppConfig.tagline`, a OpenImmi theme and a Glovebox theme file, a contrast matrix (`CONTRAST_MATRIX`, `checkContrastMatrix`) and a guard test for colour literals, inline styles and motion. Two new dependencies only: `@fontsource-variable/source-serif-4` (OFL-1.1) and `country-flag-icons` (MIT). The CSP in `_headers` is byte-unchanged.
+- **Decisions and deviations:**
+  - `apps/glovebox` is not a package yet, so only `src/theme.css` and its parity test exist (spec 5 builds the app).
+  - The app matrix checks live in the app tests, not the kit tests, because the foundation guard rejects app names in kit tests (task 10 checkpoint).
+  - Font subsets come from a kit CSS file with relative `url()` rather than the package's `wght.css`, to skip greek and vietnamese.
+  - The MCP cannot write into the repo, so no screenshots were saved. Evidence is the written notes in `docs/visual-check/`.
+  - The `privacy-auditor` agent cannot be invoked from the task sub-agent, so its checklist was run manually.
+- **PBT findings:** none. `ui-P60` to `ui-P66` passed first time at 1000 runs. No property was weakened and no assertion changed.
+- **Visual comparison with the reference (Kept, 1280 px light):** the welcome page was brought close in h1 display style, main width and padding, card alignment and outlined step numbers (CSS only). The sweep of 7 routes at 1280, 390 and 640 px (200% zoom), light and dark, en and uk found no horizontal scroll, clipped text or missing focus ring. Seven issues were fixed and re-checked in 12.3. Production build under the real CSP: 0 third-party requests, no CSP violation. Details in `docs/visual-check/`.
+- **Bundle size:** `dist` 2,932 kB to 3,492 kB (+19%), mostly fonts (+297 kB) and flags in the main chunk. Details in the 11.1 entry.
+- **Final verification (14.1):** `FC_NUM_RUNS=1000 pnpm test` 150 files and 978 tests, lint, typecheck and build all clean.
+- **Surprises:** the `.sk-heading` rule overrode the display-font base rule on h1. `resize_page` does not change the viewport, `emulate` does (and it drops the demo vault). The `ui-P61` matrix first named the apps inside kit tests and tripped the foundation guard. The build rewrites `demo-vault/_openimmi/vault.json` each time, so it must be reverted before commits.
+- **Deferred items:**
+  - Eyebrow before the heading on Welcome (the h1 lives in the shell, so it needs a markup change).
+  - One unnamed small touch target found in the sweep, not yet identified.
+  - Chrome's form-field id/name hint on 6 fields.
+  - Session-state screens not swept (unreachable with the demo vault).
+  - The 500 kB chunk warning.
+  - Glovebox app package and build (spec 5).
+- **Next:** spec 5 `glovebox-app-and-starter`. No push (the human runs `git push`).

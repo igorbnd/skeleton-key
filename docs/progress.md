@@ -223,3 +223,9 @@
 - ui-visual-refresh 14.1 done: `FC_NUM_RUNS=1000 pnpm test` (150 files, 978 tests), `pnpm lint`, `pnpm typecheck` and `pnpm build` all pass; foundation, import-rule, missing-key, boundary-phrase and jsdom smoke tests included and green. No PBT findings. Demo vault rewrite reverted. Next: 15.1.
 ## Spec `ui-visual-refresh`
 - 15.1 done: `.kiro/steering/design.md` rewritten for the warm palette, Source Serif 4 display face, 18px card radius, layered shadows, pill buttons and deviations; `tech.md` gained the new dependencies, `ui-P60` to `ui-P66` and the `docs/visual-check/` convention. Next: 15.2 (usage log, progress). No push.
+- 15.2 done: usage log closing entry and progress updated.
+
+## Spec `ui-visual-refresh`: DONE
+- All tasks complete. 978 tests at `FC_NUM_RUNS=1000`, lint, typecheck and build clean; CSP unchanged; 0 third-party requests. Not pushed (the human runs `git push`).
+- Deferred: eyebrow before the Welcome heading (needs shell markup), one unnamed small touch target, form-field id/name hint (6 fields), session-state screens not swept, 500 kB chunk warning.
+- Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter` (run its planning pass first). `apps/glovebox` has only `src/theme.css` and its parity test so far.

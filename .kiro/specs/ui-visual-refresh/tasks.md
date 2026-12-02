@@ -205,7 +205,7 @@ Conventions:
   - [x] 15.1 Update `.kiro/steering/design.md` and `tech.md`
     - Update the design steering with the warm palette, serif display face, 18px card radius, layered shadows, pill buttons and the "Deviations from planning" items (shadows on cards, decoration allowed when token-driven). Add to `tech.md` the new dependencies, the `ui-P60` to `ui-P66` names and the `docs/visual-check/` convention
     - _Requirements: 1.1, 2.1, 3.1, 9.2_
-  - [~] 15.2 Update the usage log and progress file
+  - [x] 15.2 Update the usage log and progress file
     - Append a dated entry to `docs/kiro-usage-log.md` (Kiro features used, decisions and deviations, PBT findings, the visual comparison, surprises) and update `docs/progress.md` (spec closed, next step, no push). Do not push
     - _Requirements: 13.3, 13.4_
 
