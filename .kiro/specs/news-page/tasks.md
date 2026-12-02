@@ -57,7 +57,7 @@ Header notes:
     - _Requirements: 4.1, 4.2, 4.3, 3.4 to 3.10, 11.8, 11.9_
 
 - [ ] 6. Link model, card and Welcome
-  - [ ] 6.1 Add the pure link model and its property
+  - [x] 6.1 Add the pure link model and its property
     - In `news-link-model.ts` add `NewsLinkInput`, `NewsLinkModel` and `newsLinkModel({ explicitCountry, locale })` (`href` from `serializeHash({ screen: 'news' })`, `countryCode` from `toCountryCode`, `countryName` from `countryDisplayName`, null exactly when the code is null; total, never throws)
     - Test: `test/ui.news-link-model.property.test.ts` with `ui-P78 news-link-model: country shown only when chosen` (pure half of design Property 5, arbitraries from design), plus examples for `newsBackTarget`
     - _Requirements: 6.3, 6.4, 11.5_

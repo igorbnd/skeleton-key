@@ -301,3 +301,6 @@
 
 ## news-page 5.1
 - 5.1 done: news.panel and news.country-ui (banner/picker) tests mount #/news; error test asserts back link and footer; null-news test checks #/news not-found. Cap test and where-count block left for 6.2/7.1.
+
+## news-page 6.1
+- 6.1 done: newsLinkModel (href, countryCode, countryName) with ui-P78 property.
