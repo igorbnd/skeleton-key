@@ -47,7 +47,7 @@ Header notes:
     - Tests in `test/ui.guide.test.tsx` (jsdom, run from the repo root): `ui-P71 guide: renders for any valid config` and `ui-P69 guide: anchors unique and TOC targets exist` (DOM half; click leaves `window.location.hash` at `#/guide` and moves focus), `ui-P70 guide: no hard-coded app names or data folders` (random `dataDir` and `id`; en and uk), no fetch (the fetch guard), plural rendering in uk, and `ui-P74 guide: repository link renders only when set` (set and unset). `numRuns` capped at 50
     - _Requirements: 1.7, 4.1, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 4.10, 4.11, 7.4, 7.6, 10.6, 10.7, 10.8, 11.1, 11.5, 11.7, 12.2, 12.3, 12.4_
     - _Properties: P4, P5, P6, P10_
-  - [ ] 2.2 Wire the Guide into the Shell
+  - [x] 2.2 Wire the Guide into the Shell
     - In `shell.tsx` add `'guide'` to `OPEN_ACCESS`, `HEADING_KEY.guide = 'ui.guide.title'`, a NAV item (`BookOpen`, key `ui.nav.guide`) before `privacy`, and render `<Guide config backTo={guideBackTarget(isOpen)} />` when `screen === 'guide' && !replaceRoute`. Leave the rule that the nav renders only when a session is open unchanged
     - Tests in `test/ui.guide.test.tsx`: Guide reachable with no session, with a demo session and in a blocking state; header has a Guide item with `aria-current="page"` when a session is open; with no session the header has no nav and no Guide item; back link `href` is `#/welcome` with no session and `#/dashboard` with one. Run `ui.shell` and `ui.two-config-mount` tests
     - _Requirements: 1.4, 1.5, 1.6, 1.7, 1.9_

@@ -139,7 +139,7 @@ describe('shell header, active pill and keyboard access', () => {
     const { container } = mountApp({ config });
     await openDemo();
     const links = Array.from(container.querySelectorAll<HTMLAnchorElement>('.sk-nav a'));
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
     for (const a of links) {
       expect(a.getAttribute('href')).toMatch(/^#\//);
       expect(a.tabIndex).toBeGreaterThanOrEqual(0);

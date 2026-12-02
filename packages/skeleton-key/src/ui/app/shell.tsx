@@ -1,5 +1,5 @@
 // App shell (Req 5): skip link, header with the app name, navigation, main region and footer.
-import { CalendarDays, LayoutDashboard, Library as LibraryIcon, ShieldCheck, Settings, Users } from 'lucide-react';
+import { BookOpen, CalendarDays, LayoutDashboard, Library as LibraryIcon, ShieldCheck, Settings, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
@@ -7,6 +7,8 @@ import type { AppConfig } from '../../core';
 import type { MessageKey } from '../../i18n';
 import { applyColorScheme, COLOR_SCHEME_PREF, LOCALE_PREF, parseColorScheme } from '../forms/settings';
 import { Dashboard } from '../screens/dashboard/dashboard';
+import { Guide } from '../screens/guide/guide';
+import { guideBackTarget } from '../screens/guide/model';
 import { Library } from '../screens/library/library';
 import { Settings as SettingsScreen } from '../screens/settings/settings';
 import { Privacy } from '../screens/privacy/privacy';
@@ -31,11 +33,12 @@ const NAV: readonly { screen: Exclude<Screen, 'welcome' | 'not-found'>; key: Mes
   { screen: 'timeline', key: 'ui.nav.timeline', Icon: CalendarDays },
   { screen: 'members', key: 'ui.nav.members', Icon: Users },
   { screen: 'settings', key: 'ui.nav.settings', Icon: Settings },
+  { screen: 'guide', key: 'ui.nav.guide', Icon: BookOpen },
   { screen: 'privacy', key: 'ui.nav.privacy', Icon: ShieldCheck },
 ];
 
 /** Screens that need no open session (Req 5.5). */
-const OPEN_ACCESS: ReadonlySet<Screen> = new Set<Screen>(['welcome', 'privacy', 'settings', 'not-found']);
+const OPEN_ACCESS: ReadonlySet<Screen> = new Set<Screen>(['welcome', 'privacy', 'guide', 'settings', 'not-found']);
 
 const HEADING_KEY: Record<Screen, MessageKey> = {
   welcome: 'ui.welcome.title',
@@ -184,6 +187,7 @@ export function Shell({ config }: { config: AppConfig }): ReactNode {
         {screen === 'members' && isOpen && !replaceRoute ? <Members config={config} /> : null}
         {screen === 'settings' && !replaceRoute ? <SettingsScreen config={config} /> : null}
         {screen === 'privacy' && !replaceRoute ? <Privacy config={config} /> : null}
+        {screen === 'guide' && !replaceRoute ? <Guide config={config} backTo={guideBackTarget(isOpen)} /> : null}
         {screen === 'not-found' ? (
           <p>
             <a className="sk-link" href={serializeHash({ screen: isOpen ? 'dashboard' : 'welcome' })}>
