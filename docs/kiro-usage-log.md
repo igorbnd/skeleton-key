@@ -456,3 +456,6 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - Kiro feature: Chrome DevTools MCP with in-page audit scripts (overflow, clipped text, focus ring, heading font) over 7 routes at 1280, 390 and 640 px (200% zoom), light and dark, en and uk. Notes in `docs/visual-check/sweep-notes.md`, issues in `docs/visual-check/issues.md`.
 - Findings: no horizontal scroll, clipping or missing focus ring. Open: brand name wraps at 390 px, demo banner icon stacks above text, kit icon map lacks `stamp`, `scan-line`, `syringe`, `folder-open`, narrow privacy column, small native inputs, no mobile nav scroll cue, h1 focus box.
 - Deviation: no screenshots saved (MCP cannot write into the repo). Session-state screens are unreachable with the demo vault, so they were not swept. `emulate` reloads the page and drops the demo vault, so the demo was reopened after each viewport change. No code changes made.
+
+## ui-visual-refresh 12.3 (visual fixes)
+- Chrome DevTools MCP re-check at 390 px (emulate viewport). Fixed header wrap, banner layout, icon resolver (neutral Lucide names), privacy width, h1 focus box, touch targets, nav scroll cue. Deferred: eyebrow-before-heading (h1 lives in the shell). Surprise: resize_page does not change the viewport; emulate does.

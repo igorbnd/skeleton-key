@@ -77,6 +77,9 @@ body {
 }
 
 .sk-app-name {
+  flex: none;
+  overflow-wrap: normal;
+  white-space: nowrap;
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
@@ -98,6 +101,7 @@ body {
 
 .sk-nav-group {
   max-width: 100%;
+  scroll-snap-type: x proximity;
   padding: var(--sk-space-1);
   border: 1px solid var(--sk-color-border);
   border-radius: var(--sk-radius-pill);
@@ -142,9 +146,21 @@ body {
   .sk-app {
     --sk-header-height: 112px;
   }
+  .sk-header-rule,
+  .sk-header-tagline {
+    display: none;
+  }
 
   .sk-nav-group {
     width: 100%;
+    /* Edge fade shows that more items scroll into view; only alpha matters. */
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      var(--sk-color-text) var(--sk-space-2),
+      var(--sk-color-text) calc(100% - var(--sk-space-6)),
+      transparent 100%
+    );
   }
 }
 
@@ -171,14 +187,11 @@ body {
   outline: none;
 }
 
-.sk-heading:focus {
+.sk-heading:focus,
+.sk-heading:focus:not(:focus-visible) {
   outline: none;
 }
 
-.sk-heading:focus-visible {
-  outline: 2px solid var(--sk-color-focus);
-  outline-offset: 2px;
-}
 
 .sk-main p {
   max-width: 70ch;
@@ -197,7 +210,16 @@ body {
 }
 
 .sk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--sk-color-accent);
+}
+label:has(> input[type='checkbox'], > input[type='radio']) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: 40px;
 }
 
 .sk-footer {

@@ -216,3 +216,5 @@
 
 - ui-visual-refresh 12.1 done: welcome page compared with the Kept reference at 1280 px light (`docs/visual-check/welcome-vs-reference.md`). Fixed h1 display style, main width, card alignment, outlined step numbers (CSS only). Eyebrow-above-h1 deferred (needs markup). Screenshots not saved (MCP cannot write to repo). Tests (130 files), lint, typecheck pass. Next: 12.2.
 - ui-visual-refresh 12.2 done: swept 7 routes at 1280, 390 and 640 px (200% zoom), light and dark, en and uk. No horizontal scroll, clipped text or missing focus rings. 7 open issues (brand name wraps at 390 px, banner icon stacks, missing kit icons, narrow privacy column, others) in `docs/visual-check/issues.md`. Session-state screens not reachable with the demo. Next: 12.3.
+
+- 12.3 done: visual issues 1 to 7 fixed and re-checked (see docs/visual-check/issues.md). Next: 12.4.

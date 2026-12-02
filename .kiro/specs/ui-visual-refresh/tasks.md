@@ -184,7 +184,7 @@ Conventions:
   - [x] 12.2 Sweep every route at 1280 and 390 px, light and dark, English and Ukrainian
     - With the demo vault loaded, visit welcome, dashboard, library, timeline, members, settings, privacy and each session-state screen. For each, save screenshots or notes under `docs/visual-check/` and list issues against `design.md` in `docs/visual-check/issues.md`. Check for clipped text, horizontal scrolling, focus ring visibility and 200% zoom at 1280 px
     - _Requirements: 6.5, 10.7, 13.1, 13.2, 13.4_
-  - [~] 12.3 Fix every issue found and re-check
+  - [x] 12.3 Fix every issue found and re-check
     - Fix each listed issue (clipping, horizontal scroll, contrast), re-screenshot the affected route and mode, and mark each issue resolved in `docs/visual-check/issues.md`
     - _Requirements: 13.5_
   - [~] 12.4 Confirm 0 third-party requests and the unchanged CSP in the browser
