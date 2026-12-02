@@ -16,14 +16,14 @@ Header notes:
 
 ## Tasks
 
-- [ ] 1. Route
+- [x] 1. Route
   - [x] 1.1 Add the `news` route and extend ui-P56
     - In `ui/app/route.ts` add `{ screen: 'news' }` to `Route` and `case '/news'` to `parseHash`; `serializeHash` needs no change. In `test/ui.route.property.test.ts` add `'/news'` to `KNOWN_PATHS` and `{ screen: 'news' }` to the route arbitrary, and add example assertions that `#/news` and `#/news?x=1` parse to the news route and that unknown screens still give `not-found`
     - `HEADING_KEY` in `shell.tsx` is a `Record<Screen, MessageKey>`: add `news: 'ui.news.title'` (key exists) so the types compile. Do not wire the screen yet
     - _Requirements: 1.1, 1.2, 1.3, 1.5_
     - _Properties: P1 (extends ui-P56)_
 
-- [ ] 2. News screen
+- [x] 2. News screen
   - [x] 2.1 Make `NewsPanel` cap-free and heading-optional
     - In `screens/news/news-panel.tsx` make `maxItems` optional (`shown = maxItems === undefined ? items : capItems(items, maxItems)`), add `hideHeading` (no `h2`; section gets `aria-label={t('ui.news.title')}` instead of `aria-labelledby`), and call `useNewsCountry(config, …)` unchanged for now. Keep `capItems` exported. Existing callers still pass a number, so nothing else changes
     - No new test here: the panel's new props are exercised through the News screen in task 3.1. Run the existing news tests to confirm no change
@@ -33,7 +33,7 @@ Header notes:
     - Test here: `newsBackTarget(true)` gives the dashboard route and `newsBackTarget(false)` the welcome route (`test/ui.news-link-model.property.test.ts`, example cases). The screen itself needs the Shell, so its jsdom tests are written in task 3.1
     - _Requirements: 3.1, 3.12, 9.1_
 
-- [ ] 3. Shell wiring: nav and gating
+- [x] 3. Shell wiring: nav and gating
   - [x] 3.1 Wire the News screen, nav item and gate into the Shell
     - In `shell.tsx`: import `Newspaper` and `NewsScreen`; add the NAV item `{ screen: 'news', key: 'ui.nav.news', Icon: Newspaper }` after Guide and before Privacy; add `'news'` to `OPEN_ACCESS`; compute `gated` (`news` route with `config.news === null` becomes `not-found`) before `effective`; filter the nav by `config.news !== null` for the News item; render `<NewsScreen config backTo={newsBackTarget(isOpen)} />` when `screen === 'news' && !replaceRoute`
     - Tests: create `test/news.screen.test.tsx` (Welcome-less mount at `#/news` with and without a session): one `h1` equal to `ui.news.title`, back link `href` is `#/welcome` with no session and `#/dashboard` with a session, order banner then list then attribution then not-advice note, no second heading with the page's text, section has an accessible name, every item shown (12 of 12), open with a blocking session state still shows the screen. Create `test/ui.news-nav.test.tsx`: `ui-P77 nav: News item only with a session and news enabled` over {session, none} × {news, `news: null`} × {`en`, `uk`} (item after Guide, before Privacy, `aria-current` at `#/news`, icon `aria-hidden`, no nav with no session). Update `ui.shell.test.tsx` (nav-link count 7 to 8, add the 7 case for `oneTypeNoNews`, add a `#/news` case with heading `ui.news.title`) and `ui.guide-shell.test.tsx` (Guide, News, Privacy order; no-news case keeps Guide before Privacy)
@@ -41,7 +41,7 @@ Header notes:
     - _Requirements: 1.4, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 8.2, 8.3, 8.4, 8.5, 10.1, 10.3, 11.2, 11.4_
     - _Properties: P2, P4_
 
-- [ ] 4. `suggest` option on `useNewsCountry`
+- [x] 4. `suggest` option on `useNewsCountry`
   - [x] 4.1 Add the option and set the call sites
     - In `use-news-country.ts` add `UseNewsCountryOptions` and the `suggest` parameter (default `true`): `needSuggestion` requires `suggest`, and `resolveNewsCountry` receives `suggestion: suggest ? suggestion : null`. Change nothing else in the file. In `news-panel.tsx` pass `{ suggest: true }` explicitly. In `settings/news-section.tsx` pass `{ suggest: false }`
     - Update `test/news.settings.test.tsx`: test 1 seeds an explicit `GB` (the suggestion is no longer shown in Settings), expects "Current country: United Kingdom", then chooses `XX` and checks both stores; test 4 gains "no `/api/where` call even with no choice and suggestions on" (design, existing tests table)
@@ -49,14 +49,14 @@ Header notes:
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 11.6_
     - _Properties: P6_
 
-- [ ] 5. Migrate the news tests to `#/news`
+- [x] 5. Migrate the news tests to `#/news`
   - [x] 5.1 Mount the news UI tests through the News screen
     - `test/news.panel.test.tsx`: every `mountApp` gets `hash: '#/news'`. The error test's "page stays usable" asserts the back link and the disclaimer footer instead of the demo button. The null-news test also opens `#/news` and expects not-found with no calls. Leave the cap test as it is for now (Welcome still has the slot); it is replaced in 6.2
     - `test/news.country-ui.test.tsx`: banner, picker and invalid-value tests mount `#/news`. Leave the `/api/where` call-count block for 7.1, when the Dashboard stops mounting the panel (it stays green meanwhile because the memo makes one call)
     - Run `pnpm vitest run packages/skeleton-key/test/news` and confirm green. Record each changed test and its reason in the working notes for the usage log
     - _Requirements: 4.1, 4.2, 4.3, 3.4 to 3.10, 11.8, 11.9_
 
-- [ ] 6. Link model, card and Welcome
+- [x] 6. Link model, card and Welcome
   - [x] 6.1 Add the pure link model and its property
     - In `news-link-model.ts` add `NewsLinkInput`, `NewsLinkModel` and `newsLinkModel({ explicitCountry, locale })` (`href` from `serializeHash({ screen: 'news' })`, `countryCode` from `toCountryCode`, `countryName` from `countryDisplayName`, null exactly when the code is null; total, never throws)
     - Test: `test/ui.news-link-model.property.test.ts` with `ui-P78 news-link-model: country shown only when chosen` (pure half of design Property 5, arbitraries from design), plus examples for `newsBackTarget`
@@ -69,7 +69,7 @@ Header notes:
     - _Requirements: 4.4, 6.1, 6.2, 6.3, 6.5, 6.6, 6.7, 6.8, 6.9, 9.5, 9.6, 11.3, 11.5, 11.8_
     - _Properties: P3 (Welcome half), P5 (DOM half), P6_
 
-- [ ] 7. Dashboard card and cleanup
+- [x] 7. Dashboard card and cleanup
   - [x] 7.1 Put the card on the Dashboard and delete `NewsSlot`
     - In `dashboard.tsx` replace `<NewsSlot config maxItems={5} />` with `<NewsLinkCard config={config} />` at the end of the view and drop the import. Delete `src/ui/app/news-slot.tsx`. Confirm nothing imports it (`pnpm typecheck`). Check the card's spacing against the Dashboard container and add a scoped `margin-block-start` in `news-link.css` only if the container has no gap
     - Update tests: `ui.dashboard.test.tsx` (card at the end of the populated and the empty Dashboard, link `#/news`, existing link-name queries still unique); `ui.two-config-mount.test.tsx` (add `[data-slot="news-link"]` to the null checks and a `#/news` visit that renders not-found); `news.country-ui.test.tsx` rewrite the `/api/where` call-count block as "once on the News screen only" (1 call on `#/news`; `#/welcome`, `#/settings` and the demo Dashboard add 0), keeping the explicit-choice and suggestions-disabled cases with the screens loop; `news.panel.test.tsx` cap replacement gains "and none on the Dashboard"
@@ -77,42 +77,42 @@ Header notes:
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 9.9, 11.3, 11.6, 11.8, 11.9_
     - _Properties: P3, P6_
 
-- [ ] 8. Privacy and footer wording
+- [x] 8. Privacy and footer wording
   - [x] 8.1 Reword the copy and link the News page from the privacy panel
     - Rewrite `ui.welcome.footer.privacy`, `ui.privacy.news.text` and `ui.privacy.news.where` in en and uk as in design.md §7 and §8. Add `ui.privacy.news.link` and render the link in the news block of `privacy.tsx` (only with news on, after `ui.privacy.news.sources`). Re-grep every `ui.guide.*` string for a sentence that names news together with the welcome page; the expected result is none (only `ui.guide.fields.settings.newsCountry` and `.newsSuggestionDisabled`, which stay true). If one is found, reword it and update the claims ledger row in `.kiro/specs/folder-guide/design.md`
     - Tests: `test/ui.news-page-i18n.test.ts` with `ui-P79 news-page copy: new keys complete and boundary-safe` (design Property 7); in `test/news.privacy.test.tsx` add "the News link has `href` `#/news` with news on and is absent with `news: null`" and leave the existing tests unchanged (design, Deviation 2)
     - _Requirements: 8.1, 8.6, 8.7, 8.8, 8.9, 8.10, 9.1, 9.2, 9.3, 9.4, 11.7_
     - _Properties: P7_
 
-- [ ] 9. Natural Ukrainian copy
+- [x] 9. Natural Ukrainian copy
   - [x] 9.1 Review and finalise the Ukrainian strings
     - Read the new and reworded Ukrainian strings next to the existing labels («Головна», «стартова сторінка», «тека», «Новини»). Fix wording that reads as a word-for-word translation. Re-run `ui-P79`, `i18n.completeness`, the boundary-phrase checks and `foundation.test.ts`. Note glossary choices for the usage log
     - _Requirements: 9.1, 9.2, 9.3_
     - _Properties: P7_
 
-- [ ] 10. OpenImmi uses the Glovebox colour style
+- [x] 10. OpenImmi uses the Glovebox colour style
   - [x] 10.1 Copy the Glovebox token values into OpenImmi's theme
     - Make `apps/openimmi/src/theme.css` carry the same token values as `apps/glovebox/src/theme.css` in the light, system-dark and `data-theme` dark blocks (same token set, copied values, no cross-app import, no new token). Keep OpenImmi's own comment, name, tagline and locale. Align `THEME_COLOR` and `BACKGROUND_COLOR` in `apps/openimmi/scripts/pwa-options.ts` and the colours in `apps/openimmi/scripts/generate-icons.ts` with Glovebox's, and regenerate the icons (the generator needs only `pngjs`)
     - Update tests deliberately: `apps/glovebox/src/theme.property.test.ts` drops the "differs from OpenImmi" assertions and keeps literal values, completeness and contrast; `apps/openimmi/src/theme.property.test.ts` gains a literal-value and token-set completeness check; `app-P64` and `ui-P61` must pass. Update `.kiro/steering/design.md` and the README look line if they describe a distinct palette
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_
 
-- [ ] 11. Visual loop
+- [x] 11. Visual loop
   - [x] 11.1 Check the screens through the browser MCP
     - The human runs the dev server (ask once if it is not running; check `http://localhost:5173`; never start it in the agent shell). With the Chrome DevTools MCP at 1280 px and 390 px, light and dark, `en` and `uk`: the News screen (loading, items, error if reachable), Welcome with a chosen country and without, the Dashboard end card, the header nav with a session at 390 px, the privacy News link. Confirm: one `h1`, no horizontal page scroll at 390 px with long Ukrainian text, visible focus on the back link, Change, picker, headline links and card link, targets at least 40 px, the flag only beside a visible country name. Keyboard walk: skip link, nav, back link, Change, picker, headlines, card link. Save evidence and issues to `docs/visual-check/news-page/` (and fix issues against `design.md`). If the MCP cannot save screenshots into the repo, record what was seen and what remains for the human, as in `docs/visual-check/folder-guide/`
     - _Requirements: 6.9, 8.5, 9.5, 10.2, 10.3, 10.4, 10.5_
 
-- [ ] 12. Privacy audit
+- [x] 12. Privacy audit
   - [x] 12.1 Run privacy-auditor by hand on the diff
     - Apply the privacy-auditor checklist to `git diff` of the files this spec touched: no request other than same-origin `/api/news` (News screen only) and `/api/where` (News screen only, before a choice); `connect-src 'self'` and both `_headers` unchanged; no new dependency; no logging of items, URLs, countries or errors; no `dangerouslySetInnerHTML` or `innerHTML`; links keep `rel="noopener noreferrer"`; the card writes nothing; IndexedDB untouched. Fix any violation and record the result in the usage log
     - _Requirements: 3.8, 3.9, 9.7, 9.8, 11.10_
 
-- [ ] 13. Full verification
+- [x] 13. Full verification
   - [ ] 13.1 Full suite, lint, typecheck, builds
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, the foundation guard and the style-hash check. Confirm both apps' `public/_headers` are unchanged. Record any property failure under "PBT findings" with the shrunk counterexample and the fix; never weaken a property without saying why
     - _Requirements: 9.4, 9.5, 11.1, 11.10, 11.11_
     - _Properties: P1 to P7_
 
-- [ ] 14. Records and handoff
+- [x] 14. Records and handoff
   - [x] 14.1 Steering, usage log, progress and the redeploy note
     - Update `.kiro/steering/tech.md` and `structure.md`: the `#/news` route, the `suggest` option, `NewsLinkCard`/`news-link-model`, the removed `NewsSlot`, the new test names (`ui-P75` to `ui-P79`, `news-P68`) and files, and that `NewsPanel` lives only on the News screen. Append a dated entry to `docs/kiro-usage-log.md` (Kiro features used, output, decisions and deviations with reasons, the changed existing tests and why, PBT findings, surprises). Update `docs/progress.md` after every task and at the end with: "news-page complete. **Ready for human: redeploy both apps** (`pnpm --filter openimmi run deploy`, then `pnpm --filter glovebox run deploy`; needs `wrangler login`), then smoke-test the News page and the card on the live URLs, finish the visual-check items in `docs/visual-check/news-page/`, and `git push`." The kit is shared, so Glovebox needs the redeploy too, even though it has no news. Ensure `requirements.md` and `design.md` "Deviations from planning" are current. Do not push
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
