@@ -240,3 +240,4 @@
 
 - 3 done (checkpoint: shared tooling and kit change): `pnpm vitest run apps/openimmi scripts` plus foundation guard and flag tests (26 files, 151 tests) pass; `pnpm lint` and `pnpm typecheck` clean. No fixes needed.
 - 7.1 done: `scripts/foundation-stats.ts` (`countNonBlankLines`, `foundationStats(root, deps)`, `runFoundationStats`; codes `KIT_NOT_FOUND`, `READ_FAILED`, neither prints a path; CLI exits 1 on error) and `scripts/foundation-stats.test.ts` (5 tests: exclusions, printed format, both codes). Real run: `Skeleton Key: 14135 lines · Glovebox: 158 · Openimmi: 438` (Glovebox still in progress). App names print as the folder name capitalised.
+- glovebox-app-and-starter 4.1 done: `apps/glovebox` scaffolded (package, tsconfig, vite config using root `makePwaOptions`, index.html, config.ts, main.tsx, en/uk locales). `pnpm install` and `pnpm --filter glovebox typecheck` pass; `defineApp` accepts the config. Next: 4.2.
