@@ -181,7 +181,7 @@ Conventions:
   - [x] 12.1 Capture the reference and compare the welcome page
     - Through the Chrome DevTools MCP, screenshot https://kept-jhjl.onrender.com/ and the local welcome page (start `pnpm --filter openimmi dev` or `wrangler dev` for the human if it is not running, never in this shell) at 1280 px, light. Record the differences and fixes in `docs/visual-check/welcome-vs-reference.md` and `docs/kiro-usage-log.md`, then fix them
     - _Requirements: 13.3_
-  - [~] 12.2 Sweep every route at 1280 and 390 px, light and dark, English and Ukrainian
+  - [x] 12.2 Sweep every route at 1280 and 390 px, light and dark, English and Ukrainian
     - With the demo vault loaded, visit welcome, dashboard, library, timeline, members, settings, privacy and each session-state screen. For each, save screenshots or notes under `docs/visual-check/` and list issues against `design.md` in `docs/visual-check/issues.md`. Check for clipped text, horizontal scrolling, focus ring visibility and 200% zoom at 1280 px
     - _Requirements: 6.5, 10.7, 13.1, 13.2, 13.4_
   - [~] 12.3 Fix every issue found and re-check

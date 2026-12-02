@@ -452,3 +452,7 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 - Kiro feature: Chrome DevTools MCP (screenshots of the Kept reference and local welcome page at 1280 px, light).
 - Decisions: fixed h1 style (the `.sk-heading` rule overrode the display-font base rule), main width and padding, card alignment and step number style, in CSS only. Details in `docs/visual-check/welcome-vs-reference.md`.
 - Deviation: the MCP refused file paths in the repo (outside its workspace roots), so screenshots were not saved to `docs/visual-check/`. Eyebrow-above-h1 ordering needs markup and is deferred.
+## 2026-12 ui-visual-refresh 12.2: route sweep
+- Kiro feature: Chrome DevTools MCP with in-page audit scripts (overflow, clipped text, focus ring, heading font) over 7 routes at 1280, 390 and 640 px (200% zoom), light and dark, en and uk. Notes in `docs/visual-check/sweep-notes.md`, issues in `docs/visual-check/issues.md`.
+- Findings: no horizontal scroll, clipping or missing focus ring. Open: brand name wraps at 390 px, demo banner icon stacks above text, kit icon map lacks `stamp`, `scan-line`, `syringe`, `folder-open`, narrow privacy column, small native inputs, no mobile nav scroll cue, h1 focus box.
+- Deviation: no screenshots saved (MCP cannot write into the repo). Session-state screens are unreachable with the demo vault, so they were not swept. `emulate` reloads the page and drops the demo vault, so the demo was reopened after each viewport change. No code changes made.
