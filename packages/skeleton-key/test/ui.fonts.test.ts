@@ -22,8 +22,8 @@ const parseFaces = (css: string): Face[] =>
 
 const covers = (face: Face, cp: number): boolean => face.ranges.some(([lo, hi]) => cp >= lo && cp <= hi);
 
-// Ukrainian-specific letters: Є І Ї Ґ and lower case є і ї ґ
-const UKRAINIAN = [0x0404, 0x0406, 0x0407, 0x0490, 0x0491, 0x0454, 0x0456, 0x0457];
+// Cyrillic letters outside the base Russian set: Є І Ї Ґ and lower case є і ї ґ
+const EXTENDED_CYRILLIC = [0x0404, 0x0406, 0x0407, 0x0490, 0x0491, 0x0454, 0x0456, 0x0457];
 
 describe('ui fonts: Source Serif 4 Cyrillic subset', () => {
   const subsets = ['cyrillic', 'cyrillic-ext'];
@@ -46,12 +46,12 @@ describe('ui fonts: Source Serif 4 Cyrillic subset', () => {
     }
   });
 
-  it("the package's own unicode-range for the cyrillic subset covers the Ukrainian letters", () => {
+  it("the package's own unicode-range for the cyrillic subset covers the extended Cyrillic letters", () => {
     for (const css of ['wght.css', 'wght-italic.css']) {
       const faces = parseFaces(readFileSync(new URL(css, pkgDir), 'utf8'));
       const face = faces.find((f) => /-cyrillic-wght-/.test(f.file));
       expect(face, `${css} cyrillic face`).toBeDefined();
-      for (const cp of UKRAINIAN) {
+      for (const cp of EXTENDED_CYRILLIC) {
         expect(covers(face as Face, cp), `${css} U+${cp.toString(16)}`).toBe(true);
       }
     }
@@ -61,7 +61,7 @@ describe('ui fonts: Source Serif 4 Cyrillic subset', () => {
     const faces = parseFaces(kitCss).filter((f) => /-cyrillic-wght-/.test(f.file));
     expect(faces).toHaveLength(2);
     for (const face of faces) {
-      for (const cp of UKRAINIAN) expect(covers(face, cp), `U+${cp.toString(16)}`).toBe(true);
+      for (const cp of EXTENDED_CYRILLIC) expect(covers(face, cp), `U+${cp.toString(16)}`).toBe(true);
     }
   });
 });

@@ -108,7 +108,7 @@ body {
   letter-spacing: var(--sk-eyebrow-tracking);
   text-transform: uppercase;
 }
-/* Long Ukrainian words and unbroken values wrap instead of clipping. */
+/* Long words in Cyrillic-script locales and unbroken values wrap instead of clipping. */
 .sk-wrap,
 .sk-card,
 .sk-chip {
