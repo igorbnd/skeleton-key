@@ -64,4 +64,14 @@ describe('validateAppConfig', () => {
   it('defineApp throws a message listing each code and pointer', () => {
     expect(() => defineApp(with_({ dataDir: 'x' as never }))).toThrow(/INVALID_DATA_DIR \/dataDir/);
   });
+  it('repositoryUrl: accepts https, rejects other schemes, credentials and whitespace', () => {
+    const ok = (u: string): boolean => !errors(with_({ repositoryUrl: u })).some((e) => e.pointer === '/repositoryUrl');
+    expect(ok('https://example.test/org/repo')).toBe(true);
+    expect(errors(fixtureConfig).some((e) => e.pointer === '/repositoryUrl')).toBe(false);
+    for (const bad of ['http://example.test/x', 'javascript:alert(1)', 'data:text/plain,x', 'ftp://example.test', 'https://u:p@example.test/', 'https://', 'https://example.test/ x', ' https://example.test', '']) {
+      expect(ok(bad)).toBe(false);
+    }
+    expect(errors(with_({ repositoryUrl: 'http://x.test' }))).toEqual([{ code: 'INVALID_CONFIG', pointer: '/repositoryUrl' }]);
+    expect(() => defineApp(with_({ repositoryUrl: 'http://x.test' }))).toThrow(/INVALID_CONFIG/);
+  });
 });

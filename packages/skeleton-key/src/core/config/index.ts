@@ -72,6 +72,11 @@ export interface AppConfig {
   demoVault: string;
   /** Optional italic tagline beside the app name. When set, the key must exist in every locale. */
   tagline?: MessageKey;
+  /**
+   * Optional public source repository, https only. The guide links to it when set.
+   * A plain config value: it can change when the project moves to another repository.
+   */
+  repositoryUrl?: string;
 }
 
 export type ConfigErrorCode =
@@ -85,6 +90,16 @@ export type ConfigError = CoreError<ConfigErrorCode>;
 /** The reserved category id for files whose folder matches no category. */
 export const UNCATEGORISED = 'uncategorised';
 
+/** True for an https URL with a host, no credentials, no whitespace or control characters. Never throws. */
+function isHttpsRepositoryUrl(value: string): boolean {
+  if (!value.startsWith('https://') || /[\s\u0000-\u001f\u007f]/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.username === '' && url.password === '' && url.hostname !== '';
+  } catch {
+    return false;
+  }
+}
 /** Check an AppConfig and collect every problem, not just the first. */
 export function validateAppConfig(config: AppConfig): Result<AppConfig, ConfigError[]> {
   const errors: ConfigError[] = [];
@@ -151,6 +166,9 @@ export function validateAppConfig(config: AppConfig): Result<AppConfig, ConfigEr
     }
   }
 
+  if (config.repositoryUrl !== undefined && !isHttpsRepositoryUrl(config.repositoryUrl)) {
+    add('INVALID_CONFIG', '/repositoryUrl');
+  }
   return errors.length === 0 ? ok(config) : err(errors);
 }
 

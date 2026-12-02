@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { categoriesFor, validateAgainstConfig, validateAppConfig } from '../src/core/config';
+import { categoriesFor, defineApp, validateAgainstConfig, validateAppConfig } from '../src/core/config';
 import { inferCategory, toRelPath } from '../src/core/paths';
 import type { Vault } from '../src/core/schema';
 import { appConfig, numRuns, vault } from './arbitraries';
@@ -86,6 +86,43 @@ describe('config properties', () => {
         });
         expect(got).toHaveLength(expectedCount);
         if (expectedCount === 0) expect(got).toEqual([]);
+      }),
+      { numRuns },
+    );
+  });
+  // Feature: folder-guide, Property 9: repositoryUrl validation
+  it('core-P47 config: repositoryUrl validation', () => {
+    const oracle = (s: string): boolean => {
+      if (/[\s\u0000-\u001f\u007f]/.test(s) || !s.startsWith('https://')) return false;
+      try {
+        const u = new URL(s);
+        return u.protocol === 'https:' && !u.username && !u.password && u.hostname.length > 0;
+      } catch {
+        return false;
+      }
+    };
+    const candidates = fc.oneof(
+      fc.webUrl({ validSchemes: ['https'] }),
+      fc.webUrl({ validSchemes: ['http'] }),
+      fc.webUrl({ validSchemes: ['https'], withQueryParameters: true }).map((u) => `${u} `),
+      fc.webUrl({ validSchemes: ['https'] }).map((u) => u.replace('https://', 'https://user:pw@')),
+      fc.constantFrom('javascript:alert(1)', 'data:text/plain,x', 'ftp://example.test/x', 'https://', '', 'https://a b.test'),
+      fc.string(),
+      fc.string().map((x) => `https://${x}`),
+    );
+    const baseErrors = validateAppConfig(fixtureConfig);
+    fc.assert(
+      fc.property(candidates, (s) => {
+        const config = { ...fixtureConfig, repositoryUrl: s };
+        const result = validateAppConfig(config);
+        const pointers = result.ok ? [] : result.error.filter((e) => e.pointer === '/repositoryUrl');
+        expect(pointers.length > 0).toBe(!oracle(s));
+        if (pointers.length > 0) expect(pointers).toEqual([{ code: 'INVALID_CONFIG', pointer: '/repositoryUrl' }]);
+        const others = result.ok ? [] : result.error.filter((e) => e.pointer !== '/repositoryUrl');
+        expect(others).toEqual(baseErrors.ok ? [] : baseErrors.error);
+        expect(defineApp === undefined).toBe(false);
+        if (oracle(s)) expect(() => defineApp(config)).not.toThrow();
+        else expect(() => defineApp(config)).toThrow(/\/repositoryUrl/);
       }),
       { numRuns },
     );

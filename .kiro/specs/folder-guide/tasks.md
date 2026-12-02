@@ -22,7 +22,7 @@ Header notes:
     - Do not wire the Shell yet
     - _Requirements: 1.1, 1.2, 1.3_
     - _Properties: P1 (extends ui-P56)_
-  - [ ] 1.2 Add `repositoryUrl` to `AppConfig` and validate it
+  - [x] 1.2 Add `repositoryUrl` to `AppConfig` and validate it
     - In `core/config/index.ts` add `repositoryUrl?: string` with a doc comment. In `validateAppConfig`, when set, require `startsWith('https://')`, `new URL` parses, `protocol === 'https:'`, empty `username` and `password`, non-empty `hostname`; otherwise `add('INVALID_CONFIG', '/repositoryUrl')`. Wrap parsing so no string can throw
     - Property test in `test/config.property.test.ts`: `core-P47 config: repositoryUrl validation` over `fc.webUrl()` mapped to https, http, `javascript:`, `data:`, `ftp:`, credentials, whitespace and control characters, the empty string and `fc.string()`; assert the exact accept/reject rule, no throw, no change to other pointers, an absent field validates as before, and `defineApp` throws with the same code and pointer. Add example tests in `test/config.test.ts`
     - _Requirements: 10.2, 10.3, 10.4, 10.5_

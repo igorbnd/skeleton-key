@@ -266,3 +266,4 @@
 
 ## Spec `folder-guide`
 - 1.1 done: `guide` route in `route.ts`, ui-P56 extended (route arbitrary, KNOWN_PATHS, example test); `HEADING_KEY.guide` and `ui.guide.title`, `ui.nav.guide` added so the Record type compiles. Property numbers checked: highest were ui-P66, core-P46, so ui-P67 and core-P47 stand.
+- 1.2 done: optional `AppConfig.repositoryUrl` validated in `validateAppConfig` (https, host, no credentials, no whitespace/control chars; `INVALID_CONFIG` at `/repositoryUrl`). `core-P47` passes at 1000 runs; example tests in `config.test.ts`. No PBT findings.
