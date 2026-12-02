@@ -310,3 +310,6 @@
 
 ## news-page 7.1
 - 7.1 done: Dashboard uses NewsLinkCard; news-slot.tsx deleted; CARDS_LANDED switch removed (news-P68 now full matrix); ui-P76 covers the Dashboard; dashboard and two-config tests updated.
+
+## news-page 8.1
+- 8.1 done: Reworded ui.welcome.footer.privacy, ui.privacy.news.text/.where (en, uk); ui.privacy.news.link + link in privacy block; ui-P79 test (ui.news-page-i18n.test.ts); news.privacy tests extended. Guide strings checked: none name news with the welcome page, no ledger change.

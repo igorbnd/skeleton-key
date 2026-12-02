@@ -78,7 +78,7 @@ Header notes:
     - _Properties: P3, P6_
 
 - [ ] 8. Privacy and footer wording
-  - [ ] 8.1 Reword the copy and link the News page from the privacy panel
+  - [x] 8.1 Reword the copy and link the News page from the privacy panel
     - Rewrite `ui.welcome.footer.privacy`, `ui.privacy.news.text` and `ui.privacy.news.where` in en and uk as in design.md §7 and §8. Add `ui.privacy.news.link` and render the link in the news block of `privacy.tsx` (only with news on, after `ui.privacy.news.sources`). Re-grep every `ui.guide.*` string for a sentence that names news together with the welcome page; the expected result is none (only `ui.guide.fields.settings.newsCountry` and `.newsSuggestionDisabled`, which stay true). If one is found, reword it and update the claims ledger row in `.kiro/specs/folder-guide/design.md`
     - Tests: `test/ui.news-page-i18n.test.ts` with `ui-P79 news-page copy: new keys complete and boundary-safe` (design Property 7); in `test/news.privacy.test.tsx` add "the News link has `href` `#/news` with news on and is absent with `news: null`" and leave the existing tests unchanged (design, Deviation 2)
     - _Requirements: 8.1, 8.6, 8.7, 8.8, 8.9, 8.10, 9.1, 9.2, 9.3, 9.4, 11.7_

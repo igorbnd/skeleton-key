@@ -56,6 +56,14 @@ describe('Privacy panel news block', () => {
     await openPrivacy(fixtureAppConfig.oneTypeNoNews);
     await screen.findByTestId('other-sites');
     expect(document.querySelector('[data-slot="privacy-news"]')).toBeNull();
+    expect(document.querySelector('a[href="#/news"]')).toBeNull();
+  });
+  it('links to the News page from the news block only when news is on', async () => {
+    installNewsFake();
+    await openPrivacy();
+    const link = await screen.findByRole('link', { name: en['ui.privacy.news.link'] });
+    expect(link.getAttribute('href')).toBe('#/news');
+    expect(link.closest('[data-slot="privacy-news"]')).not.toBeNull();
   });
   it('lists /api/news as a same-origin request with 0 other sites', async () => {
     const obs = stubObserver();

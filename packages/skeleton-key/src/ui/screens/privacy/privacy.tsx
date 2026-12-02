@@ -123,6 +123,11 @@ export function Privacy({ config }: { config: AppConfig }): ReactNode {
           <p>{t('ui.privacy.news.api')}</p>
           <p>{t('ui.privacy.news.where')}</p>
           <p>{t('ui.privacy.news.sources')}</p>
+          <p>
+            <a className="sk-link" href={serializeHash({ screen: 'news' })}>
+              {t('ui.privacy.news.link')}
+            </a>
+          </p>
         </section>
       ) : null}
       <ForgetFolder />
