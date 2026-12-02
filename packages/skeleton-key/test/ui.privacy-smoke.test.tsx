@@ -60,4 +60,8 @@ describe('Privacy panel smoke', () => {
     expect(await screen.findByText(en['ui.error.NETWORK_MONITOR_UNSUPPORTED'])).toBeTruthy();
     expect(screen.queryByTestId('other-sites')).toBeNull();
   });
+  it('links to the guide from "Where your data lives"', () => {
+    mountApp({ config: fixtureAppConfig.twoTypes, hash: '#/privacy' });
+    expect(screen.getByRole('link', { name: en['ui.privacy.guideLink'] }).getAttribute('href')).toBe('#/guide');
+  });
 });

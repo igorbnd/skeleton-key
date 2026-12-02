@@ -273,3 +273,4 @@
 - 2.1 done: `guide.tsx`, `toc.tsx`, `repository-link.tsx`, `field-tables.ts`, `guide.css` (tokens only). `ui.guide.test.tsx`: ui-P71, ui-P69 (DOM half), ui-P70, ui-P74 (capped at 50 runs), uk plural, back link, empty states. Test code must not contain app names or the word for the first audience (denylist scans tests): names are built by concatenation. Scrollable regions carry an eslint-disable for `no-noninteractive-tabindex` (keyboard scroll, WCAG 2.1.1).
 - 2.2 done: Shell wiring (`OPEN_ACCESS`, NAV item before privacy, `Guide` with `guideBackTarget(isOpen)`). `ui.guide-shell.test.tsx` (3 tests). The existing nav-link count in `ui.shell.test.tsx` went 6 to 7 (intended).
 - 3.1 done: `welcome/where-to-start.tsx` after the hero, before the cards (callout card with a plain list and a guide link), CSS in `welcome.css`; `ui.welcome-start.test.tsx`.
+- 4.1 done: guide link paragraph in the privacy panel; test added to `ui.privacy-smoke.test.tsx`.

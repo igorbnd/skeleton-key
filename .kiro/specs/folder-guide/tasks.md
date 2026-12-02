@@ -59,7 +59,7 @@ Header notes:
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
 - [ ] 4. Privacy panel link
-  - [ ] 4.1 Link the guide from "Where your data lives"
+  - [x] 4.1 Link the guide from "Where your data lives"
     - Add one paragraph after the `ui.privacy.metadata` paragraph in `screens/privacy/privacy.tsx` with a link to `serializeHash({ screen: 'guide' })`, label `ui.privacy.guideLink` (both languages). No other change
     - Tests: jsdom test for the link `href`; the network-monitor tests stay green
     - _Requirements: 3.1, 3.2_

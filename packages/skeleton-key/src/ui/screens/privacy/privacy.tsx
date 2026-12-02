@@ -8,6 +8,7 @@ import { groupByOrigin, observeNetwork } from '../../../platform/network-monitor
 import type { OriginGroup, ResourceEntryLike } from '../../../platform/network-monitor';
 import { useI18n } from '../../app/i18n-provider';
 import { useAnnounce } from '../../app/live-region';
+import { serializeHash } from '../../app/route';
 import { ForgetFolder } from '../settings/vault-data';
 import { initiatorList, summarizeGroups } from './model';
 import './privacy.css';
@@ -58,6 +59,11 @@ export function Privacy({ config }: { config: AppConfig }): ReactNode {
         </h2>
         <p>{t('ui.privacy.files')}</p>
         <p>{t('ui.privacy.metadata', { dataDir: config.dataDir })}</p>
+        <p>
+          <a className="sk-link" href={serializeHash({ screen: 'guide' })}>
+            {t('ui.privacy.guideLink')}
+          </a>
+        </p>
         <p>{t('ui.privacy.browser')}</p>
         <p>{t('ui.privacy.host')}</p>
       </section>
