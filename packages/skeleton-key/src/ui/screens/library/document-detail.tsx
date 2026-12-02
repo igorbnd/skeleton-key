@@ -83,7 +83,7 @@ export function DocumentDetail({ doc, vault, config, onSave, onSplit }: Document
   const canSplit = doc.files.length >= 2;
 
   return (
-    <form className="sk-detail" aria-labelledby={fid('h')} onSubmit={onSubmit} noValidate aria-busy={pending}>
+    <form className="sk-detail sk-card" aria-labelledby={fid('h')} onSubmit={onSubmit} noValidate aria-busy={pending}>
       <h2 id={fid('h')} className="sk-subheading">
         {t('ui.detail.title')}
       </h2>

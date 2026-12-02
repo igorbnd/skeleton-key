@@ -304,7 +304,7 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
         </p>
 
         {model.filtered.length === 0 ? (
-          <section className="sk-empty sk-lib-empty" aria-labelledby="sk-lib-nomatch">
+          <section className="sk-empty sk-lib-empty sk-card" aria-labelledby="sk-lib-nomatch">
             <h2 id="sk-lib-nomatch" className="sk-subheading">
               {t('ui.library.noMatch.title')}
             </h2>
@@ -349,7 +349,7 @@ export function LibraryView({ vault, config, today, revision, filter, onFilter, 
         {selectedDoc ? (
           <DocumentDetail key={selectedDoc.id} doc={selectedDoc} vault={vault} config={config} onSave={onSave} onSplit={setSplitPath} />
         ) : (
-          <div className="sk-empty sk-detail-empty">
+          <div className="sk-empty sk-detail-empty sk-card">
             <h2 className="sk-subheading">{t('ui.detail.empty.title')}</h2>
             <p className="sk-muted">{t('ui.detail.empty.body')}</p>
           </div>
@@ -431,7 +431,7 @@ function DocumentRow({ doc, selected, marked, onToggle, tabbable, categoryLabel,
         {marked ? <Check size={14} strokeWidth={2.25} /> : null}
       </span>
       <div className="sk-lib-row-body">
-        <p className="sk-lib-row-title">{doc.title}</p>
+        <p className="sk-lib-row-title sk-wrap">{doc.title}</p>
         <p className="sk-muted">
           {[categoryLabel, ...(members.length > 0 ? [members.join(', ')] : [])].join(' · ')}
         </p>
