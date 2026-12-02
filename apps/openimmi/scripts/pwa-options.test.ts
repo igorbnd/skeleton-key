@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { apiMatcher, decoderMatcher, demoVaultMatcher, pwaOptions } from './pwa-options';
+import { BACKGROUND_COLOR, THEME_COLOR, apiMatcher, decoderMatcher, demoVaultMatcher, pwaOptions } from './pwa-options';
 
 const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = pwaOptions.manifest as Record<string, unknown> & { icons: { src: string; type: string }[] };
@@ -10,6 +10,12 @@ const rules = pwaOptions.workbox?.runtimeCaching ?? [];
 const at = (path: string): { url: URL } => ({ url: new URL(`https://app.example${path}`) });
 
 describe('PWA options (Requirements 13.1 to 13.6, 16.2)', () => {
+  it('carries OpenImmi name and colours', () => {
+    expect(manifest.name).toBe('OpenImmi');
+    expect(manifest.theme_color).toBe(THEME_COLOR);
+    expect(manifest.background_color).toBe(BACKGROUND_COLOR);
+  });
+
   it('uses autoUpdate and a complete manifest', () => {
     expect(pwaOptions.registerType).toBe('autoUpdate');
     for (const k of ['name', 'short_name', 'start_url', 'display', 'theme_color', 'background_color']) {
