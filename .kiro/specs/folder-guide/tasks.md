@@ -90,7 +90,7 @@ Header notes:
     - _Properties: P3_
 
 - [ ] 8. Manual checklist
-  - [ ] 8.1 Add item 8 to `docs/testing/storage-manual.md`
+  - [x] 8.1 Add item 8 to `docs/testing/storage-manual.md`
     - Add section "8. Moved or renamed folder" with the three steps from the design and the same table shape, left unfilled. Add a line to section 3 that claim C31 stays conservative until it is filled. Note that filling 1.3, 3 and 8 is a human task and does not gate shipping. Update `docs/progress.md` with that note
     - _Requirements: 13.1, 13.2_
 

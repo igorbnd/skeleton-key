@@ -279,3 +279,4 @@
 - 5.3 done: `ui.guide-i18n.test.ts` gained ui-P68 (keys, slots, plurals, no orphans), product-name and no-`github.com` source scan, roadmap/invite/tested wording bans (en and uk), boundary phrases over every guide and start string. No PBT findings; foundation guard still passes.
 - 6.1 done: copy reviewed against ledger rows C1 to C37 (table in the usage log); one sentence softened (document numbers, C20).
 - 7.1 done: Ukrainian guide copy reviewed and aligned with existing uk labels (glossary in the usage log); ui-P68, boundary check and i18n completeness pass.
+- 8.1 done: `docs/testing/storage-manual.md` section 8 added (unfilled) and a line under section 3 for claim C31. Filling sections 1.3, 3 and 8 is a human task that does not gate shipping.

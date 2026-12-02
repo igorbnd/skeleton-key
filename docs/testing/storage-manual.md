@@ -49,6 +49,7 @@ For each item, fill in **Browser**, **Version** and **Date of last run** after r
 2. Expected: scan succeeds. Placeholder files (`*.gdoc`, `*.gsheet`, `~$*`) are not counted.
 3. Save twice from the playground. Expected: `written` both times. `backups/` contains the previous content, with names matching `vault-YYYYMMDDTHHMMSSZ.json` and no colons.
 4. Wait for the sync client to finish, then save again. Expected: no `CONFLICT` (see 5).
+5. The Guide's cloud section (claim C31 in `.kiro/specs/folder-guide/design.md`) stays conservative, with no "tested with" wording for any product, until this table has a date and a browser.
 
 | Browser | Version | Date of last run | Result |
 |---|---|---|---|
@@ -96,6 +97,14 @@ For each item, fill in **Browser**, **Version** and **Date of last run** after r
 |---|---|---|---|
 | | | | |
 
+## 8. Moved or renamed folder
+1. Open a folder and save once. Quit the browser, rename the top-level folder (or move it), and restart. Record what the remembered-folder state is (`needs-permission`, `denied` or an error) and whether Reconnect works.
+2. Choose the renamed folder again. Expected: the vault opens from the same `<dataDir>/vault.json`, and documents stay linked (paths are relative).
+3. Copy the whole folder elsewhere, once preserving modified times and once not, and open each copy. Expected: documents stay linked and the Unreviewed count does not grow.
+| Browser | Version | Date of last run | Result |
+|---|---|---|---|
+| | | | |
+Filling in 1.3, 3 and 8 is a human task and does not gate shipping. The result decides the final wording of claims C25 and C26 in the Guide.
 ## Known limitations
 
 ### Race between the conflict check and the write
