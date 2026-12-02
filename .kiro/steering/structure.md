@@ -36,3 +36,6 @@ scripts/               shared by all apps: demo-vault/ (generator, lock, CLI run
 - **Shared scripts (root `scripts/`):** apps keep one-line wrappers (`write-demo-vault.ts` with its template, `write-headers.ts`, `pwa-options.ts`). An extracted app (D-17) needs these scripts copied with it. Root devDependencies `tsx`, `pdf-lib`, `pngjs` and `@skeleton-key/kit` exist so the scripts resolve their imports; all are build-time only.
 - `scripts/create-app.ts <name>` copies `templates/starter` to `apps/<name>`, rewrites the tokens and the literal `"name": "starter"` in `package.json`, skips `*.test.ts(x)`, `node_modules` and `dist`, never overwrites. `scripts/ast-guard.ts` finds network calls, `console` and cross-app or kit-internal imports in app code (used by `apps/*/src/ast-guard.test.ts`).
 - Glovebox (`news: null`) never requests the flag chunk. `FlagProvider` takes an optional `onError(code)` callback; the kit never logs.
+
+## News page layout
+- `src/ui/screens/news/` also holds `news-screen.tsx`, `news-link-card.tsx`, `news-link-model.ts`, `news-link.css`. `src/ui/app/news-slot.tsx` no longer exists. `apps/openimmi/src/theme.css` carries the same token values as `apps/glovebox/src/theme.css`.

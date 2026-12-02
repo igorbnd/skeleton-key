@@ -57,3 +57,10 @@ TypeScript strict with `noUncheckedIndexedAccess`; pnpm workspaces; Vite; React;
 - Property tests with several `fc.assert` calls need an explicit test timeout (for example 300 s) at `FC_NUM_RUNS=1000`; the shared timeout is 60 s.
 ## Dependencies
 Every new dependency is justified in the spec design and checked for network calls and licence (MIT-compatible). Prefer none.
+
+## News page (news-page spec)
+- Headlines live on the kit screen `#/news` (`src/ui/screens/news/news-screen.tsx`, route `news`, open access, header nav item after Guide, gated by `config.news`; with `news: null` the route is not-found). `NewsPanel` is mounted only there (`hideHeading`, no cap). `NewsSlot` is deleted.
+- Welcome and the Dashboard show `NewsLinkCard` (`news-link-card.tsx`, `news-link-model.ts` with `newsLinkModel`, `newsBackTarget`; `data-slot="news-link"`). The card reads the stored choice only and shows a country only after an explicit choice.
+- `useNewsCountry(config, { suggest })`: default `true`; the News panel passes `true`, the card and Settings `false`. `/api/where` is requested only on the News screen, before a choice, once per page load.
+- Tests: `ui-P75` (`news.route-gating.property.test.tsx`), `ui-P76` (same file, Welcome and Dashboard quiet), `ui-P77` (`ui.news-nav.test.tsx`), `ui-P78` (`ui.news-link-model.property.test.ts` and the gating file), `ui-P79` (`ui.news-page-i18n.test.ts`), `news-P68` (`news.where-scope.property.test.tsx`), plus `news.screen.test.tsx`.
+- OpenImmi and Glovebox share one colour palette (human decision); each `theme.css` is its own copy.

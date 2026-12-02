@@ -113,7 +113,7 @@ Header notes:
     - _Properties: P1 to P7_
 
 - [ ] 14. Records and handoff
-  - [ ] 14.1 Steering, usage log, progress and the redeploy note
+  - [x] 14.1 Steering, usage log, progress and the redeploy note
     - Update `.kiro/steering/tech.md` and `structure.md`: the `#/news` route, the `suggest` option, `NewsLinkCard`/`news-link-model`, the removed `NewsSlot`, the new test names (`ui-P75` to `ui-P79`, `news-P68`) and files, and that `NewsPanel` lives only on the News screen. Append a dated entry to `docs/kiro-usage-log.md` (Kiro features used, output, decisions and deviations with reasons, the changed existing tests and why, PBT findings, surprises). Update `docs/progress.md` after every task and at the end with: "news-page complete. **Ready for human: redeploy both apps** (`pnpm --filter openimmi run deploy`, then `pnpm --filter glovebox run deploy`; needs `wrangler login`), then smoke-test the News page and the card on the live URLs, finish the visual-check items in `docs/visual-check/news-page/`, and `git push`." The kit is shared, so Glovebox needs the redeploy too, even though it has no news. Ensure `requirements.md` and `design.md` "Deviations from planning" are current. Do not push
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
 

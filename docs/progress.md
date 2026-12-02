@@ -325,3 +325,6 @@
 
 ## news-page 12.1
 - 12.1 done: privacy-auditor checklist on the diff: no new request beyond /api/news and /api/where (News screen only), no dependency or _headers change, no logging/innerHTML/inline style in added kit code, links keep rel noopener noreferrer, card writes nothing. No violations.
+
+## news-page complete
+- 14.1 done. Full suite at FC_NUM_RUNS=1000: 183 files / 1149 tests pass; lint, typecheck, build, style-hash pass; `_headers` unchanged. **Ready for human: redeploy both apps** (`pnpm --filter openimmi run deploy`, then `pnpm --filter glovebox run deploy`; needs `wrangler login`), then smoke-test the News page and the card on the live URLs, finish the visual-check items in `docs/visual-check/news-page/`, and `git push`. Note: build rewrites `apps/openimmi/public/demo-vault/_openimmi/vault.json` (left uncommitted).
