@@ -131,7 +131,7 @@ export function DashboardView({ vault, config, today, addFiles, model }: Dashboa
                     <li key={entry.id} className="sk-dash-row">
                       <StatusChip status={statusFor(entry)} />
                       <div className="sk-dash-row-body">
-                        <p className="sk-dash-row-title">{entry.title}</p>
+                        <p className="sk-dash-row-title sk-wrap">{entry.title}</p>
                         <p className="sk-muted">
                           {label !== undefined ? `${t(label as MessageKey)} · ` : ''}
                           <time dateTime={entry.date}>{formatIsoDate(entry.date, locale)}</time>

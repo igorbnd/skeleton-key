@@ -66,7 +66,7 @@ function ItemRow({ item, vault, config, onEdit, onDone, busy }: ItemRowProps): R
     <li className="sk-tl-row" data-status={status}>
       <StatusChip status={status} />
       <div className="sk-tl-row-body">
-        <p className="sk-tl-row-title">{entry.title}</p>
+        <p className="sk-tl-row-title sk-wrap">{entry.title}</p>
         <p className="sk-muted">
           {kind !== undefined ? `${t(kind.label as MessageKey)} · ` : ''}
           <time dateTime={entry.date}>{formatIsoDate(entry.date, locale)}</time>

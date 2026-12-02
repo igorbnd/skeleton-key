@@ -19,8 +19,9 @@
   gap: var(--sk-space-3);
   padding: var(--sk-space-5);
   border: 1px solid var(--sk-color-border);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-color-surface);
+  border-radius: var(--sk-radius-card);
+  background: var(--sk-color-surface-2);
+  box-shadow: var(--sk-shadow-low);
 }
 .sk-dash-empty p {
   margin: 0;
@@ -43,6 +44,7 @@ a.sk-button {
 }
 .sk-dash-count {
   display: inline-flex;
+  border-radius: var(--sk-radius-pill);
   align-items: center;
   min-height: 40px;
   text-decoration: none;
@@ -50,9 +52,11 @@ a.sk-button {
 .sk-dash-next {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--sk-color-border);
-  border-radius: var(--sk-radius-md);
+  border-radius: var(--sk-radius-card);
   background: var(--sk-color-surface);
+  box-shadow: var(--sk-shadow-low);
 }
 .sk-dash-row {
   display: flex;
@@ -65,7 +69,8 @@ a.sk-button {
 }
 .sk-dash-row .sk-chip {
   flex: none;
-  min-width: 9rem;
+  min-width: 8rem;
+  max-width: 100%;
 }
 .sk-dash-row-body p {
   margin: 0;
@@ -86,19 +91,31 @@ a.sk-button {
   align-items: center;
   gap: var(--sk-space-2);
   min-height: 40px;
+  padding: 0 var(--sk-space-3);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-pill);
+  background: var(--sk-color-surface);
   color: var(--sk-color-text);
+  text-decoration: none;
+}
+.sk-dash-warning:hover {
+  background: var(--sk-color-accent-faint);
 }
 .sk-dash-type-heading {
   display: flex;
   align-items: center;
   gap: var(--sk-space-2);
   margin: 0 0 var(--sk-space-2);
+  font-family: var(--sk-font-display);
   font-size: 1.1rem;
+  font-weight: 500;
 }
 .sk-dash-members {
+  overflow: hidden;
   border: 1px solid var(--sk-color-border);
-  border-radius: var(--sk-radius-md);
+  border-radius: var(--sk-radius-card);
   background: var(--sk-color-surface);
+  box-shadow: var(--sk-shadow-low);
 }
 .sk-dash-member {
   display: flex;
@@ -115,4 +132,10 @@ a.sk-button {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sk-space-2);
+}
+@media (max-width: 640px) {
+  .sk-dash-row {
+    flex-direction: column;
+    gap: var(--sk-space-2);
+  }
 }
