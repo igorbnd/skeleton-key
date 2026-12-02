@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { STATUS_TOKEN_PAIRS, contrastRatio } from '../src/ui/theme/contrast';
+import { CONTRAST_MATRIX, STATUS_TOKEN_PAIRS, contrastRatio } from '../src/ui/theme/contrast';
 import { numRuns } from './arbitraries';
 
 describe('ui-P54 contrast: every status token pair meets AA in both schemes', () => {
@@ -38,6 +38,25 @@ describe('ui-P60 contrast: ratio is symmetric and bounded', () => {
         expect(Number.isFinite(ratio)).toBe(true);
         expect(ratio).toBeGreaterThanOrEqual(1);
         expect(ratio).toBeLessThanOrEqual(21);
+      }),
+      { numRuns },
+    );
+  });
+});
+
+describe('ui-P61 contrast: every matrix pair meets its required ratio', () => {
+  // Only the kit theme is enabled here. App themes join in the app theme tasks.
+  const enabled = CONTRAST_MATRIX.filter((e) => e.theme === 'kit');
+  it('covers the kit theme in both schemes', () => {
+    expect(new Set(enabled.map((e) => e.scheme))).toEqual(new Set(['light', 'dark']));
+  });
+  it('ui-P61 contrast: contrastRatio(fg, bg) >= minRatio for every pair', () => {
+    // Feature: ui-visual-refresh, Property 2: Every token pair in the contrast matrix meets its required ratio
+    // **Validates: Requirements 1.3, 8.2, 12.1, 12.2, 12.3, 12.6**
+    fc.assert(
+      fc.property(fc.constantFrom(...enabled), (e) => {
+        const ratio = contrastRatio(e.fg, e.bg);
+        expect(ratio, `${e.theme} ${e.scheme}: ${e.name} (${e.fg} on ${e.bg})`).toBeGreaterThanOrEqual(e.minRatio);
       }),
       { numRuns },
     );
