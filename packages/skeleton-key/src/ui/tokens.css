@@ -111,7 +111,8 @@ body {
 /* Long words in Cyrillic-script locales and unbroken values wrap instead of clipping. */
 .sk-wrap,
 .sk-card,
-.sk-chip {
+.sk-chip,
+.sk-button {
   overflow-wrap: anywhere;
 }
 :where(a, button, input, select, textarea, summary, [role='button'], [tabindex]):focus-visible,
