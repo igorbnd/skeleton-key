@@ -50,7 +50,7 @@ Header notes:
     - _Properties: P6_
 
 - [ ] 5. Migrate the news tests to `#/news`
-  - [ ] 5.1 Mount the news UI tests through the News screen
+  - [x] 5.1 Mount the news UI tests through the News screen
     - `test/news.panel.test.tsx`: every `mountApp` gets `hash: '#/news'`. The error test's "page stays usable" asserts the back link and the disclaimer footer instead of the demo button. The null-news test also opens `#/news` and expects not-found with no calls. Leave the cap test as it is for now (Welcome still has the slot); it is replaced in 6.2
     - `test/news.country-ui.test.tsx`: banner, picker and invalid-value tests mount `#/news`. Leave the `/api/where` call-count block for 7.1, when the Dashboard stops mounting the panel (it stays green meanwhile because the memo makes one call)
     - Run `pnpm vitest run packages/skeleton-key/test/news` and confirm green. Record each changed test and its reason in the working notes for the usage log

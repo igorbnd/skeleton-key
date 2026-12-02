@@ -28,7 +28,7 @@ describe('Country_Banner wording', () => {
   it('words a suggestion as a proposal and stores nothing until the user chooses', async () => {
     const db = freshIndexedDb();
     const fake = installNewsFake({ where: 'GB', news: (c) => newsBody([item(1, { title: `News ${c}` })]) });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     await screen.findByText('News GB');
     expect(screen.getByText(interp(en['ui.news.banner.suggested'], { country: name('GB') }))).toBeTruthy();
     expect(screen.queryByText(interp(en['ui.news.banner.showing'], { country: name('GB') }))).toBeNull();
@@ -43,13 +43,13 @@ describe('Country_Banner wording', () => {
     const db = freshIndexedDb();
     await db.write(APP, 'newsCountry', 'GB');
     installNewsFake({ where: 'FR' });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     expect(await screen.findByText(interp(en['ui.news.banner.showing'], { country: name('GB') }))).toBeTruthy();
     expect(screen.queryByRole('button', { name: en['ui.news.banner.use'] })).toBeNull();
   });
   it('words the configured default as "Showing news for" with no suggestion', async () => {
     installNewsFake({ where: null });
-    mountApp({ config, env: freshIndexedDb().env });
+    mountApp({ config, hash: '#/news', env: freshIndexedDb().env });
     expect(await screen.findByText(/^Showing news for/)).toBeTruthy();
   });
 });
@@ -57,7 +57,7 @@ describe('Country picker', () => {
   it('moves focus into the dialog, returns it to Change, announces and refetches on a choice', async () => {
     const db = freshIndexedDb();
     const fake = installNewsFake({ where: 'GB' });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     await screen.findByText('Headline 1');
     const change = screen.getByRole('button', { name: en['ui.news.banner.change'] });
     fireEvent.click(change);
@@ -80,7 +80,7 @@ describe('Country picker', () => {
     const db = freshIndexedDb();
     await db.write(APP, 'newsCountry', 'gbr');
     installNewsFake({ where: null });
-    mountApp({ config, env: db.env });
+    mountApp({ config, hash: '#/news', env: db.env });
     await screen.findByText('Headline 1');
     expect(screen.getByText(interp(en['ui.news.banner.showing'], { country: name('XX') }))).toBeTruthy();
   });

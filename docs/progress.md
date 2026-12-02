@@ -298,3 +298,6 @@
 
 ## news-page 4.1
 - 4.1 done: suggest option (default true); panel true, Settings false; news-P68 matrix in news.where-scope.property.test.tsx with CARDS_LANDED switch; news.settings test updated (explicit GB seed, no where call with no choice).
+
+## news-page 5.1
+- 5.1 done: news.panel and news.country-ui (banner/picker) tests mount #/news; error test asserts back link and footer; null-news test checks #/news not-found. Cap test and where-count block left for 6.2/7.1.
