@@ -1,0 +1,9 @@
+{
+  "name": "__WRANGLER_NAME__",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": false }
+}
