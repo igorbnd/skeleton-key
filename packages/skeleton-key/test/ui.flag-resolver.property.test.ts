@@ -1,7 +1,10 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { flagsForCountries } from '../src/ui/primitives/flag-icon';
+import { projectFlags } from '../src/ui/primitives/flag-icon';
+import type { FlagNamespace } from '../src/ui/primitives/flag-icon';
 import { numRuns } from './arbitraries';
+const NAMESPACE = (await import('country-flag-icons/react/3x2')) as unknown as FlagNamespace;
+const flagsForCountries = (codes: readonly string[]) => projectFlags(NAMESPACE, codes);
 
 const RECOGNISED = ['GB', 'UA', 'DE', 'FR', 'PL', 'US'] as const;
 const UNRECOGNISED = ['ZZ', 'XX', 'QQ', 'AAA', 'G', '', '12', 'G1', '  ', 'U-A', 'ÜA'] as const;

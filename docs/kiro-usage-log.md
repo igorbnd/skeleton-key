@@ -522,3 +522,10 @@ Feature used: context-gatherer sub-agent plus direct reads of `apps/openimmi/scr
 15. **Schedule and cuts:** due Thu 3 Dec midday, now Wed 2 Dec. Cut order if behind: the starter generator's build test, then `create-app` polish; never cut Glovebox deploy, the README foundation section, `docs/foundation.md` or the foundation guard.
 
 Deviations from planning to record in the spec: shared generator and scripts live in root `scripts/` rather than per app; flags change is a kit fix inside this spec; Glovebox has no official notes.
+
+## 2026-12-02: glovebox-app-and-starter task 2.1 (lazy flag loading)
+- Baseline `pnpm --filter openimmi build` (before the change): main chunk `index-*.js` 888.20 kB (245.63 kB gzip).
+- After: main chunk 652.16 kB (190.88 kB gzip); the flag namespace is its own lazy chunk `3x2-*.js` 235.84 kB (53.93 kB gzip), fetched only when `codes` is non-empty.
+- `flag-icon.ts` now exports the pure `projectFlags(namespace, codes)` and an async `flagsForCountries(codes)` (returns `{}` with no import for empty codes; one dynamic `import()`, cached, a failed load is not cached). `FlagProvider` starts with an empty map and fills it after the effect resolves; a rejected import logs only the code `FLAG_LOAD_FAILED` and the country name stays as text.
+- Tests kept green minimally: `ui.flag-resolver.property.test.ts` now targets `projectFlags` (full retarget is task 2.2); `flag-icon.property.test.tsx` waits for the async flag (task 2.3 refines).
+- Build in this task ran while task 1.1 was moving scripts; it succeeded. Root `typecheck` and `lint` currently fail only in `apps/openimmi/scripts` and `src/app.smoke.test.tsx` from that in-flight move; the kit typecheck passes.

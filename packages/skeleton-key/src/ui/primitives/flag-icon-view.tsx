@@ -1,6 +1,6 @@
 // Decorative flag: the visible country name stays the accessible name (Req 7.2, 7.11).
 import { Flag as FallbackGlyph } from 'lucide-react';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { flagsForCountries } from './flag-icon';
 import type { FlagComponent } from './flag-icon';
@@ -17,7 +17,29 @@ export interface FlagProviderProps {
 
 /** Supplies the flag map for the codes an app configures. Without it every code shows the fallback. */
 export function FlagProvider({ codes, children }: FlagProviderProps): ReactNode {
-  return <FlagContext.Provider value={flagsForCountries(codes)}>{children}</FlagContext.Provider>;
+  const [flags, setFlags] = useState<Readonly<Record<string, FlagComponent>>>(EMPTY);
+  const codesKey = codes.join(',');
+  useEffect(() => {
+    if (codesKey === '') {
+      setFlags(EMPTY);
+      return;
+    }
+    let live = true;
+    flagsForCountries(codesKey.split(',')).then(
+      (loaded) => {
+        if (live) setFlags(loaded);
+      },
+      () => {
+        // Code only. The country name stays visible as text, so nothing else is needed.
+        console.error('FLAG_LOAD_FAILED');
+        if (live) setFlags(EMPTY);
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [codesKey]);
+  return <FlagContext.Provider value={flags}>{children}</FlagContext.Provider>;
 }
 
 export interface FlagIconProps {

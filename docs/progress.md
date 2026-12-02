@@ -229,3 +229,4 @@
 - All tasks complete. 978 tests at `FC_NUM_RUNS=1000`, lint, typecheck and build clean; CSP unchanged; 0 third-party requests. Not pushed (the human runs `git push`).
 - Deferred: eyebrow before the Welcome heading (needs shell markup), one unnamed small touch target, form-field id/name hint (6 fields), session-state screens not swept, 500 kB chunk warning.
 - Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter` (run its planning pass first). `apps/glovebox` has only `src/theme.css` and its parity test so far.
+- glovebox-app-and-starter 2.1 done: flags load lazily (OpenImmi main chunk 888.20 to 652.16 kB). Next: 2.2, 2.3.
