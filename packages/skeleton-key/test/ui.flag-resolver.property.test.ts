@@ -1,0 +1,69 @@
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import { flagsForCountries } from '../src/ui/primitives/flag-icon';
+import { numRuns } from './arbitraries';
+
+const RECOGNISED = ['GB', 'UA', 'DE', 'FR', 'PL', 'US'] as const;
+const UNRECOGNISED = ['ZZ', 'XX', 'QQ', 'AAA', 'G', '', '12', 'G1', '  ', 'U-A', 'ÜA'] as const;
+
+const mutateCase = (code: string, mode: number): string =>
+  mode === 0 ? code : mode === 1 ? code.toLowerCase() : ` ${code.toLowerCase()} `;
+
+const arbEntry = fc.oneof(
+  fc.tuple(fc.constantFrom(...RECOGNISED), fc.integer({ min: 0, max: 2 })).map(([c, m]) => ({
+    raw: mutateCase(c, m),
+    valid: c as string | null,
+  })),
+  fc.constantFrom(...UNRECOGNISED).map((raw) => ({ raw, valid: null as string | null })),
+);
+
+const arbInput = fc.array(arbEntry, { maxLength: 20 });
+
+const sortedKeys = (r: Readonly<Record<string, unknown>>): string[] => Object.keys(r).sort();
+
+describe('ui-P65 flag-icon: flagsForCountries is a pure, order-independent projection', () => {
+  // Feature: ui-visual-refresh, Property 6: flagsForCountries is a pure, order-independent projection
+  it('ui-P65 flag-icon: keys are exactly the recognised codes, regardless of order or duplicates', () => {
+    // **Validates: Requirements 7.8, 7.9**
+    fc.assert(
+      fc.property(
+        arbInput,
+        fc.integer(),
+        (entries, seed) => {
+          const raws = entries.map((e) => e.raw);
+          const expected = [...new Set(entries.flatMap((e) => (e.valid === null ? [] : [e.valid])))].sort();
+
+          const result = flagsForCountries(raws);
+          expect(sortedKeys(result)).toEqual(expected);
+          for (const key of Object.keys(result)) expect(typeof result[key]).toBe('function');
+
+          // Purity: same input twice gives the same keys and components.
+          const again = flagsForCountries(raws);
+          expect(sortedKeys(again)).toEqual(sortedKeys(result));
+          for (const key of Object.keys(result)) expect(again[key]).toBe(result[key]);
+
+          // Order independence: a rotated and reversed copy gives the same keys.
+          const shift = raws.length === 0 ? 0 : Math.abs(seed) % raws.length;
+          const permuted = [...raws.slice(shift), ...raws.slice(0, shift)].reverse();
+          expect(sortedKeys(flagsForCountries(permuted))).toEqual(expected);
+
+          // Dedup independence: removing duplicates of the normalised form changes nothing.
+          const seen = new Set<string>();
+          const deduped = raws.filter((r) => {
+            const k = r.trim().toUpperCase();
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          });
+          expect(sortedKeys(flagsForCountries(deduped))).toEqual(expected);
+        },
+      ),
+      { numRuns },
+    );
+  });
+
+  it('keeps recognised codes and drops invalid ones in a fixed example', () => {
+    const result = flagsForCountries(['gb', ' UA ', 'ZZ', 'GBR', '', 'gb']);
+    expect(sortedKeys(result)).toEqual(['GB', 'UA']);
+  });
+});
