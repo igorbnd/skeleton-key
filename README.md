@@ -3,7 +3,7 @@ Skeleton Key: a local-first, privacy-first template for record-keeping apps wher
 
 ## OpenImmi
 
-**Live:** https://openimmi.bondarenko-12.workers.dev
+**Live:** https://openimmi.bond777.workers.dev
 
 OpenImmi keeps immigration documents and key dates in one place for people and pets. You open a folder of your own files, and it gives you a library, a timeline of dates, calendar reminders (`.ics`) and a privacy panel. The first audience is Ukrainians in the UK, so the interface is in English and Ukrainian. It is an app built on the Skeleton Key kit: a config, a theme, locale files and a demo vault in `apps/openimmi/`.
 
