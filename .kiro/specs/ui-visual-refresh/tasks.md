@@ -191,8 +191,8 @@ Conventions:
     - On the demo vault, read the Privacy panel and DevTools network list through the MCP. Assert 0 requests to other origins, fonts and flags load from the app's origin, and no CSP violation appears in the console. Record the result in `docs/visual-check/issues.md`
     - _Requirements: 9.1, 9.3, 9.6_
 
-- [ ] 13. Privacy audit
-  - [~] 13.1 Run the privacy-auditor agent on the spec diff
+- [x] 13. Privacy audit
+  - [x] 13.1 Run the privacy-auditor agent on the spec diff
     - Invoke the `privacy-auditor` agent on `git diff` for this spec (dependencies, `_headers`, new CSS, new components). Fix every violation and record the result under "Privacy audit" in `docs/kiro-usage-log.md`
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.7_
 

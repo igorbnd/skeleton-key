@@ -463,3 +463,13 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 ## ui-visual-refresh 12.4 (third-party requests and CSP)
 - Chrome DevTools MCP against the production build served by `wrangler dev` (port 8799, started and stopped by this task) so the real `_headers` CSP applied. Privacy panel, `performance` resource entries and DevTools font/image requests all show one origin; fonts load from `/assets/`; flags are inline SVG; console has no CSP violation. `_headers` has an empty `git diff` after the build. Dev server on 5173 untouched. Vault rewrite from the build was reverted before commit. Details in `docs/visual-check/issues.md`.
 - Surprise: Chrome logs a form-field id/name issue (6 fields), noted as a follow-up.
+## ui-visual-refresh 13.1: Privacy audit
+- Kiro feature: privacy-auditor checklist (`.kiro/agents/privacy-auditor.json`, `privacy.md`, `storage.md`, architecture §9), applied manually. The custom agent could not be invoked from the task-execution sub-agent, so the checklist was run by hand over `git diff 23a55a2^..HEAD` (the `ui-visual-refresh:` commits, 64 files).
+- Checked, no violations (0 blockers, 0 warnings):
+  - Dependencies: two added, `@fontsource-variable/source-serif-4` 5.3.1 (OFL-1.1) and `country-flag-icons` 1.6.20 (MIT), both pinned, in `THIRD_PARTY_LICENSES.md`. The flag package's runtime SVG components contain no URLs, `fetch`, `XMLHttpRequest` or `sendBeacon`. Fontsource ships only static `.woff2` and CSS.
+  - Fonts: `fonts-display.css` uses only relative `url(../../node_modules/...woff2)`, bundled to same-origin `/assets/`. No remote `@import` or `https://` URL in any added line.
+  - CSP: `_headers` has no diff. `connect-src 'self'` and `font-src 'self'` are unchanged. 12.4 confirmed 0 third-party requests under the real CSP.
+  - Added code has no `fetch`, XHR, WebSocket, beacon, `console.*`, `dangerouslySetInnerHTML`, `indexedDB` or blob URL use. (The only XHR hit is a spy in `flag-icon.network.test.tsx` asserting none is made.)
+  - No storage, adapter or permission code touched, so create-only and user-gesture rules are unaffected. No new error values.
+  - Foundation: no domain words in the kit (guard test passes). Flag icons render inline SVG and are keyed by country code from config, not by vault data.
+- Fixes needed: none.
