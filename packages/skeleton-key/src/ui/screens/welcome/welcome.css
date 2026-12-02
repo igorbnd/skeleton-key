@@ -118,7 +118,6 @@
 }
 .sk-welcome-step-title {
   margin: 0;
-  font-family: var(--sk-font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.3;
