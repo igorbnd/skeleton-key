@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { err, ok, parseVault } from '@skeleton-key/kit/core';
 import type { IsoDate, Result } from '@skeleton-key/kit/core';
-import { openImmiConfig } from '../src/config';
-import { demoTemplate } from './demo-template';
-import type { DemoTemplate } from './demo-template';
-import { WATERMARK, generateDemoVault } from './generate-demo-vault';
-import type { GeneratorDeps, GeneratorErrorCode } from './generate-demo-vault';
+import { openImmiConfig } from '../../apps/openimmi/src/config';
+import { demoTemplate } from '../../apps/openimmi/scripts/demo-template';
+import type { DemoTemplate } from './types.ts';
+import { WATERMARK, generateDemoVault } from './generate.ts';
+import type { GeneratorDeps, GeneratorErrorCode } from './generate.ts';
 
 // Requirements 10.7, 10.8, 11.1-11.4, 11.9-11.13, 11.15.
 const TODAY = '2026-12-01' as IsoDate;
@@ -77,6 +77,18 @@ describe('generateDemoVault', () => {
     expect(r.error).toEqual({ code: 'INVALID_TEMPLATE', detail: '/documents/2/category' });
   });
 
+  it('INVALID_TEMPLATE with a pointer for an undeclared member type, and vault name and template id come from config', async () => {
+    const t = structuredClone(demoTemplate);
+    t.members[1]!.type = 'undeclared';
+    const bad = await generateDemoVault(TODAY, t, openImmiConfig, okEncoder);
+    expect(!bad.ok && bad.error).toEqual({ code: 'INVALID_TEMPLATE', detail: '/members/1/type' });
+    const good = await generateDemoVault(TODAY, demoTemplate, openImmiConfig, okEncoder);
+    if (!good.ok) throw new Error('fixture');
+    const parsed = parseVault(good.value.vaultText);
+    if (!parsed.ok) throw new Error('fixture');
+    expect(parsed.value.vault.name).toBe(openImmiConfig.name);
+    expect(parsed.value.vault.template).toBe(openImmiConfig.folderTemplates[0]?.id);
+  });
   it('INVALID_TEMPLATE for an unknown date kind, offset out of range and missing member', async () => {
     const mutate = (fn: (t: DemoTemplate) => void): Promise<Result<unknown, { code: GeneratorErrorCode; detail?: string }>> => {
       const t = structuredClone(demoTemplate);

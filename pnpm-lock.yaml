@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@skeleton-key/kit':
+        specifier: workspace:*
+        version: link:packages/skeleton-key
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -200,6 +203,12 @@ importers:
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
+      pdf-lib:
+        specifier: 1.17.1
+        version: 1.17.1
+      pngjs:
+        specifier: 7.0.0
+        version: 7.0.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

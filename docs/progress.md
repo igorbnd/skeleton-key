@@ -32,6 +32,8 @@
 - 19.1 done: NEWS KV namespace `5de5c483a4db41cca6849c9756fe2ae3` in `wrangler.jsonc` (wrangler's added `"remote": true` removed so `wrangler dev` stays local; config test now asserts a 32-hex id and no `remote`).
 - 19.2 done: deployed 2026-12-01, version c0f95058-f5ed-436d-85ad-2239d51448fb, cron `7 * * * *`. Push pending (blocked by the permission layer; human runs `git push`).
 - 19.3 partial: live `/api/news?country=GB` returns 200, `Cache-Control: public, max-age=900`, `{"configured":true,"items":[],"updatedAt":null}` (empty until the first cron run at 18:07 UTC); `/` carries the CSP with `connect-src 'self'`. Browser MCP check after the first refresh still to do.
+## Spec 5 `glovebox-app-and-starter`
+- 1.1 done: demo-vault generator moved to `scripts/demo-vault/` (`types.ts`, `png.ts`, `generate.ts`, `write-demo-vault.ts` with `main`/`nodeIo`; tests moved with it). Vault name and template id now come from `config` (OpenImmi demo vault name is now "OpenImmi"), data folder from `config.dataDir`, `DemoTemplate.members[].type` is `string`. `apps/openimmi/scripts/write-demo-vault.ts` is a thin wrapper that keeps `heifEncEncoder`. Root devDependencies added so root scripts resolve their imports: `@skeleton-key/kit` (workspace), `pdf-lib` 1.17.1, `pngjs` 7.0.0 (same pins as OpenImmi). 99 generator, lock, app-P61 and smoke tests pass; lint and typecheck clean.
 ## Next
 - (Done) spec 3b `openimmi-app`. The planning pass is in `docs/kiro-usage-log.md`. Spec 3b must put the pinned `style-src-elem 'sha256-…'` hash (from `scripts/check-style-hash.ts`) in `apps/openimmi/public/_headers`. The hash assumes a 0 scrollbar gap: check it with classic scrollbars, and use `scrollbar-gutter: stable` if it misses.
 

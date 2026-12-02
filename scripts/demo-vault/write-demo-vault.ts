@@ -1,15 +1,10 @@
-import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { err, ok } from '@skeleton-key/kit/core';
-import type { IsoDate } from '@skeleton-key/kit/core';
-import { openImmiConfig } from '../src/config';
-import { demoTemplate } from './demo-template';
-import type { DemoTemplate } from './demo-template';
-import { generateDemoVault } from './generate-demo-vault';
-import type { GeneratorDeps, GeneratorErrorCode } from './generate-demo-vault';
+import type { AppConfig, IsoDate } from '@skeleton-key/kit/core';
+import { generateDemoVault } from './generate.ts';
+import type { GeneratorDeps, GeneratorErrorCode } from './generate.ts';
+import type { DemoTemplate } from './types.ts';
 
 // Requirements 11.3, 11.9, 11.10, 11.14, 11.15, 1.5.
 // Output is limited to error codes and counts. Never print file names or paths.
@@ -24,7 +19,7 @@ so a normal build needs no extra tools. They are tracked by .demo-vault.lock.jso
 
   --regenerate-media  Re-render and overwrite every specimen file, then update the lock.
                       Needs heif-enc (brew install libheif). Use it only after changing
-                      scripts/demo-template.ts.
+                      the app's scripts/demo-template.ts.
   --help              Show this text.
 `;
 
@@ -124,31 +119,6 @@ export function recordingEncoder(inner: GeneratorDeps, sizes: number[]): Generat
   };
 }
 
-/** Real encoder: shells out to heif-enc, which reads PNG. Missing binary -> HEIF_ENCODER_MISSING. */
-export const heifEncEncoder: GeneratorDeps = {
-  encodeHeic: async (pngBytes) => {
-    const dir = await mkdtemp(join(tmpdir(), 'demo-heic-'));
-    const input = join(dir, 'in.png');
-    const output = join(dir, 'out.heic');
-    try {
-      await writeFile(input, pngBytes);
-      const code = await new Promise<'ok' | 'missing' | 'failed'>((resolve) => {
-        execFile('heif-enc', ['-q', '80', '-o', output, input], (e) => {
-          if (e === null) resolve('ok');
-          else resolve((e as NodeJS.ErrnoException).code === 'ENOENT' ? 'missing' : 'failed');
-        });
-      });
-      if (code === 'missing') return err<GeneratorErrorCode>('HEIF_ENCODER_MISSING');
-      if (code === 'failed') return err<GeneratorErrorCode>('WATERMARK_FAILED');
-      return ok(new Uint8Array(await readFile(output)));
-    } catch {
-      return err<GeneratorErrorCode>('WATERMARK_FAILED');
-    } finally {
-      await rm(dir, { recursive: true, force: true });
-    }
-  },
-};
-
 export interface CliIo {
   readText(path: string): Promise<string | undefined>;
   writeFile(path: string, data: Uint8Array | string): Promise<void>;
@@ -157,18 +127,23 @@ export interface CliIo {
 
 export type CliCode = GeneratorErrorCode | 'USAGE' | 'MEDIA_LOCK_MISSING' | 'MEDIA_LOCK_STALE' | 'WRITE_FAILED';
 
-export interface CliOptions {
+export interface WriteDemoVaultOptions {
+  /** The app's config: supplies the app id, name, data folder and the declared ids the template is checked against. */
+  config: AppConfig;
+  /** The app's demo template. */
+  template: DemoTemplate;
   argv: readonly string[];
   today: IsoDate;
   /** Absolute path of `public/demo-vault`. */
   outDir: string;
   io: CliIo;
   encoder: GeneratorDeps;
-  template?: DemoTemplate;
 }
+/** @deprecated Use WriteDemoVaultOptions. */
+export type CliOptions = WriteDemoVaultOptions;
 
 /** Returns the process exit code. Prints only codes and counts. */
-export async function runCli(o: CliOptions): Promise<number> {
+export async function runCli(o: WriteDemoVaultOptions): Promise<number> {
   const args = parseArgs(o.argv);
   if ('unknown' in args) {
     o.io.log('error USAGE (run with --help)');
@@ -178,7 +153,7 @@ export async function runCli(o: CliOptions): Promise<number> {
     o.io.log(HELP);
     return 0;
   }
-  const template = o.template ?? demoTemplate;
+  const { config, template } = o;
   const lockPath = join(o.outDir, LOCK_FILE);
   let encoder: GeneratorDeps;
   const recorded: number[] = [];
@@ -192,7 +167,7 @@ export async function runCli(o: CliOptions): Promise<number> {
     }
     encoder = lockedEncoder(state.lock.heicEncodedSizes);
   }
-  const r = await generateDemoVault(o.today, template, openImmiConfig, encoder);
+  const r = await generateDemoVault(o.today, template, config, encoder);
   if (!r.ok) {
     if (r.error.code === 'HEIF_ENCODER_MISSING') o.io.log('error HEIF_ENCODER_MISSING: install libheif (brew install libheif)');
     else o.io.log(`error ${r.error.code}`);
@@ -200,10 +175,10 @@ export async function runCli(o: CliOptions): Promise<number> {
   }
   try {
     // The in-memory demo is seeded only from the manifest, so the vault metadata file must be listed in it.
-    const vaultEntry = { path: `${openImmiConfig.dataDir}/vault.json` };
+    const vaultEntry = { path: `${config.dataDir}/vault.json` };
     const manifest = { files: [...r.value.manifest.files, vaultEntry].sort((a, b) => (a.path < b.path ? -1 : 1)) };
     await o.io.writeFile(join(o.outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-    await o.io.writeFile(join(o.outDir, '_openimmi', 'vault.json'), r.value.vaultText);
+    await o.io.writeFile(join(o.outDir, config.dataDir, 'vault.json'), r.value.vaultText);
     if (args.regenerateMedia) {
       for (const [path, content] of r.value.files) await o.io.writeFile(join(o.outDir, path), content);
       await o.io.writeFile(lockPath, `${JSON.stringify(buildLock(template, recorded), null, 2)}\n`);
@@ -225,7 +200,7 @@ export function localIsoDate(d: Date): IsoDate {
   return `${p(d.getFullYear(), 4)}-${p(d.getMonth() + 1)}-${p(d.getDate())}` as IsoDate;
 }
 
-const nodeIo: CliIo = {
+export const nodeIo: CliIo = {
   readText: async (path) => {
     try {
       return await readFile(path, 'utf8');
@@ -241,17 +216,11 @@ const nodeIo: CliIo = {
   log: (line) => console.log(line),
 };
 
-const isMain = process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1];
-if (isMain) {
-  const outDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'demo-vault');
-  // The single clock read for the whole run.
-  const today = localIsoDate(new Date());
-  runCli({ argv: process.argv.slice(2), today, outDir, io: nodeIo, encoder: heifEncEncoder }).then(
-    (code) => {
-      process.exitCode = code;
-    },
-    () => {
-      process.exitCode = 1;
-    },
-  );
+/** Shared CLI entry for an app wrapper. Sets the exit code. The single clock read for the run happens here. */
+export async function main(o: Pick<WriteDemoVaultOptions, 'config' | 'template' | 'outDir' | 'encoder'>): Promise<void> {
+  try {
+    process.exitCode = await runCli({ ...o, argv: process.argv.slice(2), today: localIsoDate(new Date()), io: nodeIo });
+  } catch {
+    process.exitCode = 1;
+  }
 }

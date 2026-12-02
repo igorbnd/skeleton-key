@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { err, ok } from '@skeleton-key/kit/core';
 import type { IsoDate } from '@skeleton-key/kit/core';
-import { demoTemplate } from './demo-template';
+import { openImmiConfig } from '../../apps/openimmi/src/config';
+import { demoTemplate } from '../../apps/openimmi/scripts/demo-template';
 import {
   buildLock,
   checkLock,
@@ -10,7 +11,7 @@ import {
   runCli,
   templateFiles,
   type CliIo,
-} from './write-demo-vault';
+} from './write-demo-vault.ts';
 
 // Requirements 11.3, 11.10, 11.14, 11.15.
 const TODAY = '2026-12-01' as IsoDate;
@@ -68,7 +69,7 @@ describe('localIsoDate', () => {
 describe('runCli', () => {
   it('--help prints usage and writes nothing', async () => {
     const m = memIo();
-    const code = await runCli({ argv: ['--help'], today: TODAY, outDir: OUT, io: m.io, encoder: failingEncoder });
+    const code = await runCli({ argv: ['--help'], today: TODAY, outDir: OUT, io: m.io, config: openImmiConfig, template: demoTemplate, encoder: failingEncoder });
     expect(code).toBe(0);
     expect(m.logs.join('\n')).toContain('--regenerate-media');
     expect(m.files.size).toBe(0);
@@ -76,16 +77,16 @@ describe('runCli', () => {
 
   it('default run writes only manifest and vault, using the lock', async () => {
     const m = memIo({ [`${OUT}/.demo-vault.lock.json`]: JSON.stringify(buildLock(demoTemplate, sizes)) });
-    const code = await runCli({ argv: [], today: TODAY, outDir: OUT, io: m.io, encoder: failingEncoder });
+    const code = await runCli({ argv: [], today: TODAY, outDir: OUT, io: m.io, config: openImmiConfig, template: demoTemplate, encoder: failingEncoder });
     expect(code).toBe(0);
     expect([...m.files.keys()].sort()).toEqual(
-      [`${OUT}/.demo-vault.lock.json`, `${OUT}/_openimmi/vault.json`, `${OUT}/manifest.json`].sort(),
+      [`${OUT}/.demo-vault.lock.json`, `${OUT}/${openImmiConfig.dataDir}/vault.json`, `${OUT}/manifest.json`].sort(),
     );
   });
 
   it('default run without a lock fails with a code and writes nothing', async () => {
     const m = memIo();
-    const code = await runCli({ argv: [], today: TODAY, outDir: OUT, io: m.io, encoder: failingEncoder });
+    const code = await runCli({ argv: [], today: TODAY, outDir: OUT, io: m.io, config: openImmiConfig, template: demoTemplate, encoder: failingEncoder });
     expect(code).toBe(1);
     expect(m.logs[0]).toContain('MEDIA_LOCK_MISSING');
     expect(m.files.size).toBe(0);
@@ -93,7 +94,7 @@ describe('runCli', () => {
 
   it('--regenerate-media with a missing encoder prints the install hint and writes nothing', async () => {
     const m = memIo();
-    const code = await runCli({ argv: ['--regenerate-media'], today: TODAY, outDir: OUT, io: m.io, encoder: failingEncoder });
+    const code = await runCli({ argv: ['--regenerate-media'], today: TODAY, outDir: OUT, io: m.io, config: openImmiConfig, template: demoTemplate, encoder: failingEncoder });
     expect(code).toBe(1);
     expect(m.logs.join('\n')).toContain('install libheif (brew install libheif)');
     expect(m.files.size).toBe(0);
@@ -101,7 +102,7 @@ describe('runCli', () => {
 
   it('--regenerate-media writes media and a lock; output never names files', async () => {
     const m = memIo();
-    const code = await runCli({ argv: ['--regenerate-media'], today: TODAY, outDir: OUT, io: m.io, encoder: fixedEncoder });
+    const code = await runCli({ argv: ['--regenerate-media'], today: TODAY, outDir: OUT, io: m.io, config: openImmiConfig, template: demoTemplate, encoder: fixedEncoder });
     expect(code).toBe(0);
     const lock = checkLock(m.files.get(`${OUT}/.demo-vault.lock.json`) as string, demoTemplate);
     expect(lock.kind).toBe('fresh');

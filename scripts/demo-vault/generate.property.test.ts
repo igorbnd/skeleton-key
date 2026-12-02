@@ -10,10 +10,10 @@ import {
   validateAgainstConfig,
 } from '@skeleton-key/kit/core';
 import type { IsoDate, Vault } from '@skeleton-key/kit/core';
-import { openImmiConfig } from '../src/config';
-import { demoTemplate } from './demo-template';
-import { generateDemoVault } from './generate-demo-vault';
-import type { GeneratorDeps } from './generate-demo-vault';
+import { openImmiConfig } from '../../apps/openimmi/src/config';
+import { demoTemplate } from '../../apps/openimmi/scripts/demo-template';
+import { generateDemoVault } from './generate.ts';
+import type { GeneratorDeps } from './generate.ts';
 
 // Property 61. Validates: Requirements 11.5, 11.6, 11.7, 11.8
 // Each run renders every demo file (twice for clause e), so the run count is

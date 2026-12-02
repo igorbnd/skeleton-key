@@ -11,7 +11,7 @@ import { buildCatalogue } from '@skeleton-key/kit/i18n';
 // D-14 exception, scoped to this test file in eslint.config.js: `mount-app` is kit test support and is not a public entry point.
 import { TEST_BASE_URL, TEST_TODAY, mountApp } from '../../../packages/skeleton-key/test/support/mount-app';
 import { demoTemplate } from '../scripts/demo-template';
-import { generateDemoVault } from '../scripts/generate-demo-vault';
+import { generateDemoVault } from '../../../scripts/demo-vault/generate.ts';
 import { openImmiConfig } from './config';
 const en = buildCatalogue('en', openImmiConfig.locales).t;
 const uk = buildCatalogue('uk', openImmiConfig.locales).t;
