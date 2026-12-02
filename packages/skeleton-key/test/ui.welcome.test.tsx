@@ -52,8 +52,7 @@ describe('Welcome', () => {
     }
     const footer = container.querySelector('.sk-welcome-footer') as HTMLElement;
     expect(within(footer).getByText(en['ui.welcome.footer.privacy'])).toBeTruthy();
-    const disclaimer = en['ui.welcome.footer.disclaimer'].replace('{appName}', withTemplate.name);
-    expect(within(footer).getByText(disclaimer)).toBeTruthy();
+
   });
   it('shows no raw message keys on the screen (5.9, 14.3)', () => {
     const { container } = mountApp({ config: withTemplate });

@@ -159,7 +159,6 @@ export function Welcome({ config }: { config: AppConfig }): ReactNode {
       </ol>
       <footer className="sk-welcome-footer">
         <p className="sk-wrap">{t('ui.welcome.footer.privacy')}</p>
-        <p className="sk-wrap">{t('ui.welcome.footer.disclaimer', { appName: config.name })}</p>
       </footer>
     </div>
   );

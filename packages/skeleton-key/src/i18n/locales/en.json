@@ -451,6 +451,5 @@
   "ui.welcome.steps.three.title": "Export reminders",
   "ui.welcome.steps.three.description": "Download a calendar file and add it to your own calendar.",
   "ui.welcome.footer.privacy": "No analytics, no telemetry. Only static files and public headlines are requested from the server.",
-  "ui.welcome.footer.disclaimer": "{appName} organises your records. It is not legal advice and is not affiliated with any government.",
   "ui.shell.logoLabel": "Shield logo"
 }
