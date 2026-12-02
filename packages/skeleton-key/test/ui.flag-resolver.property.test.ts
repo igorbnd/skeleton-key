@@ -26,7 +26,7 @@ const arbInput = fc.array(arbEntry, { maxLength: 20 });
 const sortedKeys = (r: Readonly<Record<string, unknown>>): string[] => Object.keys(r).sort();
 
 describe('ui-P65 flag-icon: projectFlags is a pure, order-independent projection', () => {
-  // Feature: glovebox-app-and-starter, Property 5 (ui-P65): flag projection is pure and order-independent
+  // Feature: ui-visual-refresh, Property 5 (ui-P65): flag projection is pure and order-independent
   it('ui-P65 flag-icon: keys are exactly the recognised codes, regardless of order or duplicates', () => {
     // **Validates: Requirements 7.1, 7.3**
     fc.assert(

@@ -185,7 +185,7 @@ Conventions for every task:
   - State that the products organise records and are not legal advice. Check that every non-live link resolves to a file in the repo.
   - _Requirements: 10.8, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10_
 
-- [ ] 11. Wrap-up
+- [x] 11. Wrap-up
   - [x] 11.1 Full suite, lint and foundation guard
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck` and `pnpm build`. Give multi-assert property tests an explicit timeout where needed (for example 300 s). Run the foundation guard (`packages/skeleton-key/test/foundation.test.ts`) and confirm the kit diff of this spec is limited to the flag change and generic re-exports.
     - Fix failures. For any property failure, record the shrunk counterexample, decide whether the code or the property is wrong, fix it and log it under "PBT findings". Do not weaken a property without saying why.
@@ -201,7 +201,7 @@ Conventions for every task:
     - Append a dated entry to `docs/kiro-usage-log.md`: Kiro features used, outputs, the deviations from planning with reasons, PBT findings, bundle sizes before and after, and surprises. Update `docs/progress.md` (spec complete, next step: the final phase in §7 of the runbook).
     - _Requirements: 7.6, 13.9_
 
-  - [-] 11.4 Push
+  - [x] 11.4 Push
     - Commit any remaining changes as `glovebox-app-and-starter: 11.4 wrap-up`. Push to the remote. Never force-push. If authentication fails, stop and ask the human.
     - _Requirements: 6.8_
 
