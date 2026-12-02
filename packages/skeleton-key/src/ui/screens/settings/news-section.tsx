@@ -6,6 +6,7 @@ import type { AppConfig } from '../../../core';
 import { errorMessageKey } from '../../app/error-message';
 import { useI18n } from '../../app/i18n-provider';
 import { useAnnounce } from '../../app/live-region';
+import { FlagIcon, FlagProvider } from '../../primitives/flag-icon-view';
 import { countryDisplayName } from '../news/country-name';
 import { CountryPicker } from '../news/country-picker';
 import { useNewsCountry } from '../news/use-news-country';
@@ -41,8 +42,11 @@ function NewsSectionInner({ config }: { config: AppConfig }): ReactNode {
   if (country === null) return null;
   const known = [config.news?.defaultCountry ?? country, country];
   return (
-    <>
-      <p>{t('ui.settings.news.current', { country: countryDisplayName(country, locale) })}</p>
+    <FlagProvider codes={known}>
+      <p className="sk-news-current">
+        <FlagIcon code={country} />
+        <span>{t('ui.settings.news.current', { country: countryDisplayName(country, locale) })}</span>
+      </p>
       <div>
         <button type="button" ref={changeRef} className="sk-button" onClick={() => setOpen(true)}>
           {t('ui.settings.news.change')}
@@ -73,6 +77,6 @@ function NewsSectionInner({ config }: { config: AppConfig }): ReactNode {
           {message.text}
         </p>
       ) : null}
-    </>
+    </FlagProvider>
   );
 }

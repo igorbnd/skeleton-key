@@ -4,6 +4,7 @@ import * as RadioGroup from '@radix-ui/react-radio-group';
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import { useI18n } from '../../app/i18n-provider';
+import { FlagIcon } from '../../primitives/flag-icon-view';
 import { Modal } from '../../primitives/modal';
 import { countryDisplayName, pickerCountries } from './country-name';
 
@@ -48,6 +49,7 @@ export function CountryPicker({ open, onOpenChange, current, countries, onChoose
               <RadioGroup.Item id={id} value={code} className="sk-news-picker-radio">
                 <RadioGroup.Indicator className="sk-news-picker-dot" />
               </RadioGroup.Item>
+              <FlagIcon code={code} />
               <label htmlFor={id}>
                 {countryDisplayName(code, locale)}
                 {code === current ? ` (${t('ui.news.picker.current')})` : ''}

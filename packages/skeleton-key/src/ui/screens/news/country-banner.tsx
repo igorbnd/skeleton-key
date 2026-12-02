@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useI18n } from '../../app/i18n-provider';
 import { useAnnounce } from '../../app/live-region';
 import { countryDisplayName } from './country-name';
+import { FlagIcon, FlagProvider } from '../../primitives/flag-icon-view';
 import { CountryPicker } from './country-picker';
 import './news.css';
 
@@ -31,7 +32,9 @@ export function CountryBanner({ country, source, countries, onChoose }: CountryB
   };
 
   return (
+    <FlagProvider codes={[...countries, country]}>
     <div className="sk-news-banner">
+      <FlagIcon code={country} size={20} />
       <p className="sk-news-banner-text">
         {source === 'suggested'
           ? t('ui.news.banner.suggested', { country: name })
@@ -58,5 +61,6 @@ export function CountryBanner({ country, source, countries, onChoose }: CountryB
         onChoose={choose}
       />
     </div>
+    </FlagProvider>
   );
 }

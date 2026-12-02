@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { AppConfig } from '../../core';
 import type { UiErrorCode } from '../errors';
+import { FlagProvider } from '../primitives/flag-icon-view';
 import { applyTheme } from '../theme';
 import '../tokens.css';
 import './shell.css';
@@ -28,7 +29,9 @@ export function SkeletonKeyApp({ config, onUiError, env }: SkeletonKeyAppProps):
     <I18nProvider config={config} {...(onUiError ? { onUiError } : {})}>
       <LiveRegionProvider>
         <SessionProvider config={config} {...(env ? { env } : {})}>
-          <Shell config={config} />
+          <FlagProvider codes={config.news === null ? [] : [config.news.defaultCountry]}>
+            <Shell config={config} />
+          </FlagProvider>
         </SessionProvider>
       </LiveRegionProvider>
     </I18nProvider>

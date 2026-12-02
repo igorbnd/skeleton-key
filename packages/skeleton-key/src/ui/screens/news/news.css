@@ -52,3 +52,8 @@
   border-radius: 999px;
   background: var(--sk-color-accent);
 }
+.sk-news-current {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+}
