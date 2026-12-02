@@ -97,7 +97,7 @@ Header notes:
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_
 
 - [ ] 11. Visual loop
-  - [ ] 11.1 Check the screens through the browser MCP
+  - [x] 11.1 Check the screens through the browser MCP
     - The human runs the dev server (ask once if it is not running; check `http://localhost:5173`; never start it in the agent shell). With the Chrome DevTools MCP at 1280 px and 390 px, light and dark, `en` and `uk`: the News screen (loading, items, error if reachable), Welcome with a chosen country and without, the Dashboard end card, the header nav with a session at 390 px, the privacy News link. Confirm: one `h1`, no horizontal page scroll at 390 px with long Ukrainian text, visible focus on the back link, Change, picker, headline links and card link, targets at least 40 px, the flag only beside a visible country name. Keyboard walk: skip link, nav, back link, Change, picker, headlines, card link. Save evidence and issues to `docs/visual-check/news-page/` (and fix issues against `design.md`). If the MCP cannot save screenshots into the repo, record what was seen and what remains for the human, as in `docs/visual-check/folder-guide/`
     - _Requirements: 6.9, 8.5, 9.5, 10.2, 10.3, 10.4, 10.5_
 

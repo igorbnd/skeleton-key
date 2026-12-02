@@ -319,3 +319,6 @@
 
 ## news-page 10.1
 - 10.1 done: OpenImmi theme.css now carries Glovebox's token values (3 blocks); PWA theme/background colours and icon generator colours aligned (#b3430b / #eef1f4), icons regenerated with pngjs only; glovebox theme test drops the 'differs' assertions and gains completeness; openimmi theme test gains literal and completeness checks; design.md steering and README updated.
+
+## news-page 11.1
+- 11.1 done: Dev server was running. Checked News screen, Welcome card, privacy link and new palette in dark/en; findings in docs/visual-check/news-page/news-page.md. Light, uk, 390 px nav, keyboard walk and real items left for the human.
