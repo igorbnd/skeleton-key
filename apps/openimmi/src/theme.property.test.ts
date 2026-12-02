@@ -47,6 +47,16 @@ const appOwnPairs: NamedPair[] = [
   ...ownPairs('light', blockFor(`:root[data-theme='light']`)),
   ...ownPairs('dark', blockFor(`:root[data-theme='dark']`)),
 ];
+// The theme's own status tokens (the Kept look sets them in theme.css).
+const themeStatusPairs: NamedPair[] = (['light', 'dark'] as const).flatMap((scheme) => {
+  const d = blockFor(`:root[data-theme='${scheme}']`);
+  return ['overdue', 'due-soon', 'upcoming', 'done'].map((st) => ({
+    scheme,
+    name: `theme status-${st} on its tint`,
+    fg: d[`--sk-color-status-${st}-fg`] ?? '',
+    bg: d[`--sk-color-status-${st}-bg`] ?? '',
+  }));
+});
 
 const statusPairs: NamedPair[] = STATUS_TOKEN_PAIRS.map((p) => ({
   scheme: p.scheme,
@@ -58,7 +68,7 @@ const statusPairs: NamedPair[] = STATUS_TOKEN_PAIRS.map((p) => ({
 describe('theme.css', () => {
   it('app-P64 theme: AA contrast', () => {
     fc.assert(
-      fc.property(fc.constantFrom(...statusPairs, ...appOwnPairs), (pair) => {
+      fc.property(fc.constantFrom(...statusPairs, ...themeStatusPairs, ...appOwnPairs), (pair) => {
         const ratio = contrastRatio(pair.fg, pair.bg);
         expect(
           ratio >= MIN_RATIO,

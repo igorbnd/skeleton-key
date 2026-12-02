@@ -26,7 +26,7 @@ function parseRules(source: string): Rule[] {
 }
 
 const rules = parseRules(stripped);
-const OVERRIDDEN = ['--sk-color-accent', '--sk-color-accent-contrast', '--sk-color-surface'].sort();
+const REQUIRED = ['--sk-color-bg', '--sk-color-surface', '--sk-color-text', '--sk-color-accent', '--sk-color-accent-hover', '--sk-color-accent-contrast', '--sk-color-focus', '--sk-color-nav-active-bg', '--sk-color-nav-active-fg', '--sk-color-status-overdue-fg', '--sk-color-status-done-bg'];
 
 function declsFor(predicate: (selector: string) => boolean): Record<string, string> {
   const out: Record<string, string> = {};
@@ -39,8 +39,11 @@ describe('theme.css', () => {
   const darkAttr = declsFor((s) => s.startsWith(`:root[data-theme='dark']`));
   const darkMedia = declsFor((s) => s.includes(`:not([data-theme='light'])`));
 
-  it('overrides exactly accent, accent-contrast and surface in light, dark and prefers-color-scheme (9.1, 9.2)', () => {
-    for (const block of [light, darkAttr, darkMedia]) expect(Object.keys(block).sort()).toEqual(OVERRIDDEN);
+  it('overrides the same colour tokens in light, dark and prefers-color-scheme (9.1, 9.2)', () => {
+    for (const block of [light, darkAttr, darkMedia]) {
+      for (const name of REQUIRED) expect(block[name], name).toBeDefined();
+      expect(Object.keys(block).sort()).toEqual(Object.keys(light).sort());
+    }
     expect(css).toContain('@media (prefers-color-scheme: dark)');
     expect(darkAttr).toEqual(darkMedia);
   });
