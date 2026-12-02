@@ -79,7 +79,7 @@ Header notes:
     - _Properties: P3_
 
 - [ ] 6. Copy review against the claims ledger
-  - [ ] 6.1 Check every sentence against the ledger
+  - [x] 6.1 Check every sentence against the ledger
     - Read every `ui.guide.*` English string against the ledger rows C1 to C37. Remove or soften any sentence that goes beyond its row, in particular: no "tested with", "supported", "certified" or "works with" for any product; no browser list per mode; no statement about what the browser does after a rename or move; rename detection says size and modified time only; the cloud section separates "works today" and "not covered" and says only that direct cloud integration is not part of this version; the source section has one licence sentence and the link, with no wording about contributing. Record the check (row per section) in `docs/kiro-usage-log.md`
     - _Requirements: 5.3, 8.1, 8.4, 8.6, 8.7, 8.9, 8.10, 9.2_
 

@@ -574,3 +574,18 @@ Deviations from planning to record in the spec: shared generator and scripts liv
 **Bundle sizes (main chunk, gzip):** OpenImmi before the flag change 888.20 kB (245.63); after 652.16 kB (190.88), with the flags as a separate lazy chunk 235.84 kB (53.93). Glovebox main chunk 644.76 kB (188.62); it never requests the flag chunk at runtime, though the service worker precaches it. The 500 kB chunk warning remains (known, deferred).
 
 **Surprises:** the 6.4 integration test caught a real `create-app` bug that unit tests missed. The Glovebox URL is under `bond777`, not `bondarenko-12` as an older progress note said. Every build rewrites the OpenImmi demo-vault dates, which dirties the tree.
+## 2026-12-03: folder-guide 6.1 copy review against the claims ledger
+Every `ui.guide.*` English string was read against ledger rows C1 to C37 (design.md). One change: `ui.guide.format.numbers` said disk encryption "is the way to protect" the numbers, which goes beyond C20; it now says "Use disk encryption and account protection on your device and drive" (uk the same).
+| Section | Ledger rows | Result |
+|---|---|---|
+| choose | C1, C4, C5, C6, C21 | within ledger. Refused folders: "may refuse some system folders", none named. Limit comes from `DEFAULT_MAX_FILES`. |
+| structure | C2, C3 | within ledger. The create action is described in the Library empty state, read-write only, folders only, after confirmation. Category rule limited to new files. |
+| contents | C7, C8, C9 | within ledger. No claim about browsers per mode. |
+| writes | C10 to C13 | within ledger. Paths and counts from constants (`MAX_BACKUPS`, `BACKUP_NAME_PATTERN`). |
+| format | C14 to C22 | within ledger after the change above. Hand-editing guidance follows `parseVault` rules. |
+| moves | C23 to C27 | rename detection says size and modified time only. Nothing about what the browser does after a rename or move (C26 stays a plain "choose the folder again"). |
+| cloud | C6, C27 to C31, C35 | "works today" and "not covered" are separate. No "tested", "supported", "certified" or "works with" (a test bans them in en and uk). One neutral sentence: direct cloud integration is not part of this version. |
+| modes | C32, C33 | reuses `platform.mode.*`. No browser names, no mobile. |
+| boundaries | C12, C34 | within ledger. |
+| source | C36, C37 | one licence sentence and the link. No invitation words (test-enforced). |
+Welcome start block: C1, C2, C7, C9, within ledger.

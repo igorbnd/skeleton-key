@@ -277,3 +277,4 @@
 - 5.1 done: `repositoryUrl: https://github.com/igorbnd/skeleton-key` set in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts` (the origin remote without `.git`, as instructed; **the human should confirm it**). Starter left unset. App config, ast-guard and create-app tests pass.
 - 5.2 done: `docs/foundation.md` notes the Guide and the `ui.guide.example.*` override (the `repositoryUrl` row landed in 1.3). Doc tests pass.
 - 5.3 done: `ui.guide-i18n.test.ts` gained ui-P68 (keys, slots, plurals, no orphans), product-name and no-`github.com` source scan, roadmap/invite/tested wording bans (en and uk), boundary phrases over every guide and start string. No PBT findings; foundation guard still passes.
+- 6.1 done: copy reviewed against ledger rows C1 to C37 (table in the usage log); one sentence softened (document numbers, C20).

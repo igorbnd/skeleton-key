@@ -590,7 +590,7 @@
   "ui.guide.fields.settings.newsCountry": "Country code for news, where the app shows news. Optional.",
   "ui.guide.fields.settings.newsSuggestionDisabled": "true when you turned off the country suggestion. Optional.",
   "ui.guide.format.dates": "Dates are YYYY-MM-DD text with no time or time zone. recurrence is null or an object with every and unit. Expiry dates that come from a document’s expiresOn are not stored in dates.",
-  "ui.guide.format.numbers": "Document numbers are stored as plain text in vault.json. They are masked only on screen. Disk encryption and account protection on your device and drive are the way to protect them.",
+  "ui.guide.format.numbers": "Document numbers are stored as plain text in vault.json. They are masked only on screen. Use disk encryption and account protection on your device and drive.",
   "ui.guide.format.noContent": "The app never reads inside your files, so search covers metadata only. Settings can export the vault as {configId}-vault.json and import it again.",
   "ui.guide.format.edit.heading": "Editing by hand",
   "ui.guide.format.edit.intro": "You can edit vault.json in a text editor. Reload the app afterwards. Saving over a changed file opens the conflict screen.",
