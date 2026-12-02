@@ -21,3 +21,25 @@ describe('ui-P54 contrast: every status token pair meets AA in both schemes', ()
     );
   });
 });
+
+const channel = fc.integer({ min: 0, max: 255 });
+const hexColour = fc
+  .tuple(channel, channel, channel)
+  .map(([r, g, b]) => `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`);
+
+describe('ui-P60 contrast: ratio is symmetric and bounded', () => {
+  it('ui-P60 contrast: contrastRatio(a, b) === contrastRatio(b, a) and lies in [1, 21]', () => {
+    // Feature: ui-visual-refresh, Property 1: Contrast is symmetric and bounded
+    // **Validates: Requirements 12.4**
+    fc.assert(
+      fc.property(hexColour, hexColour, (a, b) => {
+        const ratio = contrastRatio(a, b);
+        expect(ratio).toBe(contrastRatio(b, a));
+        expect(Number.isFinite(ratio)).toBe(true);
+        expect(ratio).toBeGreaterThanOrEqual(1);
+        expect(ratio).toBeLessThanOrEqual(21);
+      }),
+      { numRuns },
+    );
+  });
+});
