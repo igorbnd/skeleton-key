@@ -599,3 +599,16 @@ Applied `.kiro/agents/privacy-auditor.json` by hand to `git diff 0254ba3..HEAD` 
 - Files: no delete or overwrite API; the only storage change exports `MAX_BACKUPS` (value 10).
 - Only `target="_blank"` is on the config-supplied folder-template link, with `noopener noreferrer`, the same pattern as the Library's create-folders dialog.
 - Kit source holds no repository URL (a test scans `src` for `github.com`); the URL lives in the two app configs.
+## 2026-12-03: folder-guide complete
+**Kiro features used:** spec workflow (requirements, design with a claims ledger, tasks), property-based testing (core-P47, ui-P56 extended, ui-P67 to ui-P74), steering, Chrome DevTools MCP for a partial visual check.
+**Outputs:** `#/guide` screen (ten sections, TOC, annotated example vault, field reference tables), "Where do I start?" welcome block, privacy panel link, `AppConfig.repositoryUrl`, `MAX_BACKUPS` export, manual checklist item 8, about 180 en and uk strings.
+**Deviations and decisions:**
+- Added `MEMBER_KEY_DOCS` (seventh record) because the example shows a member; the requirement named six.
+- The example sets every optional key so runtime key sets equal the typed records (settings carries `newsCountry: ZZ`).
+- The `repositoryUrl` row in `docs/foundation.md` landed in task 1.3, not 5.2, because the doc-coverage test failed right after 1.2.
+- `HEADING_KEY.guide` and two keys were added in 1.1 so the `Record<Screen, ...>` type compiled before the Shell wiring.
+- Sticky TOC got `max-height` and `overflow-y: auto` after the visual check.
+- Repository URL `https://github.com/igorbnd/skeleton-key` is the origin remote without `.git`; to be confirmed by the human.
+**PBT findings:** ui-P72 first version expected an alias shadowed by an earlier category to appear in the later category's row. The design says the opposite (`inferCategory` first match wins; a shadowed alias is never advertised under the later category), so the property was wrong. Corrected to assert the alias is absent from the later row; code unchanged. No other counterexamples at 1000 runs.
+**Surprises:** the MCP browser tool could not save screenshots into the repository (workspace roots). The shell wrapper rejected a command that combined a heredoc with file edits and commits; separate calls worked.
+**Verification:** `FC_NUM_RUNS=1000 pnpm test` 177 files, 1098 tests pass; lint, typecheck, build and style-hash check pass; both apps' `_headers` unchanged.

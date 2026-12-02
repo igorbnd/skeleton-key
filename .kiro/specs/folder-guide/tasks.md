@@ -16,7 +16,7 @@ Header notes:
 
 ## Tasks
 
-- [ ] 1. Route, config field and pure model
+- [x] 1. Route, config field and pure model
   - [x] 1.1 Add the `guide` route and extend ui-P56
     - In `ui/app/route.ts` add `{ screen: 'guide' }` to `Route`, `case '/guide'` to `parseHash`; `serializeHash` needs no change. Add `'/guide'` to `KNOWN_PATHS` and `{ screen: 'guide' }` to the route arbitrary in `test/ui.route.property.test.ts`, and add example assertions that `#/guide` and `#/guide?x=1` parse to the guide route and that unknown screens still give `not-found`
     - Do not wire the Shell yet
@@ -41,7 +41,7 @@ Header notes:
     - _Requirements: 7.4, 7.5, 7.6, 7.7, 7.8_
     - _Properties: P2, P3 (record half)_
 
-- [ ] 2. The Guide screen and shell wiring
+- [x] 2. The Guide screen and shell wiring
   - [x] 2.1 Render the Guide
     - Create `guide.tsx`, `toc.tsx` (activation scrolls with `scrollIntoView()` and focuses the `h2` with `tabIndex={-1}`, leaves the hash at `#/guide`, `href` is the route hash), `repository-link.tsx` (renders nothing when `repositoryLink(config)` is null), and `guide.css` (tokens only, `scroll-margin-top`, sticky TOC on wide screens, normal block on narrow). `Guide({ config, backTo })` renders back link, intro, TOC, ten sections, empty-state sentences, the inline `ui.guide.example.unavailable` notice, and the closing link to `#/privacy`. Notes use an icon and a visible word. No `dangerouslySetInnerHTML`
     - Tests in `test/ui.guide.test.tsx` (jsdom, run from the repo root): `ui-P71 guide: renders for any valid config` and `ui-P69 guide: anchors unique and TOC targets exist` (DOM half; click leaves `window.location.hash` at `#/guide` and moves focus), `ui-P70 guide: no hard-coded app names or data folders` (random `dataDir` and `id`; en and uk), no fetch (the fetch guard), plural rendering in uk, and `ui-P74 guide: repository link renders only when set` (set and unset). `numRuns` capped at 50
@@ -52,19 +52,19 @@ Header notes:
     - Tests in `test/ui.guide.test.tsx`: Guide reachable with no session, with a demo session and in a blocking state; header has a Guide item with `aria-current="page"` when a session is open; with no session the header has no nav and no Guide item; back link `href` is `#/welcome` with no session and `#/dashboard` with one. Run `ui.shell` and `ui.two-config-mount` tests
     - _Requirements: 1.4, 1.5, 1.6, 1.7, 1.9_
 
-- [ ] 3. Welcome block
+- [x] 3. Welcome block
   - [x] 3.1 Add the "Where do I start?" block
     - Create `screens/welcome/where-to-start.tsx` (eyebrow, title, plain list of three lines, link whose `href` is `serializeHash({ screen: 'guide' })`) and render it after the hero in `welcome.tsx`, before the card grid. Add `ui.welcome.start.*` keys in both languages; line two shows `config.dataDir` through the `{dataDir}` slot
     - Tests: jsdom test that it renders with no session, shows the config's `dataDir`, links to `#/guide`, makes no request, and that the existing steps list is unchanged
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 4. Privacy panel link
+- [x] 4. Privacy panel link
   - [x] 4.1 Link the guide from "Where your data lives"
     - Add one paragraph after the `ui.privacy.metadata` paragraph in `screens/privacy/privacy.tsx` with a link to `serializeHash({ screen: 'guide' })`, label `ui.privacy.guideLink` (both languages). No other change
     - Tests: jsdom test for the link `href`; the network-monitor tests stay green
     - _Requirements: 3.1, 3.2_
 
-- [ ] 5. Repository link in the apps, docs and wording guards
+- [x] 5. Repository link in the apps, docs and wording guards
   - [x] 5.1 Set `repositoryUrl` in the apps
     - Read the remote with `git remote get-url origin` (design records `https://github.com/igorbnd/skeleton-key.git`) and check for a `repository` field in `package.json`. **Stop and ask the human to confirm the URL** (without `.git`). Note it as "the hackathon repository URL; may change when OpenImmi moves to its own repository, so it is only a config value". Confirm before editing. If it cannot be determined, ask; never invent one. Then set `repositoryUrl` in `apps/openimmi/src/config.ts` and `apps/glovebox/src/config.ts`. Leave `templates/starter` unset
     - Run the app config tests, `create-app` identical-tree property (`app-P66`) and the app `ast-guard` tests
@@ -78,38 +78,38 @@ Header notes:
     - _Requirements: 8.9, 8.10, 8.11, 8.12, 8.13, 9.4, 10.1, 10.9, 11.2, 11.3_
     - _Properties: P3_
 
-- [ ] 6. Copy review against the claims ledger
+- [x] 6. Copy review against the claims ledger
   - [x] 6.1 Check every sentence against the ledger
     - Read every `ui.guide.*` English string against the ledger rows C1 to C37. Remove or soften any sentence that goes beyond its row, in particular: no "tested with", "supported", "certified" or "works with" for any product; no browser list per mode; no statement about what the browser does after a rename or move; rename detection says size and modified time only; the cloud section separates "works today" and "not covered" and says only that direct cloud integration is not part of this version; the source section has one licence sentence and the link, with no wording about contributing. Record the check (row per section) in `docs/kiro-usage-log.md`
     - _Requirements: 5.3, 8.1, 8.4, 8.6, 8.7, 8.9, 8.10, 9.2_
 
-- [ ] 7. Natural Ukrainian copy
+- [x] 7. Natural Ukrainian copy
   - [x] 7.1 Rewrite the Ukrainian guide strings
     - Rewrite every provisional `uk` string under `ui.guide.*`, `ui.nav.guide`, `ui.welcome.start.*` and `ui.privacy.guideLink` as natural Ukrainian (not word for word), using "тека" for folder, correct plural groups (one, few, many, other) and the same placeholders. Re-run `ui-P68`, the boundary-phrase check and `i18n.completeness`. Note any glossary terms in the usage log
     - _Requirements: 11.3, 11.4_
     - _Properties: P3_
 
-- [ ] 8. Manual checklist
+- [x] 8. Manual checklist
   - [x] 8.1 Add item 8 to `docs/testing/storage-manual.md`
     - Add section "8. Moved or renamed folder" with the three steps from the design and the same table shape, left unfilled. Add a line to section 3 that claim C31 stays conservative until it is filled. Note that filling 1.3, 3 and 8 is a human task and does not gate shipping. Update `docs/progress.md` with that note
     - _Requirements: 13.1, 13.2_
 
-- [ ] 9. Visual loop
+- [x] 9. Visual loop
   - [x] 9.1 Check the screens through the browser MCP
     - The human runs the dev server (never start it in the agent shell; ask once if the MCP needs approval). With the Chrome DevTools MCP at 1280 px and 390 px, light and dark, `en` and `uk`: screenshot the welcome page with the Start_Block, the Guide top with the back link and TOC, a note, the example block (scrolls, focusable), the cloud and source sections with and without a repository link, the privacy panel link, and the header nav with a session at 390 px. Walk the keyboard path (skip link, TOC, each heading, example block). Confirm no horizontal page scroll at 390 px and that the privacy panel still shows 0 other sites. Save evidence and issues to `docs/visual-check/` and fix issues against `design.md`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
-- [ ] 10. Privacy audit
+- [x] 10. Privacy audit
   - [x] 10.1 Run privacy-auditor on the diff
     - Run the `privacy-auditor` agent on the spec's diff (`git diff` of the files this spec touched). Check: no request from the Guide, no new dependency, CSP unchanged, no logging, the Repository_Link is a plain anchor with `rel="noopener noreferrer"` and no `target`, IndexedDB untouched. Fix any violation and record the result in the usage log
     - _Requirements: 10.8, 11.5, 11.6, 11.7_
 
-- [ ] 11. Full verification and records
-  - [ ] 11.1 Full suite, lint, typecheck, builds
+- [x] 11. Full verification and records
+  - [x] 11.1 Full suite, lint, typecheck, builds
     - Run `FC_NUM_RUNS=1000 pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, the foundation guard and the style-hash check. Confirm both apps' `public/_headers` are unchanged. Record any property failure under "PBT findings" with the shrunk counterexample and the fix; never weaken a property without saying why
     - _Requirements: 4.8, 11.2, 11.6, 12.1_
     - _Properties: P1 to P10_
-  - [ ] 11.2 Steering, usage log and progress
+  - [x] 11.2 Steering, usage log and progress
     - Update `.kiro/steering/tech.md` and `structure.md` only if conventions changed (new `ui-P67` to `ui-P74` and `core-P47` names, `screens/guide/`, `repositoryUrl`). Append a dated entry to `docs/kiro-usage-log.md` (feature used, output, decisions and deviations, PBT findings, surprises) and update `docs/progress.md`. Confirm `design.md` and `requirements.md` "Deviations from planning" are current. Do not push
     - _Requirements: 13.4_
 
