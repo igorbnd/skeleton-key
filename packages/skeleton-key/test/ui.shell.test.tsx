@@ -1,5 +1,7 @@
 // Shell smoke tests (Req 5.5, 5.10, 27.4, 27.5, 27.6). jsdom, no network.
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import en from '../src/i18n/locales/en.json';
 import { fixtureAppConfig } from './arbitraries';
@@ -99,5 +101,64 @@ describe('shell smoke', () => {
     );
     expect(screen.getByRole('link', { name: en['ui.notFound.link.dashboard'] })).toBeTruthy();
     expect(screen.getAllByRole('link').some((a) => a.getAttribute('aria-current') === 'page')).toBe(false);
+  });
+});
+
+describe('shell header, active pill and keyboard access', () => {
+  const tagged = {
+    ...config,
+    tagline: 'app.tagline',
+    locales: {
+      ...config.locales,
+      en: { ...config.locales['en'], 'app.tagline': 'Kept in order' },
+    },
+  } as unknown as typeof config;
+
+  it('shows the tagline and its rule only when config.tagline is set', () => {
+    const { container, unmount } = mountApp({ config: tagged });
+    expect(container.querySelector('.sk-header-tagline')?.textContent).toBe('Kept in order');
+    expect(container.querySelector('.sk-header-rule')?.getAttribute('aria-hidden')).toBe('true');
+    unmount();
+    cleanup();
+    const plain = mountApp({ config });
+    expect(plain.container.querySelector('.sk-header-tagline')).toBeNull();
+    expect(plain.container.querySelector('.sk-header-rule')).toBeNull();
+  });
+
+  it('marks only the active nav link with aria-current and the pill class', async () => {
+    const { container } = mountApp({ config });
+    await openDemo();
+    await waitFor(() => expect(container.querySelector('.sk-nav-pill-active')).toBeTruthy());
+    const active = container.querySelectorAll('.sk-nav a.sk-nav-pill-active');
+    expect(active).toHaveLength(1);
+    expect(active[0]?.getAttribute('aria-current')).toBe('page');
+    expect(container.querySelectorAll('.sk-nav a[aria-current="page"]')).toHaveLength(1);
+  });
+
+  it('keeps every nav link keyboard reachable (native anchors, no negative tabindex)', async () => {
+    const { container } = mountApp({ config });
+    await openDemo();
+    const links = Array.from(container.querySelectorAll<HTMLAnchorElement>('.sk-nav a'));
+    expect(links.length).toBe(6);
+    for (const a of links) {
+      expect(a.getAttribute('href')).toMatch(/^#\//);
+      expect(a.tabIndex).toBeGreaterThanOrEqual(0);
+      a.focus();
+      expect(document.activeElement).toBe(a);
+    }
+  });
+
+  it('declares a sticky header in the shell stylesheet', () => {
+    const css = readFileSync(resolve(__dirname, '../src/ui/app/shell.css'), 'utf8');
+    expect(/\.sk-header\s*\{[^}]*position:\s*sticky/.test(css)).toBe(true);
+  });
+
+  it('renders no inline style attributes or style elements in the shell', async () => {
+    const { container } = mountApp({ config: tagged });
+    await openDemo();
+    const header = container.querySelector('.sk-header');
+    expect(header?.querySelectorAll('[style]')).toHaveLength(0);
+    expect(header?.querySelectorAll('style')).toHaveLength(0);
+    expect(container.querySelectorAll('.sk-app [style]')).toHaveLength(0);
   });
 });
