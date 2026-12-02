@@ -286,3 +286,6 @@
 
 ## news-page 1.1
 - 1.1 done: `#/news` route in route.ts, Shell heading key, ui-P56 extended. Spec gained Requirement 13 and task 10 (Glovebox colours); later tasks renumbered.
+
+## news-page 2.1
+- 2.1 done: maxItems optional, hideHeading prop; news tests green.

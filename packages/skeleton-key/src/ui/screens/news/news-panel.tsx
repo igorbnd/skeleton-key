@@ -16,10 +16,12 @@ type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; view: 
 
 export interface NewsPanelProps {
   config: AppConfig;
-  /** 5 on the Dashboard, 10 on Welcome. */
-  maxItems: number;
+  /** Absent: every item is shown. A number caps the list through `capItems`. */
+  maxItems?: number;
   /** Overrides the built-in Country_Banner. Rendered above the list in every state. */
   banner?: ReactNode;
+  /** The page already has an h1 with the same text: hide the panel's own h2 and label the section instead. */
+  hideHeading?: boolean;
 }
 
 /** Looks a key up in the app's own messages only, so an absent optional key is never reported as missing. */
@@ -27,12 +29,12 @@ function appMessage(config: AppConfig, locale: string, key: string): string | un
   return config.locales[locale]?.[key] ?? config.locales.en?.[key];
 }
 
-export function NewsPanel({ config, maxItems, banner }: NewsPanelProps): ReactNode {
-  if (config.news === null) return null;
-  return <NewsPanelInner config={config} maxItems={maxItems} banner={banner} />;
+export function NewsPanel(props: NewsPanelProps): ReactNode {
+  if (props.config.news === null) return null;
+  return <NewsPanelInner {...props} />;
 }
 
-function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode {
+function NewsPanelInner({ config, maxItems, banner, hideHeading }: NewsPanelProps): ReactNode {
   const { t, tPlural, locale } = useI18n();
   const { country, source, ready, choose } = useNewsCountry(config);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
@@ -109,7 +111,7 @@ function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode
     );
   } else {
     const { items, updatedAt, attribution } = load.view;
-    const shown = capItems(items, maxItems);
+    const shown = maxItems === undefined ? items : capItems(items, maxItems);
     body = (
       <>
         <p className="sk-muted sk-news-count">{tPlural('ui.news.count', shown.length, { n: shown.length })}</p>
@@ -153,13 +155,16 @@ function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode
   return (
     <section
       className="sk-news-panel"
-      aria-labelledby={headingId}
+      aria-labelledby={hideHeading === true ? undefined : headingId}
+      aria-label={hideHeading === true ? t('ui.news.title') : undefined}
       aria-busy={load.state === 'loading' ? 'true' : 'false'}
       data-slot="news"
     >
-      <h2 id={headingId} className="sk-news-heading">
-        {t('ui.news.title' satisfies MessageKey)}
-      </h2>
+      {hideHeading === true ? null : (
+        <h2 id={headingId} className="sk-news-heading">
+          {t('ui.news.title' satisfies MessageKey)}
+        </h2>
+      )}
       {banner ??
         (country !== null && source !== null ? (
           <CountryBanner

@@ -24,7 +24,7 @@ Header notes:
     - _Properties: P1 (extends ui-P56)_
 
 - [ ] 2. News screen
-  - [ ] 2.1 Make `NewsPanel` cap-free and heading-optional
+  - [x] 2.1 Make `NewsPanel` cap-free and heading-optional
     - In `screens/news/news-panel.tsx` make `maxItems` optional (`shown = maxItems === undefined ? items : capItems(items, maxItems)`), add `hideHeading` (no `h2`; section gets `aria-label={t('ui.news.title')}` instead of `aria-labelledby`), and call `useNewsCountry(config, …)` unchanged for now. Keep `capItems` exported. Existing callers still pass a number, so nothing else changes
     - No new test here: the panel's new props are exercised through the News screen in task 3.1. Run the existing news tests to confirm no change
     - _Requirements: 3.2, 3.3, 3.11_
