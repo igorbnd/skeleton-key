@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { CONTRAST_MATRIX, STATUS_TOKEN_PAIRS, contrastRatio } from '../src/ui/theme/contrast';
+import { CONTRAST_MATRIX, STATUS_TOKEN_PAIRS, checkContrastMatrix, contrastRatio, type ContrastEntry } from '../src/ui/theme/contrast';
 import { numRuns } from './arbitraries';
 
 describe('ui-P54 contrast: every status token pair meets AA in both schemes', () => {
@@ -55,10 +55,39 @@ describe('ui-P61 contrast: every matrix pair meets its required ratio', () => {
     // **Validates: Requirements 1.3, 8.2, 12.1, 12.2, 12.3, 12.6**
     fc.assert(
       fc.property(fc.constantFrom(...enabled), (e) => {
-        const ratio = contrastRatio(e.fg, e.bg);
-        expect(ratio, `${e.theme} ${e.scheme}: ${e.name} (${e.fg} on ${e.bg})`).toBeGreaterThanOrEqual(e.minRatio);
+        const checked = checkContrastMatrix([e]);
+        expect(checked.ok ? 'ok' : checked.error).toBe('ok');
       }),
       { numRuns },
     );
+  });
+});
+
+describe('ui-P62 contrast: a failing override is reported by theme, scheme and pair', () => {
+  const themeId = fc.constantFrom('kit', 'openimmi', 'glovebox');
+  const scheme = fc.constantFrom('light' as const, 'dark' as const);
+  const pairName = fc.constantFrom(...CONTRAST_MATRIX.map((e) => e.name));
+  const minRatio = fc.constantFrom(3 as const, 4.5 as const);
+  // Both colours drawn from a narrow luminance band, so the ratio stays far below 3:1.
+  const band = fc.integer({ min: 100, max: 120 }).map((c) => `#${c.toString(16).repeat(3)}`);
+  const bad = fc.record({ theme: themeId, scheme, name: pairName, fg: band, bg: band, minRatio });
+  it('ui-P62 contrast: checkContrastMatrix names the theme, scheme and pair of a bad override', () => {
+    // Feature: ui-visual-refresh, Property 3: An app theme override that fails a required pair is reported by theme, mode and pair
+    // **Validates: Requirements 12.5**
+    fc.assert(
+      fc.property(bad, (entry: ContrastEntry) => {
+        const good = CONTRAST_MATRIX.filter((e) => e.theme === 'kit');
+        const result = checkContrastMatrix([...good, entry]);
+        expect(result.ok).toBe(false);
+        if (result.ok) return;
+        expect(result.error).toContain(entry.theme);
+        expect(result.error).toContain(entry.scheme);
+        expect(result.error).toContain(entry.name);
+      }),
+      { numRuns },
+    );
+  });
+  it('passes the unmodified kit matrix', () => {
+    expect(checkContrastMatrix(CONTRAST_MATRIX.filter((e) => e.theme === 'kit')).ok).toBe(true);
   });
 });

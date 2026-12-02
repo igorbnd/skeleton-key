@@ -1,3 +1,5 @@
+import { err, ok, type Result } from '../../core';
+
 /** WCAG 2.x relative luminance of a `#rrggbb` colour. */
 export function relativeLuminance(hex: string): number {
   const m = /^#([0-9a-f]{6})$/i.exec(hex);
@@ -149,3 +151,17 @@ function statusTokens(scheme: ContrastScheme): TokenValues {
 export const CONTRAST_MATRIX: ReadonlyArray<ContrastEntry> = (['light', 'dark'] as const).flatMap((scheme) =>
   matrixFromTokens('kit', scheme, { ...KIT_TOKENS[scheme], ...statusTokens(scheme) }),
 );
+
+/**
+ * Checks every entry against its required ratio. The first failure is reported with the theme,
+ * the scheme and the pair name (Requirement 12.5).
+ */
+export function checkContrastMatrix(entries: readonly ContrastEntry[]): Result<true, string> {
+  for (const e of entries) {
+    const ratio = contrastRatio(e.fg, e.bg);
+    if (!(ratio >= e.minRatio)) {
+      return err(`${e.theme} ${e.scheme}: ${e.name} is ${ratio.toFixed(2)}:1, needs ${e.minRatio}:1`);
+    }
+  }
+  return ok(true);
+}
