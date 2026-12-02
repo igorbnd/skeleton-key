@@ -1,6 +1,6 @@
 // Decorative flag: the visible country name stays the accessible name (Req 7.2, 7.11).
 import { Flag as FallbackGlyph } from 'lucide-react';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { flagsForCountries } from './flag-icon';
 import type { FlagComponent } from './flag-icon';
@@ -13,12 +13,19 @@ export interface FlagProviderProps {
   /** Country codes the app declares (its news sources). Only these flags are resolved. */
   codes: readonly string[];
   children: ReactNode;
+  /** Receives a code only when the flag set fails to load. The kit itself never logs. */
+  onError?: (code: 'FLAG_LOAD_FAILED') => void;
 }
 
 /** Supplies the flag map for the codes an app configures. Without it every code shows the fallback. */
-export function FlagProvider({ codes, children }: FlagProviderProps): ReactNode {
+export function FlagProvider({ codes, children, onError }: FlagProviderProps): ReactNode {
   const [flags, setFlags] = useState<Readonly<Record<string, FlagComponent>>>(EMPTY);
   const codesKey = codes.join(',');
+  // Keep the latest callback without re-running the load when the parent passes a new function.
+  const onErrorRef = useRef(onError);
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
   useEffect(() => {
     if (codesKey === '') {
       setFlags(EMPTY);
@@ -31,8 +38,10 @@ export function FlagProvider({ codes, children }: FlagProviderProps): ReactNode 
       },
       () => {
         // Code only. The country name stays visible as text, so nothing else is needed.
-        console.error('FLAG_LOAD_FAILED');
-        if (live) setFlags(EMPTY);
+        if (live) {
+          setFlags(EMPTY);
+          onErrorRef.current?.('FLAG_LOAD_FAILED');
+        }
       },
     );
     return () => {

@@ -536,3 +536,13 @@ Deviations from planning to record in the spec: shared generator and scripts liv
 - Flag chunk (`3x2-*.js`, 235.84 kB): `index.html` has no modulepreload or script for it. The entry JS references it once, as a dynamic `import()` inside a memoised loader that runs only when a flag is requested. Glovebox has `news: null` and no country codes, so it is never requested at runtime. The service worker precaches it (26 entries, 1355.66 KiB) so offline use works; this is a background install download, not a page load.
 - Chunk sizes: OpenImmi main chunk 888.20 kB -> 652.16 kB (task 2.1). Glovebox main chunk 644.76 kB (gzip 188.62 kB). The 500 kB warning remains (known, deferred).
 - The build rewrote `apps/openimmi/public/demo-vault/_openimmi/vault.json` (date shifts only); left uncommitted, as with OpenImmi. No fixes needed.
+
+## 2026-12-03: glovebox-app-and-starter 11.1 full suite, lint, typecheck, build
+
+- `FC_NUM_RUNS=1000 pnpm test`: 169 files, 1069 tests pass. `pnpm lint`, `pnpm typecheck`, `pnpm build` pass. Foundation guard passes.
+- Failures found and fixed (not property failures, so no PBT findings; no property was weakened):
+  - `ui-guard` "no console.* calls" failed on `flag-icon-view.tsx` (task 2.1 logged `FLAG_LOAD_FAILED` with `console.error` in the kit). The guard is right: the kit never logs. `FlagProvider` now takes an optional `onError(code)` callback (kept in a ref); the test asserts the callback and that nothing reaches `console`.
+  - Root `pnpm build` ran `templates/starter` build, which fails because its config holds `__DATA_DIR__` tokens until `create-app` rewrites them. Root build now uses `--filter '!starter'`. A generated app's build is covered by the 6.4 integration test.
+- Kit diff since the spec's first commit (`d36c59e`): flag change (`flag-icon.ts`, `flag-icon-view.tsx`, and now the `onError` prop) and `foundation.denylist.json` (words added in 4.7). No other kit source changed.
+- `ui.flag-resolver.property.test.ts` has an uncommitted edit that only changes the feature comment from `glovebox-app-and-starter` to `ui-visual-refresh`. Task 2.2 committed the glovebox tag, so this is not a completion of 2.2; left uncommitted for the human.
+- `apps/openimmi/public/demo-vault/_openimmi/vault.json` date shifts are build-rewritten and not committed.

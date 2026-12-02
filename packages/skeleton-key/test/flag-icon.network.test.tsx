@@ -67,13 +67,14 @@ describe('flag-icon: FLAG_LOAD_FAILED text fallback', () => {
     vi.doMock('country-flag-icons/react/3x2', () => {
       throw new Error('load failed');
     });
+    const onError = vi.fn();
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
       const view = await import('../src/ui/primitives/flag-icon-view');
       const { container, getByText } = render(
-        <view.FlagProvider codes={['GB']}>
+        <view.FlagProvider codes={['GB']} onError={onError}>
           <view.FlagIcon code="GB" />
           <span>United Kingdom</span>
         </view.FlagProvider>,
@@ -83,8 +84,9 @@ describe('flag-icon: FLAG_LOAD_FAILED text fallback', () => {
       });
       expect(getByText('United Kingdom')).toBeTruthy();
       expect(container.querySelector('[data-flag]')?.getAttribute('data-flag')).toBe('fallback');
-      expect(errorSpy).toHaveBeenCalledTimes(1);
-      expect(errorSpy).toHaveBeenCalledWith('FLAG_LOAD_FAILED');
+      expect(onError).toHaveBeenCalledTimes(1);
+      expect(onError).toHaveBeenCalledWith('FLAG_LOAD_FAILED');
+      expect(errorSpy).not.toHaveBeenCalled();
       expect(warnSpy).not.toHaveBeenCalled();
       expect(logSpy).not.toHaveBeenCalled();
     } finally {

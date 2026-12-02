@@ -9,7 +9,7 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "build": "pnpm -r --if-present build",
+    "build": "pnpm -r --if-present --filter '!starter' build",
     "create-app": "tsx scripts/create-app.ts",
     "foundation:stats": "tsx scripts/foundation-stats.ts"
   },
