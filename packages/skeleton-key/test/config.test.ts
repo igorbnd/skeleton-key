@@ -45,6 +45,22 @@ describe('validateAppConfig', () => {
     const c = with_({ dataDir: 'x' as never, news: { defaultCountry: 'x', sources: '' } });
     expect(errors(c).map((e) => e.code)).toEqual(['INVALID_DATA_DIR', 'INVALID_CONFIG']);
   });
+  describe('tagline', () => {
+    it('is optional: absent is accepted', () => {
+      expect(fixtureConfig.tagline).toBeUndefined();
+      expect(errors(fixtureConfig)).toEqual([]);
+    });
+    it('is accepted when the key exists in every locale', () => {
+      const locales = { en: { tag: 'A line' }, uk: { tag: 'Рядок' } };
+      expect(errors(with_({ locales, tagline: 'tag' }))).toEqual([]);
+    });
+    it('reports each locale missing the key', () => {
+      const locales = { en: { tag: 'A line' }, uk: {} };
+      expect(errors(with_({ locales, tagline: 'tag' }))).toEqual([
+        { code: 'INVALID_CONFIG', pointer: '/locales/uk/tag' },
+      ]);
+    });
+  });
   it('defineApp throws a message listing each code and pointer', () => {
     expect(() => defineApp(with_({ dataDir: 'x' as never }))).toThrow(/INVALID_DATA_DIR \/dataDir/);
   });

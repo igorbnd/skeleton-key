@@ -70,6 +70,8 @@ export interface AppConfig {
   /** CSS variable overrides. */
   theme: Readonly<Record<string, string>>;
   demoVault: string;
+  /** Optional italic tagline beside the app name. When set, the key must exist in every locale. */
+  tagline?: MessageKey;
 }
 
 export type ConfigErrorCode =
@@ -140,6 +142,13 @@ export function validateAppConfig(config: AppConfig): Result<AppConfig, ConfigEr
   });
   if (config.news !== null && !/^[A-Z]{2}$/.test(config.news.defaultCountry)) {
     add('INVALID_CONFIG', '/news/defaultCountry');
+  }
+  if (config.tagline !== undefined) {
+    const key = config.tagline;
+    if (key === '') add('INVALID_CONFIG', '/tagline');
+    for (const [locale, messages] of Object.entries(config.locales)) {
+      if (!Object.prototype.hasOwnProperty.call(messages, key)) add('INVALID_CONFIG', `/locales/${locale}/${key}`);
+    }
   }
 
   return errors.length === 0 ? ok(config) : err(errors);
