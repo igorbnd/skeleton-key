@@ -459,3 +459,7 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 
 ## ui-visual-refresh 12.3 (visual fixes)
 - Chrome DevTools MCP re-check at 390 px (emulate viewport). Fixed header wrap, banner layout, icon resolver (neutral Lucide names), privacy width, h1 focus box, touch targets, nav scroll cue. Deferred: eyebrow-before-heading (h1 lives in the shell). Surprise: resize_page does not change the viewport; emulate does.
+
+## ui-visual-refresh 12.4 (third-party requests and CSP)
+- Chrome DevTools MCP against the production build served by `wrangler dev` (port 8799, started and stopped by this task) so the real `_headers` CSP applied. Privacy panel, `performance` resource entries and DevTools font/image requests all show one origin; fonts load from `/assets/`; flags are inline SVG; console has no CSP violation. `_headers` has an empty `git diff` after the build. Dev server on 5173 untouched. Vault rewrite from the build was reverted before commit. Details in `docs/visual-check/issues.md`.
+- Surprise: Chrome logs a form-field id/name issue (6 fields), noted as a follow-up.

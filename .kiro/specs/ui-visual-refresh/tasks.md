@@ -187,7 +187,7 @@ Conventions:
   - [x] 12.3 Fix every issue found and re-check
     - Fix each listed issue (clipping, horizontal scroll, contrast), re-screenshot the affected route and mode, and mark each issue resolved in `docs/visual-check/issues.md`
     - _Requirements: 13.5_
-  - [~] 12.4 Confirm 0 third-party requests and the unchanged CSP in the browser
+  - [x] 12.4 Confirm 0 third-party requests and the unchanged CSP in the browser
     - On the demo vault, read the Privacy panel and DevTools network list through the MCP. Assert 0 requests to other origins, fonts and flags load from the app's origin, and no CSP violation appears in the console. Record the result in `docs/visual-check/issues.md`
     - _Requirements: 9.1, 9.3, 9.6_
 

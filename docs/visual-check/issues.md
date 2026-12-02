@@ -19,3 +19,14 @@ No clipped text, horizontal scrolling or missing focus ring was found at 1280, 3
 Task 12.4 (third-party requests) is separate. The Privacy panel already showed "No requests to other sites." for http://localhost:5173 during this sweep.
 
 Re-check (12.3): demo vault, library at 390 px, dark, English: name on one row, banner on one row, all category icons resolve, no horizontal scroll, fade cue on the nav. Eyebrow-before-heading follow-up deferred: the h1 is rendered by the shell above each screen, so placing the welcome eyebrow before it needs a shell-level slot; not worth the test churn now.
+
+## Task 12.4: third-party requests and CSP (2026-12-01)
+Method: `pnpm --filter openimmi build`, then the production build served by `wrangler dev` on port 8799 (so the real `_headers` CSP is enforced, not the Vite dev policy). Demo vault opened, routes visited: welcome, dashboard, library, timeline, members, settings, welcome (country picker open), privacy. Chrome DevTools MCP.
+- Privacy panel: "No requests to other sites." One origin, `http://localhost:8799`, 23 requests (css 3, fetch 14, link 2, other 2, script 2).
+- `performance.getEntriesByType('resource')`: one origin only (24 entries after the picker was opened). DevTools network list for fonts: `source-serif-4-latin`, `source-sans-3-latin` and `source-sans-3-cyrillic` `.woff2`, all from `/assets/` on the app origin (200 or 304). No image, ping or CSP-report requests.
+- Flags: the country picker rendered inline SVG flags (`svg.sk-flag`, viewBox 513 x 342), so they cause no request at all.
+- Console: no CSP violation, no error, no warning. Only the Chrome issue "A form field element should have an id or name attribute (count: 6)", unrelated to CSP or network (not fixed here; see follow-up).
+- CSP header served: `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-elem 'self' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; ... connect-src 'self'; font-src 'self'; ...` with `Referrer-Policy: no-referrer`.
+- `git diff -- apps/openimmi/public/_headers` is empty, also after the build regenerated it: byte-unchanged.
+- Dev server (http://localhost:5173, left running): resource origins are only `http://localhost:5173` (181 entries, 2 `.woff2`).
+Result: pass for Requirements 9.1, 9.3, 9.6. Follow-up (Info): add `id` or `name` to the six unlabelled form fields.
