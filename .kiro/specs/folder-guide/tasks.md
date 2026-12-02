@@ -95,7 +95,7 @@ Header notes:
     - _Requirements: 13.1, 13.2_
 
 - [ ] 9. Visual loop
-  - [ ] 9.1 Check the screens through the browser MCP
+  - [x] 9.1 Check the screens through the browser MCP
     - The human runs the dev server (never start it in the agent shell; ask once if the MCP needs approval). With the Chrome DevTools MCP at 1280 px and 390 px, light and dark, `en` and `uk`: screenshot the welcome page with the Start_Block, the Guide top with the back link and TOC, a note, the example block (scrolls, focusable), the cloud and source sections with and without a repository link, the privacy panel link, and the header nav with a session at 390 px. Walk the keyboard path (skip link, TOC, each heading, example block). Confirm no horizontal page scroll at 390 px and that the privacy panel still shows 0 other sites. Save evidence and issues to `docs/visual-check/` and fix issues against `design.md`
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 

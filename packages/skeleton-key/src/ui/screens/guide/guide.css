@@ -23,6 +23,8 @@
     position: sticky;
     top: calc(var(--sk-header-height) + var(--sk-space-4));
     flex: 0 0 16rem;
+    max-height: calc(100vh - var(--sk-header-height) - var(--sk-space-6));
+    overflow-y: auto;
   }
 }
 .sk-guide-toc {
