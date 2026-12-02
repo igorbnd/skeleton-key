@@ -199,7 +199,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
         </p>
       ) : null}
 
-      <section className="sk-set-section" aria-labelledby="sk-set-lang">
+      <section className="sk-card sk-set-section" aria-labelledby="sk-set-lang">
         <h2 id="sk-set-lang" className="sk-subheading">
           {t('ui.settings.language')}
         </h2>
@@ -223,7 +223,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
         ) : null}
       </section>
 
-      <section className="sk-set-section" aria-labelledby="sk-set-scheme">
+      <section className="sk-card sk-set-section" aria-labelledby="sk-set-scheme">
         <h2 id="sk-set-scheme" className="sk-subheading">
           {t('ui.settings.scheme.heading')}
         </h2>
@@ -246,7 +246,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
         <p className="sk-notice">{t('ui.settings.needsSession')}</p>
       ) : (
         <>
-          <section className="sk-set-section" aria-labelledby="sk-set-rem">
+          <section className="sk-card sk-set-section" aria-labelledby="sk-set-rem">
             <h2 id="sk-set-rem" className="sk-subheading">
               {t('ui.settings.reminders.heading')}
             </h2>
@@ -276,7 +276,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
             <p className="sk-muted">{t('ui.settings.discreet.help')}</p>
           </section>
 
-          <section className="sk-set-section" aria-labelledby="sk-set-cal">
+          <section className="sk-card sk-set-section" aria-labelledby="sk-set-cal">
             <h2 id="sk-set-cal" className="sk-subheading">
               {t('ui.settings.calendar.heading')}
             </h2>
@@ -347,7 +347,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
       )}
 
       {config.news !== null ? (
-        <section className="sk-set-section" aria-labelledby="sk-set-news" data-slot="news">
+        <section className="sk-card sk-set-section" aria-labelledby="sk-set-news" data-slot="news">
           <h2 id="sk-set-news" className="sk-subheading">
             {t('ui.settings.news.heading')}
           </h2>
@@ -355,7 +355,7 @@ export function Settings({ config }: { config: AppConfig }): ReactNode {
         </section>
       ) : null}
 
-      <section className="sk-set-section" aria-labelledby="sk-set-persist">
+      <section className="sk-card sk-set-section" aria-labelledby="sk-set-persist">
         <h2 id="sk-set-persist" className="sk-subheading">
           {t('ui.settings.persist.heading')}
         </h2>

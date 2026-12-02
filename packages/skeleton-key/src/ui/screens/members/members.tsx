@@ -59,11 +59,11 @@ function MemberRow({ member, blocked, busy, onEdit, onRemove }: RowProps): React
   const { t, tPlural } = useI18n();
   const color = resolveMemberColor(member.color);
   return (
-    <li className="sk-mem-row">
+    <li className="sk-card sk-mem-row">
       <div className="sk-mem-main">
         <Swatch color={member.color} />
         <div className="sk-mem-text">
-          <p className="sk-mem-name">{member.displayName}</p>
+          <p className="sk-mem-name sk-wrap">{member.displayName}</p>
           <p className="sk-muted">{t(`ui.memberColor.${color}` as MessageKey)}</p>
         </div>
         <div className="sk-mem-actions">
@@ -124,7 +124,7 @@ export function MembersView({ vault, config, blocked, busy, notice, onAdd, onEdi
   const { t } = useI18n();
   if (vault.members.length === 0) {
     return (
-      <section className="sk-empty sk-mem-empty" aria-labelledby="sk-mem-empty">
+      <section className="sk-empty sk-card sk-mem-empty" aria-labelledby="sk-mem-empty">
         <UserPlus size={24} strokeWidth={1.75} aria-hidden="true" />
         <h2 id="sk-mem-empty" className="sk-subheading">
           {t('ui.members.empty.title')}

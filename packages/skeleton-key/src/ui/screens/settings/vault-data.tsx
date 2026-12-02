@@ -83,7 +83,7 @@ export function VaultData({ config }: { config: AppConfig }): ReactNode {
   };
 
   return (
-    <section className="sk-set-section" aria-labelledby="sk-set-data">
+    <section className="sk-card sk-set-section" aria-labelledby="sk-set-data">
       <h2 id="sk-set-data" className="sk-subheading">
         {t('ui.settings.data.heading')}
       </h2>
@@ -150,7 +150,7 @@ export function ForgetFolder(): ReactNode {
   // The demo has no remembered folder to forget.
   if (mode.mode === 'demo-only') return null;
   return (
-    <section className="sk-set-section" aria-labelledby="sk-set-forget">
+    <section className="sk-card sk-set-section" aria-labelledby="sk-set-forget">
       <h2 id="sk-set-forget" className="sk-subheading">
         {t('ui.settings.forget.heading')}
       </h2>
