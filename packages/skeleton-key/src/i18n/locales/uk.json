@@ -487,5 +487,7 @@
   "ui.welcome.steps.three.title": "Експортуйте нагадування",
   "ui.welcome.steps.three.description": "Завантажте файл календаря й додайте його до власного календаря.",
   "ui.welcome.footer.privacy": "Жодної аналітики чи телеметрії. Від сервера запитуються лише статичні файли та публічні новини.",
-  "ui.shell.logoLabel": "Логотип зі щитом"
+  "ui.shell.logoLabel": "Логотип зі щитом",
+  "ui.guide.title": "Як працює ваша тека",
+  "ui.nav.guide": "Довідник"
 }

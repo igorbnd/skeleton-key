@@ -45,6 +45,7 @@ const HEADING_KEY: Record<Screen, MessageKey> = {
   members: 'ui.nav.members',
   settings: 'ui.nav.settings',
   privacy: 'ui.nav.privacy',
+  guide: 'ui.guide.title',
   'not-found': 'ui.notFound.title',
 };
 

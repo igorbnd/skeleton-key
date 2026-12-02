@@ -263,3 +263,6 @@
 - glovebox-app-and-starter 11.1 done: full suite (1000 runs), lint, typecheck, build and foundation guard pass. Fixed kit `console.error` in `FlagProvider` (now `onError` prop) and excluded `templates/starter` from root build. Next: 11.2 privacy-auditor.
 - glovebox-app-and-starter 11.2 done: privacy audit of the spec diff found no violations (no new locked packages; root tsx allowed; pdf-lib 1.17.1 and pngjs 7.0.0 match OpenImmi, MIT, build-time only; all three `_headers` keep `connect-src 'self'`; no network calls or metadata logging). Logged in the usage log. Next: 11.3.
 - glovebox-app-and-starter 11.3 done: spec complete. `tech.md` and `structure.md` updated (root `scripts/` layout, `create-app`, `foundation:stats`, Glovebox deploy, app-P66/P67, async flags), usage-log entry added. **Next: final phase, §7 of `planning/00-START-HERE.md`** (live checks of both URLs, Kiro write-up, Devpost description, video script).
+
+## Spec `folder-guide`
+- 1.1 done: `guide` route in `route.ts`, ui-P56 extended (route arbitrary, KNOWN_PATHS, example test); `HEADING_KEY.guide` and `ui.guide.title`, `ui.nav.guide` added so the Record type compiles. Property numbers checked: highest were ui-P66, core-P46, so ui-P67 and core-P47 stand.

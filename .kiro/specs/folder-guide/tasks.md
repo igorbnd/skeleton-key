@@ -17,7 +17,7 @@ Header notes:
 ## Tasks
 
 - [ ] 1. Route, config field and pure model
-  - [ ] 1.1 Add the `guide` route and extend ui-P56
+  - [x] 1.1 Add the `guide` route and extend ui-P56
     - In `ui/app/route.ts` add `{ screen: 'guide' }` to `Route`, `case '/guide'` to `parseHash`; `serializeHash` needs no change. Add `'/guide'` to `KNOWN_PATHS` and `{ screen: 'guide' }` to the route arbitrary in `test/ui.route.property.test.ts`, and add example assertions that `#/guide` and `#/guide?x=1` parse to the guide route and that unknown screens still give `not-found`
     - Do not wire the Shell yet
     - _Requirements: 1.1, 1.2, 1.3_
