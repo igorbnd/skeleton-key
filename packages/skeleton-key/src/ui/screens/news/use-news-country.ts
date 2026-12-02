@@ -55,7 +55,12 @@ export interface NewsCountryState {
   setSuggestionsDisabled(disabled: boolean): Promise<NewsCommit>;
 }
 export type { NewsSettingsErrorCode };
-export function useNewsCountry(config: AppConfig): NewsCountryState {
+export interface UseNewsCountryOptions {
+  /** Default true. When false the hook never calls `loadSuggestedCountry`, so `source` is 'explicit' or 'default'. */
+  suggest?: boolean;
+}
+export function useNewsCountry(config: AppConfig, options: UseNewsCountryOptions = {}): NewsCountryState {
+  const suggest = options.suggest ?? true;
   const { session, revision, save, getPreference, setPreference } = useSession();
   void revision;
   const news = config.news;
@@ -83,7 +88,7 @@ export function useNewsCountry(config: AppConfig): NewsCountryState {
       }),
     [vault, stored],
   );
-  const needSuggestion = news !== null && stored !== null && model.explicit === null && !model.suggestionsDisabled;
+  const needSuggestion = suggest && news !== null && stored !== null && model.explicit === null && !model.suggestionsDisabled;
   useEffect(() => {
     if (!needSuggestion) return;
     let live = true;
@@ -134,7 +139,7 @@ export function useNewsCountry(config: AppConfig): NewsCountryState {
       ? null
       : resolveNewsCountry({
           explicit: model.explicit,
-          suggestion,
+          suggestion: suggest ? suggestion : null,
           suggestionsDisabled: model.suggestionsDisabled,
           defaultCountry,
         });

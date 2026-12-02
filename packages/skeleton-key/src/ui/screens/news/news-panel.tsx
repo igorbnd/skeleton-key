@@ -36,7 +36,7 @@ export function NewsPanel(props: NewsPanelProps): ReactNode {
 
 function NewsPanelInner({ config, maxItems, banner, hideHeading }: NewsPanelProps): ReactNode {
   const { t, tPlural, locale } = useI18n();
-  const { country, source, ready, choose } = useNewsCountry(config);
+  const { country, source, ready, choose } = useNewsCountry(config, { suggest: true });
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const headingId = useId();

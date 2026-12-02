@@ -20,7 +20,7 @@ export function NewsSection({ config }: { config: AppConfig }): ReactNode {
 function NewsSectionInner({ config }: { config: AppConfig }): ReactNode {
   const { t, locale } = useI18n();
   const announce = useAnnounce();
-  const { country, suggestionsDisabled, choose, setSuggestionsDisabled } = useNewsCountry(config);
+  const { country, suggestionsDisabled, choose, setSuggestionsDisabled } = useNewsCountry(config, { suggest: false });
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState<{ kind: 'saved' | 'error'; text: string } | null>(null);
   const changeRef = useRef<HTMLButtonElement>(null);

@@ -42,7 +42,7 @@ Header notes:
     - _Properties: P2, P4_
 
 - [ ] 4. `suggest` option on `useNewsCountry`
-  - [ ] 4.1 Add the option and set the call sites
+  - [x] 4.1 Add the option and set the call sites
     - In `use-news-country.ts` add `UseNewsCountryOptions` and the `suggest` parameter (default `true`): `needSuggestion` requires `suggest`, and `resolveNewsCountry` receives `suggestion: suggest ? suggestion : null`. Change nothing else in the file. In `news-panel.tsx` pass `{ suggest: true }` explicitly. In `settings/news-section.tsx` pass `{ suggest: false }`
     - Update `test/news.settings.test.tsx`: test 1 seeds an explicit `GB` (the suggestion is no longer shown in Settings), expects "Current country: United Kingdom", then chooses `XX` and checks both stores; test 4 gains "no `/api/where` call even with no choice and suggestions on" (design, existing tests table)
     - Test: `news.where-scope.property.test.tsx` with `news-P68 where: requested only on the news screen before a choice` (design Property 6): the screen × state matrix with `it.each`, the visit-all-screens total of at most 1 (`fc.shuffledSubarray`), the `news: null` zero case, and the hook-level case that `suggest: false` never reports `suggested`. At this point Welcome and Dashboard still mount the panel with `suggest: true`, so write the matrix now and mark the welcome and dashboard rows to be enabled in tasks 6.2 and 7.1 by a single `const CARDS_LANDED = false` switch that those tasks flip; the News, Settings, Privacy, Guide, Library, Timeline and Members rows run now

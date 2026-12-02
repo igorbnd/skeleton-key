@@ -48,6 +48,7 @@ describe('Settings news section', () => {
   it('shows the current country and persists a choice to the preference store and the vault', async () => {
     const writes = spyWrites();
     const db2 = freshIndexedDb();
+    await db2.write(APP, 'newsCountry', 'GB');
     await openSettings(db2, 'GB');
     expect(await screen.findByText(interp(en['ui.settings.news.current'], name('GB')))).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: en['ui.settings.news.change'] }));
@@ -86,6 +87,11 @@ describe('Settings news section', () => {
     await db3.write(APP, 'newsSuggestionDisabled', 'true');
     const { fake: fake3 } = await openSettings(db3, 'FR');
     expect(fake3.whereCalls()).toHaveLength(0);
+    cleanup();
+    resetSuggestedCountryForTest();
+    // news-page Req 5.6: no choice and suggestions on, still no call (Settings never asks).
+    const { fake: fake4 } = await openSettings(freshIndexedDb(), 'FR');
+    expect(fake4.whereCalls()).toHaveLength(0);
   });
   it('renders nothing for news when config.news is null', async () => {
     installNewsFake();

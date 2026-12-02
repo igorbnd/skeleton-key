@@ -295,3 +295,6 @@
 
 ## news-page 3.1
 - 3.1 done: Shell nav item (after Guide), OPEN_ACCESS, gate on config.news; tests news.screen, ui-P77 (ui.news-nav), ui-P75 (news.route-gating); shell/guide-shell tests updated (nav 7→8, order).
+
+## news-page 4.1
+- 4.1 done: suggest option (default true); panel true, Settings false; news-P68 matrix in news.where-scope.property.test.tsx with CARDS_LANDED switch; news.settings test updated (explicit GB seed, no where call with no choice).
