@@ -42,7 +42,7 @@
   margin-inline-start: auto;
   padding: var(--sk-space-1) var(--sk-space-3);
   border: 1px solid var(--sk-color-status-due-soon-fg);
-  border-radius: 999px;
+  border-radius: var(--sk-radius-pill);
   background: var(--sk-color-status-due-soon-bg);
   color: var(--sk-color-status-due-soon-fg);
   font-weight: 600;
@@ -54,25 +54,33 @@
   align-items: flex-start;
   padding: var(--sk-space-5);
   border: 1px solid var(--sk-color-border);
-  border-radius: var(--sk-radius-md);
+  border-radius: var(--sk-radius-card);
   background: var(--sk-color-surface);
+  box-shadow: var(--sk-shadow-low);
+  overflow-wrap: anywhere;
   margin-block-end: var(--sk-space-5);
 }
 
 .sk-state-icon {
   flex: none;
   margin-block-start: 0.1em;
+  padding: var(--sk-space-2);
+  border-radius: var(--sk-radius-pill);
+  background: var(--sk-color-accent-soft);
   color: var(--sk-color-accent);
 }
 
 .sk-state[data-screen='invalid-vault'] .sk-state-icon {
+  background: var(--sk-color-status-overdue-bg);
   color: var(--sk-color-status-overdue-fg);
 }
 
 .sk-state-reason {
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.5;
+  font-family: var(--sk-font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.4;
 }
 
 .sk-state p {

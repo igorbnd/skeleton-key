@@ -115,9 +115,9 @@ function NewsPanelInner({ config, maxItems, banner }: NewsPanelProps): ReactNode
         <p className="sk-muted sk-news-count">{tPlural('ui.news.count', shown.length, { n: shown.length })}</p>
         <ul className="sk-news-list" aria-label={t('ui.news.list.label')}>
           {shown.map((item) => (
-            <li key={item.id} className="sk-news-item">
+            <li key={item.id} className="sk-news-item sk-wrap">
               <a href={item.url} rel="noopener noreferrer" target="_blank" className="sk-news-link">
-                <span className="sk-news-title">{item.title}</span>
+                <span className="sk-news-title sk-wrap">{item.title}</span>
                 <span className="sk-news-external">
                   <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
                   {externalCue}

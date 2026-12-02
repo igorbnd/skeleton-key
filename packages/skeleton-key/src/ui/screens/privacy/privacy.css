@@ -9,8 +9,15 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sk-space-3);
-  padding-bottom: var(--sk-space-5);
-  border-bottom: 1px solid var(--sk-color-border);
+  padding: var(--sk-space-5);
+  border: 1px solid var(--sk-color-border);
+  border-radius: var(--sk-radius-card);
+  background: var(--sk-color-surface);
+  box-shadow: var(--sk-shadow-low);
+}
+.sk-priv-section h2 {
+  font-family: var(--sk-font-display);
+  font-weight: 500;
 }
 .sk-priv-section p {
   margin: 0;
@@ -20,6 +27,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sk-space-2);
+  padding: var(--sk-space-1) var(--sk-space-3);
+  border: 1px solid var(--sk-color-border-strong);
+  border-radius: var(--sk-radius-pill);
+  background: var(--sk-color-accent-soft);
   font-weight: 600;
 }
 .sk-priv-groups {
@@ -34,7 +45,8 @@
 .sk-priv-group {
   padding: var(--sk-space-3) var(--sk-space-4);
   border: 1px solid var(--sk-color-border);
-  border-radius: var(--sk-radius-md, 8px);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface-2);
   overflow-wrap: anywhere;
 }
 .sk-priv-group ul {

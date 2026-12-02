@@ -50,7 +50,7 @@ export function SessionStateScreen({ view }: { view: SessionViewState }): ReactN
     (a) => a === 'reconnect' || a === 'forget' || (a === 'choose-another' && canChoose),
   );
   return (
-    <section className="sk-state" data-screen={view.screen} aria-labelledby="sk-state-reason">
+    <section className="sk-state sk-card" data-screen={view.screen} aria-labelledby="sk-state-reason">
       <Icon size={24} strokeWidth={1.75} aria-hidden="true" className="sk-state-icon" />
       <div className="sk-stack">
         <p id="sk-state-reason" role="alert" className="sk-state-reason">
