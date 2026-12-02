@@ -102,7 +102,7 @@ Header notes:
     - _Requirements: 6.9, 8.5, 9.5, 10.2, 10.3, 10.4, 10.5_
 
 - [ ] 12. Privacy audit
-  - [ ] 12.1 Run privacy-auditor by hand on the diff
+  - [x] 12.1 Run privacy-auditor by hand on the diff
     - Apply the privacy-auditor checklist to `git diff` of the files this spec touched: no request other than same-origin `/api/news` (News screen only) and `/api/where` (News screen only, before a choice); `connect-src 'self'` and both `_headers` unchanged; no new dependency; no logging of items, URLs, countries or errors; no `dangerouslySetInnerHTML` or `innerHTML`; links keep `rel="noopener noreferrer"`; the card writes nothing; IndexedDB untouched. Fix any violation and record the result in the usage log
     - _Requirements: 3.8, 3.9, 9.7, 9.8, 11.10_
 

@@ -322,3 +322,6 @@
 
 ## news-page 11.1
 - 11.1 done: Dev server was running. Checked News screen, Welcome card, privacy link and new palette in dark/en; findings in docs/visual-check/news-page/news-page.md. Light, uk, 390 px nav, keyboard walk and real items left for the human.
+
+## news-page 12.1
+- 12.1 done: privacy-auditor checklist on the diff: no new request beyond /api/news and /api/where (News screen only), no dependency or _headers change, no logging/innerHTML/inline style in added kit code, links keep rel noopener noreferrer, card writes nothing. No violations.
