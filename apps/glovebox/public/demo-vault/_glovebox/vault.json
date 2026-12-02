@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "app": "glovebox",
+  "vault": {
+    "id": "demo-vault",
+    "name": "Glovebox",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "template": "car-and-home"
+  },
+  "members": [
+    {
+      "id": "m1",
+      "type": "vehicle",
+      "displayName": "Blue hatchback",
+      "color": "blue",
+      "fields": {
+        "registration": "AB00 XYZ",
+        "make": "Specimen",
+        "model": "Hatch"
+      }
+    },
+    {
+      "id": "m2",
+      "type": "property",
+      "displayName": "The flat",
+      "color": "amber",
+      "fields": {
+        "addressLabel": "Flat 0, Specimen Court"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "d1",
+      "files": [
+        {
+          "path": "01 MOT/mot-certificate.pdf",
+          "fingerprint": {
+            "name": "mot-certificate.pdf",
+            "size": 1627,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "MOT certificate",
+      "category": "mot",
+      "memberIds": [
+        "m1"
+      ],
+      "issuedOn": "2025-12-22",
+      "tags": [
+        "annual"
+      ],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d2",
+      "files": [
+        {
+          "path": "02 Insurance/car-insurance-schedule.pdf",
+          "fingerprint": {
+            "name": "car-insurance-schedule.pdf",
+            "size": 1666,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Car insurance schedule",
+      "category": "insurance",
+      "memberIds": [
+        "m1"
+      ],
+      "issuedOn": "2026-02-15",
+      "expiresOn": "2027-02-15",
+      "tags": [
+        "annual"
+      ],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d3",
+      "files": [
+        {
+          "path": "03 Road tax/road-tax-reminder.png",
+          "fingerprint": {
+            "name": "road-tax-reminder.png",
+            "size": 1578,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Road tax reminder",
+      "category": "road-tax",
+      "memberIds": [
+        "m1"
+      ],
+      "issuedOn": "2026-11-12",
+      "tags": [],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d4",
+      "files": [
+        {
+          "path": "04 Servicing/service-reminder.eml",
+          "fingerprint": {
+            "name": "service-reminder.eml",
+            "size": 290,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Service reminder email",
+      "category": "servicing",
+      "memberIds": [
+        "m1"
+      ],
+      "issuedOn": "2026-11-17",
+      "tags": [
+        "email"
+      ],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d5",
+      "files": [
+        {
+          "path": "05 Warranties/boiler-warranty.pdf",
+          "fingerprint": {
+            "name": "boiler-warranty.pdf",
+            "size": 1628,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Boiler warranty",
+      "category": "warranty",
+      "memberIds": [
+        "m2"
+      ],
+      "issuedOn": "2025-01-01",
+      "tags": [],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d6",
+      "files": [
+        {
+          "path": "06 Boiler & gas safety/gas-safety-record.png",
+          "fingerprint": {
+            "name": "gas-safety-record.png",
+            "size": 1577,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Gas safety record",
+      "category": "boiler-gas",
+      "memberIds": [
+        "m2"
+      ],
+      "issuedOn": "2026-01-01",
+      "tags": [
+        "annual"
+      ],
+      "notes": "",
+      "fields": {}
+    },
+    {
+      "id": "d7",
+      "files": [
+        {
+          "path": "07 Tenancy & mortgage/tenancy-agreement.pdf",
+          "fingerprint": {
+            "name": "tenancy-agreement.pdf",
+            "size": 1641,
+            "lastModified": 1764496800000
+          },
+          "status": "linked"
+        }
+      ],
+      "reviewed": true,
+      "title": "Tenancy agreement",
+      "category": "tenancy-mortgage",
+      "memberIds": [
+        "m2"
+      ],
+      "issuedOn": "2025-10-28",
+      "tags": [],
+      "notes": "",
+      "fields": {}
+    }
+  ],
+  "dates": [
+    {
+      "id": "e1",
+      "kind": "mot-due",
+      "date": "2026-12-22",
+      "title": "MOT due",
+      "memberIds": [
+        "m1"
+      ],
+      "documentIds": [
+        "d1"
+      ],
+      "recurrence": {
+        "every": 1,
+        "unit": "year"
+      },
+      "done": false
+    },
+    {
+      "id": "e2",
+      "kind": "service-due",
+      "date": "2026-11-22",
+      "title": "Service due",
+      "memberIds": [
+        "m1"
+      ],
+      "documentIds": [
+        "d4"
+      ],
+      "recurrence": null,
+      "done": false
+    },
+    {
+      "id": "e3",
+      "kind": "road-tax-due",
+      "date": "2027-05-01",
+      "title": "Road tax due",
+      "memberIds": [
+        "m1"
+      ],
+      "documentIds": [
+        "d3"
+      ],
+      "recurrence": {
+        "every": 1,
+        "unit": "year"
+      },
+      "done": false
+    },
+    {
+      "id": "e4",
+      "kind": "boiler-service-due",
+      "date": "2026-11-02",
+      "title": "Boiler service",
+      "memberIds": [
+        "m2"
+      ],
+      "documentIds": [
+        "d6"
+      ],
+      "recurrence": {
+        "every": 1,
+        "unit": "year"
+      },
+      "done": true
+    }
+  ],
+  "settings": {
+    "discreetCalendarTitles": true
+  }
+}

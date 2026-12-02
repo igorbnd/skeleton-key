@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "path": "01 MOT/mot-certificate.pdf"
+    },
+    {
+      "path": "02 Insurance/car-insurance-schedule.pdf"
+    },
+    {
+      "path": "03 Road tax/road-tax-reminder.png"
+    },
+    {
+      "path": "04 Servicing/scan-0007.png"
+    },
+    {
+      "path": "04 Servicing/service-reminder.eml"
+    },
+    {
+      "path": "05 Warranties/boiler-warranty.pdf"
+    },
+    {
+      "path": "06 Boiler & gas safety/gas-safety-record.png"
+    },
+    {
+      "path": "07 Tenancy & mortgage/tenancy-agreement.pdf"
+    },
+    {
+      "path": "_glovebox/vault.json"
+    }
+  ]
+}

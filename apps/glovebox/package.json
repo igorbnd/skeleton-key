@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node ../../scripts/check-style-hash.ts && tsx scripts/write-headers.ts && tsx scripts/write-demo-vault.ts && vite build",
+    "deploy": "tsx scripts/check-wrangler-login.ts && pnpm build && wrangler deploy",
+    "icons": "tsx scripts/generate-icons.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

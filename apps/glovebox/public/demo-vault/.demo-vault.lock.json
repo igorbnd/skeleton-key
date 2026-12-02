@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "media": [
+    {
+      "path": "01 MOT/mot-certificate.pdf",
+      "kind": "pdf",
+      "label": null,
+      "sizeBytesTarget": 40000
+    },
+    {
+      "path": "02 Insurance/car-insurance-schedule.pdf",
+      "kind": "pdf",
+      "label": null,
+      "sizeBytesTarget": 40000
+    },
+    {
+      "path": "03 Road tax/road-tax-reminder.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    },
+    {
+      "path": "04 Servicing/service-reminder.eml",
+      "kind": "eml",
+      "label": null,
+      "sizeBytesTarget": 2000
+    },
+    {
+      "path": "05 Warranties/boiler-warranty.pdf",
+      "kind": "pdf",
+      "label": null,
+      "sizeBytesTarget": 40000
+    },
+    {
+      "path": "06 Boiler & gas safety/gas-safety-record.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    },
+    {
+      "path": "07 Tenancy & mortgage/tenancy-agreement.pdf",
+      "kind": "pdf",
+      "label": null,
+      "sizeBytesTarget": 40000
+    },
+    {
+      "path": "04 Servicing/scan-0007.png",
+      "kind": "png",
+      "label": null,
+      "sizeBytesTarget": 20000
+    }
+  ],
+  "heicEncodedSizes": []
+}
