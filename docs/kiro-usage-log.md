@@ -529,3 +529,10 @@ Deviations from planning to record in the spec: shared generator and scripts liv
 - `flag-icon.ts` now exports the pure `projectFlags(namespace, codes)` and an async `flagsForCountries(codes)` (returns `{}` with no import for empty codes; one dynamic `import()`, cached, a failed load is not cached). `FlagProvider` starts with an empty map and fills it after the effect resolves; a rejected import logs only the code `FLAG_LOAD_FAILED` and the country name stays as text.
 - Tests kept green minimally: `ui.flag-resolver.property.test.ts` now targets `projectFlags` (full retarget is task 2.2); `flag-icon.property.test.tsx` waits for the async flag (task 2.3 refines).
 - Build in this task ran while task 1.1 was moving scripts; it succeeded. Root `typecheck` and `lint` currently fail only in `apps/openimmi/scripts` and `src/app.smoke.test.tsx` from that in-flight move; the kit typecheck passes.
+
+## 2026-12-03 glovebox-app-and-starter 4.8: Glovebox build verified
+- `pnpm --filter glovebox build` passes. `dist/` has `_headers` (CSP with `connect-src 'self'`), `demo-vault/manifest.json`, the seven category folders and `_glovebox/vault.json`, icons, manifest and the service worker.
+- No other origin: `index.html` has only same-origin script, stylesheet, icon and manifest links; the CSS has no `url(http...)`; fonts are self-hosted woff2 files under `assets/`.
+- Flag chunk (`3x2-*.js`, 235.84 kB): `index.html` has no modulepreload or script for it. The entry JS references it once, as a dynamic `import()` inside a memoised loader that runs only when a flag is requested. Glovebox has `news: null` and no country codes, so it is never requested at runtime. The service worker precaches it (26 entries, 1355.66 KiB) so offline use works; this is a background install download, not a page load.
+- Chunk sizes: OpenImmi main chunk 888.20 kB -> 652.16 kB (task 2.1). Glovebox main chunk 644.76 kB (gzip 188.62 kB). The 500 kB warning remains (known, deferred).
+- The build rewrote `apps/openimmi/public/demo-vault/_openimmi/vault.json` (date shifts only); left uncommitted, as with OpenImmi. No fixes needed.
