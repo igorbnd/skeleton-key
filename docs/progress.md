@@ -219,6 +219,8 @@
 ## Spec 4 `news-feed`: DONE
 - 20.1 to 20.3 done: full suite at `FC_NUM_RUNS=1000`, lint and typecheck clean; privacy checklist with no violations; `tech.md`, `structure.md` and the usage log updated.
 - Live URL: https://openimmi.bond777.workers.dev (version 4efa250b, news live: 37 items for GB).
+- glovebox-app-and-starter 9.1 done: deployed with `pnpm --filter glovebox run deploy` (version bcf56cae-48a6-4ca2-ad9a-1b41cb16edae). Live URL (from wrangler output): https://glovebox.bond777.workers.dev. Smoke test (Chrome DevTools MCP): first request returned the app (no 404 retry needed); "Try the demo" reached `#/dashboard` within 2.5 s; privacy panel says "No requests to other sites" (18 requests, one origin); CSP header on `/` has `connect-src 'self'` and the pinned `style-src-elem` hash; 0 console messages; computed `--sk-color-accent` is rgb(255, 154, 92) (dark scheme, `#ff9a5c`), OpenImmi's accent is `#5fc2bb` dark and `#0e5a57` light, so they differ.
+- Glovebox live URL: https://glovebox.bond777.workers.dev
 - Open items: Ukraine scheme watched paths unconfirmed; push pending (human runs `git push`).
 - Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter`. The planning pass for it is still to be run and logged. Glovebox needs its own KV-free assets-only `wrangler.jsonc` (no `ASSETS` binding without `main`).
 
