@@ -10,9 +10,9 @@ planning/              frozen input. Never edit
 docs/                  progress.md, kiro-usage-log.md, foundation.md, testing/, submission/
 packages/skeleton-key/ THE KIT (@skeleton-key/kit): src/{core,storage,platform,ui,i18n,news}, test/, foundation.denylist.json
 apps/openimmi/         src/{main.tsx,config.ts,theme.css,locales/}, scripts/ (demo-vault generator, write-headers, PWA options, deploy guard), public/{_headers,icons,demo-vault/}, wrangler.jsonc, worker/index.ts (8 lines, `createNewsWorker`), config/news-sources.json
-apps/glovebox/         same shape, no worker
-templates/starter/     minimal app for `pnpm create-app`
-scripts/               create-app.ts, foundation-stats.ts
+apps/glovebox/         same shape, no worker, no HEIC, no official notes; assets-only `wrangler.jsonc`; thin wrappers over the root scripts
+templates/starter/     minimal app for `pnpm create-app` (workspace member; config holds `__APP_ID__` style tokens, so it is not built by the root build)
+scripts/               shared by all apps: demo-vault/ (generator, lock, CLI runner), write-headers.ts, pwa-options.ts, check-deploy.ts, check-style-hash.ts, create-app.ts, foundation-stats.ts, ast-guard.ts (+ tests)
 ```
 
 ## Foundation contract (D-13 to D-17)
@@ -32,3 +32,6 @@ scripts/               create-app.ts, foundation-stats.ts
 - News (`src/news/`, entry `@skeleton-key/kit/news`): `types`, `cf-types`, `sources` (`parseNewsSources`), `text` (`cleanText`), `atom` (`normalise`), `filter`, `merge` (`canonicalUrl`, `merge`), `snapshot`, `country` (`resolveNewsCountry`), `watched-pages`, `refresh` (`runScheduledRefresh`), `worker` (`createNewsWorker`). Pure except `worker.ts`, the only file that may use `new Date()` and the global `fetch`. No host names in the kit.
 - News UI: `src/ui/screens/news/` (`news-panel`, `country-banner`, `country-picker`, `use-news-country`, `news-model`, `country-name`, CSS), `src/ui/forms/news-settings.ts`, `src/ui/screens/settings/news-section.tsx`; privacy text in `screens/privacy/`. Rendered only when `config.news !== null`. Vault settings gained optional `newsCountry` and `newsSuggestionDisabled`.
 - `packages/skeleton-key/harness/`: dev-only UI harness (`pnpm --filter @skeleton-key/kit harness`). Not in `exports` or `files`, no build script.
+- **Shared scripts (root `scripts/`):** apps keep one-line wrappers (`write-demo-vault.ts` with its template, `write-headers.ts`, `pwa-options.ts`). An extracted app (D-17) needs these scripts copied with it. Root devDependencies `tsx`, `pdf-lib`, `pngjs` and `@skeleton-key/kit` exist so the scripts resolve their imports; all are build-time only.
+- `scripts/create-app.ts <name>` copies `templates/starter` to `apps/<name>`, rewrites the tokens and the literal `"name": "starter"` in `package.json`, skips `*.test.ts(x)`, `node_modules` and `dist`, never overwrites. `scripts/ast-guard.ts` finds network calls, `console` and cross-app or kit-internal imports in app code (used by `apps/*/src/ast-guard.test.ts`).
+- Glovebox (`news: null`) never requests the flag chunk. `FlagProvider` takes an optional `onError(code)` callback; the kit never logs.

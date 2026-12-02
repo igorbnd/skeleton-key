@@ -1,7 +1,7 @@
 # Progress
 
-**Phase:** Specs 1 `skeleton-key-core`, 2 `vault-storage`, 3a `skeleton-key-ui`, 3b `openimmi-app` and 4 `news-feed` complete. Next: spec 5 `glovebox-app-and-starter`. Full suite green at 1000 runs; lint and typecheck clean.
-**Last updated:** 2026-11-30
+**Phase:** Specs 1 `skeleton-key-core`, 2 `vault-storage`, 3a `skeleton-key-ui`, 3b `openimmi-app` and 4 `news-feed` complete. Spec 5 `glovebox-app-and-starter` complete (live: https://glovebox.bond777.workers.dev). Next: the final phase (§7 of `planning/00-START-HERE.md`). Full suite green at 1000 runs; lint and typecheck clean.
+**Last updated:** 2026-12-03
 
 ## Done
 - Steering (11 files), hooks (8), MCP config (chrome-devtools, cloudflare-docs), `privacy-auditor` agent in `.kiro/`.
@@ -262,3 +262,4 @@
 
 - glovebox-app-and-starter 11.1 done: full suite (1000 runs), lint, typecheck, build and foundation guard pass. Fixed kit `console.error` in `FlagProvider` (now `onError` prop) and excluded `templates/starter` from root build. Next: 11.2 privacy-auditor.
 - glovebox-app-and-starter 11.2 done: privacy audit of the spec diff found no violations (no new locked packages; root tsx allowed; pdf-lib 1.17.1 and pngjs 7.0.0 match OpenImmi, MIT, build-time only; all three `_headers` keep `connect-src 'self'`; no network calls or metadata logging). Logged in the usage log. Next: 11.3.
+- glovebox-app-and-starter 11.3 done: spec complete. `tech.md` and `structure.md` updated (root `scripts/` layout, `create-app`, `foundation:stats`, Glovebox deploy, app-P66/P67, async flags), usage-log entry added. **Next: final phase, §7 of `planning/00-START-HERE.md`** (live checks of both URLs, Kiro write-up, Devpost description, video script).

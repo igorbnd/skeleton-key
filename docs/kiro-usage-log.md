@@ -552,3 +552,25 @@ Deviations from planning to record in the spec: shared generator and scripts liv
 - CSP: OpenImmi, Glovebox and starter `_headers` are identical in policy: `connect-src 'self'`, `script-src 'self' 'wasm-unsafe-eval'`, `style-src 'self'`, the one pinned style-src-elem hash, no third-party origin. Not loosened.
 - Code: no `fetch`, XHR, WebSocket, beacon, `dangerouslySetInnerHTML` or IndexedDB use in new runtime code. The only dynamic `import()` is the bundled same-origin flag chunk. `console` use is limited to build/deploy scripts (`check-deploy.ts` prints fixed message codes; `write-demo-vault.ts` prints codes and counts); the kit has none (fixed in 11.1). Existing ast-guard tests enforce no network or console in both apps.
 - Result: no violations, no fixes needed.
+
+## 2026-12-03: glovebox-app-and-starter complete (spec 5)
+
+**Kiro features used:** spec workflow (requirements, design, tasks with waves), planning pass (15 findings, above), property-based testing (app-P61 to P64 reused for Glovebox, new app-P66 and app-P67), steering and the foundation guard (denylist, ESLint boundaries, new `ast-guard`), hooks (foundation-guard, ui-guard), Chrome DevTools MCP (live smoke test), the privacy-auditor checklist (11.2), wrangler for deploy.
+
+**Outputs:** `apps/glovebox` (config, en/uk locales, rust/slate theme, demo vault with a car and a flat, assets-only Worker, live at https://glovebox.bond777.workers.dev); `templates/starter`; `pnpm create-app`; `pnpm foundation:stats` (`Skeleton Key: 14135 lines · Glovebox: 355 · Openimmi: 438`); shared root scripts; `docs/foundation.md` with doc-coverage tests; README rewritten to lead with the foundation.
+
+**Deviations from planning (with reasons):**
+- Shared root `scripts/` (demo-vault generator, write-headers, pwa-options, check-deploy) instead of per-app copies: copying about 700 lines would undercut "an app is a config". Cost: an extracted app needs these scripts (documented). Root devDependencies `tsx`, `pdf-lib`, `pngjs` and `@skeleton-key/kit` added so they resolve; pins match OpenImmi.
+- Flag fix inside this spec, in the kit: `flagsForCountries` became async and lazy, `projectFlags` is the pure part. Reason: every app bundled all flags. `FlagProvider` gained `onError(code)` because the kit may not use `console` (ui-guard caught it in 11.1).
+- No `officialNote` or `officialLink` in Glovebox: `boundaries.md` only authorises verified GOV.UK facts.
+- No HEIC in the Glovebox demo vault (PDF, PNG, EML), so no `heif-enc` and no HEIC media lock.
+- Property numbering: app-P61 to P64 are reused by name in `apps/glovebox`; new numbers app-P66 (create-app) and app-P67 (foundation-stats). app-P65 is not used.
+- Starter `package.json` keeps the literal `"name": "starter"` because `__PACKAGE_NAME__` is not a valid package name, so `create-app` replaces that literal. The starter has its own small `scripts/write-demo-vault.ts` writing a static, undated vault.
+- `create-app` skips `*.test.ts(x)` files. The 6.4 integration test (create, install, typecheck, build, also in a fresh copy of the tree) found that the copied `starter.test.ts` became invalid syntax after token substitution.
+- Root build excludes the starter (`--filter '!starter'`) because its config holds tokens until `create-app` runs.
+
+**PBT findings:** no counterexample from any property. Failures were not property failures: the ui-guard `console` finding (fixed with `onError`) and the starter-in-root-build failure (fixed with the filter). No property was weakened.
+
+**Bundle sizes (main chunk, gzip):** OpenImmi before the flag change 888.20 kB (245.63); after 652.16 kB (190.88), with the flags as a separate lazy chunk 235.84 kB (53.93). Glovebox main chunk 644.76 kB (188.62); it never requests the flag chunk at runtime, though the service worker precaches it. The 500 kB chunk warning remains (known, deferred).
+
+**Surprises:** the 6.4 integration test caught a real `create-app` bug that unit tests missed. The Glovebox URL is under `bond777`, not `bondarenko-12` as an older progress note said. Every build rewrites the OpenImmi demo-vault dates, which dirties the tree.
