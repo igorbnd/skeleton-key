@@ -5,6 +5,7 @@ Runtime assets shipped with the apps. All are self-hosted and make no network re
 ## Font
 
 - **Source Sans 3 (variable)**, via `@fontsource-variable/source-sans-3` 5.3.1. Licence: SIL Open Font License 1.1 (OFL-1.1). Includes Latin and Cyrillic subsets. Served as same-origin `.woff2` files. https://github.com/adobe-fonts/source-sans
+- **Source Serif 4 (variable)**, via `@fontsource-variable/source-serif-4` 5.3.1. Licence: SIL Open Font License 1.1 (OFL-1.1). Display face for headings. Only the latin, latin-ext, cyrillic and cyrillic-ext subsets (normal and italic) are used. Served as same-origin `.woff2` files. https://github.com/adobe-fonts/source-serif
 
 ## Icons
 

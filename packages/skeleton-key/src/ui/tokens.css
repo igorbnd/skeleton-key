@@ -1,5 +1,6 @@
 /* Design tokens, light scheme (default). Themes override token values only. */
 @import '@fontsource-variable/source-sans-3/index.css';
+@import './fonts-display.css';
 @import './tokens.dark.css';
 
 :root {
@@ -47,6 +48,7 @@
   --sk-elevation-2: 0 8px 24px rgb(27 36 48 / 16%);
 
   --sk-font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --sk-font-display: 'Source Serif 4 Variable', ui-serif, Georgia, 'Times New Roman', serif;
   --sk-motion-duration: 120ms;
   --sk-motion-ease: ease-out;
 

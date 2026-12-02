@@ -32,6 +32,7 @@ export const DESIGN_TOKEN_NAMES = [
   '--sk-elevation-1',
   '--sk-elevation-2',
   '--sk-font-sans',
+  '--sk-font-display',
   '--sk-motion-duration',
   '--sk-motion-ease',
 ] as const;
