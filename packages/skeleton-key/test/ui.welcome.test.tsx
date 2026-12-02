@@ -34,6 +34,31 @@ describe('Welcome', () => {
     expect(screen.getByText(en['ui.welcome.demoOnly.explain'])).toBeTruthy();
     expect((screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }) as HTMLButtonElement).disabled).toBe(false);
   });
+  it('renders the hero, the callout actions, three cards, three steps and the footer disclaimer (5.2, 5.6, 5.7)', () => {
+    const { container } = mountApp({ config: withTemplate });
+    expect(screen.getByText(en['ui.welcome.eyebrow'])).toBeTruthy();
+    expect(screen.getByText(en['ui.welcome.lead'])).toBeTruthy();
+    const callout = container.querySelector('.sk-callout-card') as HTMLElement;
+    expect(within(callout).getByRole('button', { name: en['ui.welcome.openFolder'] })).toBeTruthy();
+    expect(within(callout).getByRole('button', { name: en['ui.welcome.tryDemo'] })).toBeTruthy();
+    expect(container.querySelectorAll('.sk-welcome-cards > li')).toHaveLength(3);
+    for (const key of ['mode', 'privacy', 'files'] as const) {
+      expect(screen.getByText(en[`ui.welcome.card.${key}.title`])).toBeTruthy();
+      expect(screen.getByText(en[`ui.welcome.card.${key}.chip`])).toBeTruthy();
+    }
+    expect(container.querySelectorAll('.sk-welcome-steps > li')).toHaveLength(3);
+    for (const key of ['one', 'two', 'three'] as const) {
+      expect(screen.getByText(en[`ui.welcome.steps.${key}.title`])).toBeTruthy();
+    }
+    const footer = container.querySelector('.sk-welcome-footer') as HTMLElement;
+    expect(within(footer).getByText(en['ui.welcome.footer.privacy'])).toBeTruthy();
+    const disclaimer = en['ui.welcome.footer.disclaimer'].replace('{appName}', withTemplate.name);
+    expect(within(footer).getByText(disclaimer)).toBeTruthy();
+  });
+  it('shows no raw message keys on the screen (5.9, 14.3)', () => {
+    const { container } = mountApp({ config: withTemplate });
+    expect(container.textContent ?? '').not.toMatch(/\bui\.[a-z]+(\.[A-Za-z]+)+/);
+  });
   it('renders the News_Slot only when news is configured, and requests nothing (7.7, 7.8)', () => {
     const a = mountApp({ config: fixtureAppConfig.twoTypes });
     expect(a.container.querySelector('[data-slot="news"]')).not.toBeNull();
