@@ -433,3 +433,17 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
 ## ui-visual-refresh task 10 checkpoint
 - Foundation guard failed: kit test `ui.contrast.property.test.ts` named the apps `openimmi` and `glovebox`. Moved the app matrix checks into `apps/openimmi/src/theme.property.test.ts` (new `app-P64` matrix test via the kit's `matrixFromTokens`). Glovebox already had its own matrix test. Removed the now-unused `test/support/theme-css.ts`. No property weakened.
 - PBT findings: none. Full suite (978 tests), lint and typecheck pass.
+
+## 2026-12 ui-visual-refresh 11.1: build and bundle size
+- **Feature:** spec task execution, plain shell.
+- **Build:** `pnpm --filter openimmi build` passes. The style-hash check ran first (it is the head of the build chain) and passed with no re-pin. `apps/openimmi/public/_headers` is byte-identical before and after the build and has no diff against HEAD, so the CSP is unchanged and no inline style is needed. All 15 `.woff2` files are in the PWA precache (`sw.js`).
+- **Glovebox:** `apps/glovebox` has only `src/theme.css` (no package, no build), so nothing to build there. Spec 5 will add it.
+- **Baseline:** built `e791907` (last commit before the spec) in a temporary git worktree, then removed it. No stash used.
+- **Numbers (before -> after):**
+  - `dist` on disk: 2,932 kB -> 3,492 kB (+560 kB, +19%)
+  - PWA precache: 17 entries, 816.69 KiB -> 25 entries, 1359.77 KiB
+  - main JS: 639.87 kB (187.21 kB gzip) -> 885.57 kB (244.67 kB gzip). Includes the flag icons.
+  - CSS: 32.43 kB (5.70 kB gzip) -> 45.76 kB (7.74 kB gzip)
+  - `.woff2`: 7 files, 152,824 bytes -> 15 files, 449,912 bytes (+297 kB; Source Serif 4 normal and italic, five subsets each)
+  - libheif decoder (2,044 kB) unchanged and loaded lazily, so first-load cost is the JS, CSS and fonts actually requested by the page.
+- **Note:** the 500 kB chunk warning persists (already a known follow-up). `design.md` of the spec is untracked in git, so the "Measured bundle size" note there is not part of this commit.
