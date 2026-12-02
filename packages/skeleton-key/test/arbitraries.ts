@@ -706,3 +706,25 @@ export const arbNewsSnapshot: fc.Arbitrary<
     }),
   },
 );
+/**
+ * An AppConfig variant for the Guide tests: random id and data folder, 0..n categories and
+ * folder templates, news set or null, and an optional https repository URL.
+ */
+export const appConfigVariant: fc.Arbitrary<AppConfig> = fc
+  .tuple(
+    appConfig,
+    fc.stringMatching(/^[a-z]{3,8}$/),
+    fc.stringMatching(/^_[a-z]{3,12}$/),
+    fc.option(fc.webUrl({ validSchemes: ['https'] }), { nil: undefined }),
+    fc.boolean(),
+  )
+  .map(([base, id, dataDir, repositoryUrl, empty]): AppConfig => {
+    const config: AppConfig = {
+      ...base,
+      id,
+      dataDir: dataDir as AppConfig['dataDir'],
+      ...(empty ? { categories: [], folderTemplates: [] } : {}),
+    };
+    if (repositoryUrl !== undefined) config.repositoryUrl = repositoryUrl;
+    return config;
+  });
