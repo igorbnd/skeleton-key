@@ -53,7 +53,7 @@ Header notes:
     - _Requirements: 1.4, 1.5, 1.6, 1.7, 1.9_
 
 - [ ] 3. Welcome block
-  - [ ] 3.1 Add the "Where do I start?" block
+  - [x] 3.1 Add the "Where do I start?" block
     - Create `screens/welcome/where-to-start.tsx` (eyebrow, title, plain list of three lines, link whose `href` is `serializeHash({ screen: 'guide' })`) and render it after the hero in `welcome.tsx`, before the card grid. Add `ui.welcome.start.*` keys in both languages; line two shows `config.dataDir` through the `{dataDir}` slot
     - Tests: jsdom test that it renders with no session, shows the config's `dataDir`, links to `#/guide`, makes no request, and that the existing steps list is unchanged
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_

@@ -10,6 +10,7 @@ import { errorMessageKey } from '../../app/error-message';
 import { useI18n } from '../../app/i18n-provider';
 import { NewsSlot } from '../../app/news-slot';
 import { useSession } from '../../app/session-provider';
+import { WhereToStart } from './where-to-start';
 import './welcome.css';
 const MODE_NAME: Record<string, MessageKey> = {
   'read-write': 'ui.welcome.mode.name.readWrite',
@@ -110,6 +111,7 @@ export function Welcome({ config }: { config: AppConfig }): ReactNode {
           ) : null}
         </div>
       </section>
+      <WhereToStart config={config} />
       <ul className="sk-welcome-cards">
         {CARDS.map(({ id, Icon, title, description, chip }) => (
           <li key={id} className="sk-card sk-welcome-card" data-card={id}>
