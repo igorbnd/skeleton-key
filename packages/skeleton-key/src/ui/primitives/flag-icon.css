@@ -1,0 +1,28 @@
+.sk-flag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1rem;
+  overflow: hidden;
+  vertical-align: middle;
+  border: 1px solid var(--sk-color-border-strong);
+  border-radius: 2px;
+  background: var(--sk-color-surface-2);
+  color: var(--sk-color-text-muted);
+}
+.sk-flag[data-size='20'] {
+  width: 1.875rem;
+  height: 1.25rem;
+}
+.sk-flag > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sk-flag[data-flag='fallback'] > svg {
+  width: auto;
+  height: auto;
+}

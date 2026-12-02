@@ -40,3 +40,10 @@ describe('storage and platform entry points', () => {
     expect(Object.keys(news).sort()).toEqual(['buildPageUpdatedItem', 'canonicalUrl', 'createNewsWorker', 'fetchWatchedPage', 'filter', 'merge', 'normalise', 'parseNewsSources', 'parseSnapshot', 'resolveNewsCountry', 'runScheduledRefresh', 'serializeSnapshot', 'toCountryCode']);
   });
 });
+describe('ui entry point', () => {
+  it('exports FlagIcon and FlagProvider', async () => {
+    const ui = (await import('@skeleton-key/kit/ui')) as Record<string, unknown>;
+    expect(typeof ui['FlagIcon']).toBe('function');
+    expect(typeof ui['FlagProvider']).toBe('function');
+  });
+});

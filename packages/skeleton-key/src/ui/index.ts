@@ -13,3 +13,5 @@ export type { DesignTokenName, ThemeTarget } from './theme';
 export { CONTRAST_MATRIX, STATUS_TOKEN_PAIRS, contrastRatio, matrixFromTokens, relativeLuminance } from './theme/contrast';
 export type { ContrastEntry, ContrastScheme, ContrastTheme, StatusName, StatusTokenPair, TokenValues } from './theme/contrast';
 export { findBoundaryViolation } from './boundary-phrases';
+export { FlagIcon, FlagProvider } from './primitives/flag-icon-view';
+export type { FlagIconProps, FlagProviderProps } from './primitives/flag-icon-view';
