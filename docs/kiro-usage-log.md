@@ -447,3 +447,8 @@ Result: `watchedPages` = the two architecture paths plus `/evisa`. The Ukraine s
   - `.woff2`: 7 files, 152,824 bytes -> 15 files, 449,912 bytes (+297 kB; Source Serif 4 normal and italic, five subsets each)
   - libheif decoder (2,044 kB) unchanged and loaded lazily, so first-load cost is the JS, CSS and fonts actually requested by the page.
 - **Note:** the 500 kB chunk warning persists (already a known follow-up). `design.md` of the spec is untracked in git, so the "Measured bundle size" note there is not part of this commit.
+
+## 2026-12 ui-visual-refresh 12.1: welcome page vs reference
+- Kiro feature: Chrome DevTools MCP (screenshots of the Kept reference and local welcome page at 1280 px, light).
+- Decisions: fixed h1 style (the `.sk-heading` rule overrode the display-font base rule), main width and padding, card alignment and step number style, in CSS only. Details in `docs/visual-check/welcome-vs-reference.md`.
+- Deviation: the MCP refused file paths in the repo (outside its workspace roots), so screenshots were not saved to `docs/visual-check/`. Eyebrow-above-h1 ordering needs markup and is deferred.

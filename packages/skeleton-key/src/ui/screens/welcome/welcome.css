@@ -45,6 +45,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sk-space-5);
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -105,8 +106,9 @@
 }
 .sk-welcome-step {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: var(--sk-space-4);
+  gap: var(--sk-space-3);
   min-width: 0;
 }
 .sk-welcome-step > div {
@@ -130,9 +132,10 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--sk-radius-pill);
-  background: var(--sk-color-accent);
-  color: var(--sk-color-accent-contrast);
-  font-weight: 600;
+  border: 1px solid var(--sk-color-accent);
+  background: transparent;
+  color: var(--sk-color-accent);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .sk-welcome-footer {

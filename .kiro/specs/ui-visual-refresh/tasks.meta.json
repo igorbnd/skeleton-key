@@ -1,0 +1,773 @@
+{
+  "pbtResults": {
+    "3.2 Property test: the resolver is a pure, order-independent projection (ui-P65)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174475794
+    },
+    "2.4 Property test: contrast is symmetric and bounded (ui-P60)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174481134
+    },
+    "2.5 Property test: every matrix pair meets its ratio (ui-P61)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174608016
+    },
+    "3.4 Property test: `FlagIcon` never throws and returns a flag or the fallback (ui-P63)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174610643
+    },
+    "2.6 Property test: a failing override is reported by theme, scheme and pair (ui-P62)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174773462
+    },
+    "9.2 Test: the Ukrainian locale renders every heading in the Display_Font (ui-P66)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176126286
+    }
+  },
+  "executionHistory": {
+    "1.1 Add the Source Serif 4 font and wire the Display_Font token": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848258
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173860985
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174014285
+      }
+    ],
+    "1.2 Add the country-flag-icons package": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848388
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174014832
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174090757
+      }
+    ],
+    "1.3 Test that the font package provides the Cyrillic subset": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848480
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174097212
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174234456
+      }
+    ],
+    "2.1 Grow `DESIGN_TOKEN_NAMES` and replace the light and dark default values": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848566
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174097559
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174235233
+      }
+    ],
+    "2.2 Add base typography, focus, motion and scroll rules": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848661
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174242073
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174419022
+      }
+    ],
+    "2.3 Export `CONTRAST_MATRIX` from `contrast.ts`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848762
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174243090
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174419218
+      }
+    ],
+    "2.4 Property test: contrast is symmetric and bounded (ui-P60)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848912
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174429798
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174553795
+      }
+    ],
+    "2.5 Property test: every matrix pair meets its ratio (ui-P61)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173848997
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174568121
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174698684
+      }
+    ],
+    "2.6 Property test: a failing override is reported by theme, scheme and pair (ui-P62)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849094
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174706925
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174800658
+      }
+    ],
+    "3.1 Implement `flagsForCountries`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849217
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174243759
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174419344
+      }
+    ],
+    "3.2 Property test: the resolver is a pure, order-independent projection (ui-P65)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849385
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174429994
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174554503
+      }
+    ],
+    "3.3 Implement the `FlagIcon` component and CSS": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849482
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174430213
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174555622
+      }
+    ],
+    "3.4 Property test: `FlagIcon` never throws and returns a flag or the fallback (ui-P63)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849579
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174568961
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174700550
+      }
+    ],
+    "3.5 Test: `FlagIcon` makes no network access (ui-P64)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849683
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174708185
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174802816
+      }
+    ],
+    "3.6 Wire flags into the banner, picker and Settings news section": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849780
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174810826
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175017717
+      }
+    ],
+    "4.1 Add the optional `tagline` to `AppConfig`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173849931
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174430906
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174556198
+      }
+    ],
+    "4.2 Restyle the Header and Segmented_Nav": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850027
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174569700
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174699703
+      }
+    ],
+    "4.3 Restyle buttons, cards, status chips, dialogs and menus": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850115
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174709032
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174801707
+      }
+    ],
+    "4.4 Shell tests for tagline, active pill and keyboard access": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850203
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174811717
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175018218
+      }
+    ],
+    "5.1 Add the welcome i18n keys in `en` and `uk`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850360
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175026621
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175161623
+      }
+    ],
+    "5.2 Restructure `welcome.tsx` into Hero, Callout_Card, Card_Grid and Steps_Row": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850446
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175162594
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175272383
+      }
+    ],
+    "5.3 Style the welcome layout": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850533
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175271575
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175339162
+      }
+    ],
+    "5.4 Update the welcome smoke tests": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850627
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175340033
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175505199
+      }
+    ],
+    "6.1 Restyle the dashboard and timeline": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850729
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175347561
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175505533
+      }
+    ],
+    "6.2 Restyle the library, list and detail panel": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850865
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175347759
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175506290
+      }
+    ],
+    "6.3 Restyle members and settings": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173850964
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175515621
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175648331
+      }
+    ],
+    "6.4 Restyle the privacy panel, news panel, session-state screens and dialogs": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851063
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175515874
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175649392
+      }
+    ],
+    "6.5 Add a guard test for colour literals, inline styles and motion": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851152
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175655126
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175789850
+      }
+    ],
+    "7.1 Express the Kept look in `apps/openimmi/src/theme.css`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851270
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175656111
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175787706
+      }
+    ],
+    "7.2 Add the OpenImmi tagline and locale strings": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851411
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175795133
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175909848
+      }
+    ],
+    "8.1 Add `apps/glovebox/src/theme.css` with a distinct palette": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851500
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175656913
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175788800
+      }
+    ],
+    "8.2 Add the Glovebox theme parity test": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851595
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175796026
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175910815
+      }
+    ],
+    "9.1 Check missing keys and long-string wrapping": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851685
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175916135
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176148580
+      }
+    ],
+    "9.2 Test: the Ukrainian locale renders every heading in the Display_Font (ui-P66)": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851785
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175917189
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176148816
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851880
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176149139
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176341250
+      }
+    ],
+    "11.1 Build both apps and record the bundle-size change": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173851987
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176342123
+      },
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796195738590
+      }
+    ],
+    "12.1 Capture the reference and compare the welcome page": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852149
+      },
+      {
+        "executionId": "eddfc89f-4552-4117-8f4a-318b1c631f0f",
+        "chatSessionId": "sess_119ac8e4-448d-43a8-a6c5-08acf7cde739",
+        "timestamp": 1796206189316
+      }
+    ],
+    "12.2 Sweep every route at 1280 and 390 px, light and dark, English and Ukrainian": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852247
+      }
+    ],
+    "12.3 Fix every issue found and re-check": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852401
+      }
+    ],
+    "12.4 Confirm 0 third-party requests and the unchanged CSP in the browser": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852501
+      }
+    ],
+    "13.1 Run the privacy-auditor agent on the spec diff": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852603
+      }
+    ],
+    "14.1 Run the full suite at CI strength": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852705
+      }
+    ],
+    "15.1 Update `.kiro/steering/design.md` and `tech.md`": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852804
+      }
+    ],
+    "15.2 Update the usage log and progress file": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796173852914
+      }
+    ],
+    "1. Dependencies, fonts and licence checks": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174234852
+      }
+    ],
+    "2. Tokens, base typography and the contrast matrix": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796174800857
+      }
+    ],
+    "3. Flag icons and the resolver": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175018014
+      }
+    ],
+    "4. Shell, navigation and shared components": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175018322
+      }
+    ],
+    "5. Welcome page": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175505339
+      }
+    ],
+    "6. Remaining screens": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175789984
+      }
+    ],
+    "7. OpenImmi theme and config": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175910054
+      }
+    ],
+    "8. Glovebox theme": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796175910963
+      }
+    ],
+    "9. Internationalisation and Ukrainian fit": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796176148939
+      }
+    ],
+    "11. Builds and bundle size": [
+      {
+        "executionId": "f29be39d-5dbc-4494-9be4-6eda8e3754b0",
+        "chatSessionId": "sess_2dfecb97-edf0-4575-808b-5ca36a1c02a2",
+        "timestamp": 1796195738790
+      }
+    ]
+  }
+}

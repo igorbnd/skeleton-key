@@ -213,3 +213,5 @@
 - Live URL: https://openimmi.bondarenko-12.workers.dev (version 4efa250b, news live: 37 items for GB).
 - Open items: Ukraine scheme watched paths unconfirmed; push pending (human runs `git push`).
 - Next: new Spec-agent chat for spec 5 `glovebox-app-and-starter`. The planning pass for it is still to be run and logged. Glovebox needs its own KV-free assets-only `wrangler.jsonc` (no `ASSETS` binding without `main`).
+
+- ui-visual-refresh 12.1 done: welcome page compared with the Kept reference at 1280 px light (`docs/visual-check/welcome-vs-reference.md`). Fixed h1 display style, main width, card alignment, outlined step numbers (CSS only). Eyebrow-above-h1 deferred (needs markup). Screenshots not saved (MCP cannot write to repo). Tests (130 files), lint, typecheck pass. Next: 12.2.
