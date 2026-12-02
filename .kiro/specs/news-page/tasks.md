@@ -70,7 +70,7 @@ Header notes:
     - _Properties: P3 (Welcome half), P5 (DOM half), P6_
 
 - [ ] 7. Dashboard card and cleanup
-  - [ ] 7.1 Put the card on the Dashboard and delete `NewsSlot`
+  - [x] 7.1 Put the card on the Dashboard and delete `NewsSlot`
     - In `dashboard.tsx` replace `<NewsSlot config maxItems={5} />` with `<NewsLinkCard config={config} />` at the end of the view and drop the import. Delete `src/ui/app/news-slot.tsx`. Confirm nothing imports it (`pnpm typecheck`). Check the card's spacing against the Dashboard container and add a scoped `margin-block-start` in `news-link.css` only if the container has no gap
     - Update tests: `ui.dashboard.test.tsx` (card at the end of the populated and the empty Dashboard, link `#/news`, existing link-name queries still unique); `ui.two-config-mount.test.tsx` (add `[data-slot="news-link"]` to the null checks and a `#/news` visit that renders not-found); `news.country-ui.test.tsx` rewrite the `/api/where` call-count block as "once on the News screen only" (1 call on `#/news`; `#/welcome`, `#/settings` and the demo Dashboard add 0), keeping the explicit-choice and suggestions-disabled cases with the screens loop; `news.panel.test.tsx` cap replacement gains "and none on the Dashboard"
     - Extend `ui-P76` to the Dashboard (demo session, all stored states) and flip the Dashboard row of `news-P68` on (remove the `CARDS_LANDED` switch)

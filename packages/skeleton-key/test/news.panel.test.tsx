@@ -116,6 +116,11 @@ describe('News_Panel items', () => {
     await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.welcome.title']));
     expect(document.querySelectorAll('.sk-news-item')).toHaveLength(0);
     expect(document.querySelector('[data-slot="news-link"]')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }));
+    await waitFor(() => expect(screen.getByRole('navigation')).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.nav.dashboard']));
+    expect(document.querySelectorAll('.sk-news-item')).toHaveLength(0);
+    expect(document.querySelector('[data-slot="news-link"]')).not.toBeNull();
   });
 });
 describe('config.news is null', () => {

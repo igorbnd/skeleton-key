@@ -43,6 +43,10 @@ describe('news link card on Welcome', () => {
         if (state === 'disabled') await db.write(config.id, 'newsSuggestionDisabled', 'true');
         mountApp({ config, env: db.env });
         await waitFor(() => expect(card()).toBeTruthy());
+        // The Dashboard (demo session) is quiet too.
+        fireEvent.click(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }));
+        await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.nav.dashboard']));
+        await waitFor(() => expect(card()).toBeTruthy());
         await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
         expect(fake.calls).toEqual([]);
         expect(card()?.querySelector('a')?.getAttribute('href')).toBe('#/news');

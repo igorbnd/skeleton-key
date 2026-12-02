@@ -78,13 +78,18 @@ describe('two configs, one kit', () => {
     const requested: string[] = [];
     const m = mountApp({ config: configB, requested });
     expect(m.container.querySelector('[data-slot="news"]')).toBeNull();
+    expect(m.container.querySelector('[data-slot="news-link"]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] }));
     await waitFor(() => expect(screen.getByRole('navigation')).toBeTruthy());
     for (const hash of ['#/dashboard', '#/settings', '#/privacy']) {
       window.location.hash = hash;
       await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toBeTruthy());
       expect(document.querySelector('[data-slot="news"]')).toBeNull();
+      expect(document.querySelector('[data-slot="news-link"]')).toBeNull();
     }
+    window.location.hash = '#/news';
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en['ui.notFound.title']));
+    expect(document.querySelector('[data-slot="news"]')).toBeNull();
     expect(requested.some((u) => u.includes('/api/'))).toBe(false);
   });
 

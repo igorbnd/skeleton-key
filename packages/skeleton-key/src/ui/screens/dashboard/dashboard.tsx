@@ -6,7 +6,7 @@ import { diffDays, resolveLeadDays, statusOf } from '../../../core';
 import type { AppConfig, DateEntry, IsoDate, Status, Vault } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { useI18n } from '../../app/i18n-provider';
-import { NewsSlot } from '../../app/news-slot';
+import { NewsLinkCard } from '../news/news-link-card';
 import { serializeHash } from '../../app/route';
 import { useSession } from '../../app/session-provider';
 import { formatIsoDate, formatRelativeDays } from '../../format/date';
@@ -228,7 +228,7 @@ export function DashboardView({ vault, config, today, addFiles, model }: Dashboa
         </>
       ) : null}
 
-      <NewsSlot config={config} maxItems={5} />
+      <NewsLinkCard config={config} />
     </div>
   );
 }

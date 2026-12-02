@@ -307,3 +307,6 @@
 
 ## news-page 6.2
 - 6.2 done: NewsLinkCard + news-link.css + keys ui.news.card.*; Welcome shows the card instead of the 10-item list; ui-P76 (Welcome) and ui-P78 DOM half in news.route-gating; welcome, panel (12 of 12, none on Welcome) and country-ui where-count tests updated; Welcome row of news-P68 enabled.
+
+## news-page 7.1
+- 7.1 done: Dashboard uses NewsLinkCard; news-slot.tsx deleted; CARDS_LANDED switch removed (news-P68 now full matrix); ui-P76 covers the Dashboard; dashboard and two-config tests updated.

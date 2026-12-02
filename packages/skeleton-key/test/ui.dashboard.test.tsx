@@ -117,6 +117,17 @@ describe('Dashboard', () => {
     });
   });
 
+  it('ends with the News link card, which links to #/news (news-page 7.1)', async () => {
+    await openDashboard(fixtureVault());
+    const card = await waitFor(() => {
+      const el = document.querySelector('[data-slot="news-link"]');
+      expect(el).not.toBeNull();
+      return el as HTMLElement;
+    });
+    expect(card.querySelector('a')?.getAttribute('href')).toBe('#/news');
+    expect(card.parentElement?.lastElementChild).toBe(card);
+    expect(document.querySelector('section.sk-news-panel')).toBeNull();
+  });
   it('shows the no-warnings message when nothing needs attention (9.7)', async () => {
     const v = fixtureVault();
     await openDashboard({
