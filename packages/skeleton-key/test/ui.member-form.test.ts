@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AppConfig, Member, Vault } from '../src/core';
 import {
+  addQuickMember,
   draftFromMember,
   emptyMemberDraft,
   hasMemberErrors,
@@ -80,5 +81,36 @@ describe('member form logic', () => {
     const renamed = upsertMember(v, { ...a, displayName: 'B' });
     expect(renamed.members).toEqual([{ ...a, displayName: 'B' }]);
     expect(v.members[0]?.displayName).toBe('A');
+  });
+});
+
+describe('addQuickMember (Add documents dialog)', () => {
+  it('adds a member with the chosen type, a trimmed name, an unused colour and no fields', () => {
+    const v = vault([{ id: 'm1', type: 'alpha', displayName: 'A', color: 'amber', fields: {} }]);
+    const res = addQuickMember(v, config, { type: 'beta', displayName: '  New one ' }, 'm2');
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.value.member).toEqual({ id: 'm2', type: 'beta', displayName: 'New one', color: 'teal', fields: {} });
+    expect(res.value.vault.members.map((m) => m.id)).toEqual(['m1', 'm2']);
+    // The input vault is not changed.
+    expect(v.members).toHaveLength(1);
+  });
+
+  it('adds the first member to an empty vault', () => {
+    const res = addQuickMember(vault(), config, { type: 'alpha', displayName: 'First' }, 'x1');
+    expect(res.ok && res.value.vault.members).toEqual([{ id: 'x1', type: 'alpha', displayName: 'First', color: 'amber', fields: {} }]);
+  });
+
+  it('refuses a blank name with MEMBER_NAME_REQUIRED and leaves the vault alone', () => {
+    const v = vault();
+    for (const displayName of ['', '   ', '\t\n']) {
+      expect(addQuickMember(v, config, { type: 'alpha', displayName }, 'x')).toEqual({ ok: false, error: 'MEMBER_NAME_REQUIRED' });
+    }
+    expect(v.members).toEqual([]);
+  });
+
+  it('falls back to the first configured type for an unknown type', () => {
+    const res = addQuickMember(vault(), config, { type: 'not-a-type', displayName: 'Z' }, 'z');
+    expect(res.ok && res.value.member.type).toBe('alpha');
   });
 });

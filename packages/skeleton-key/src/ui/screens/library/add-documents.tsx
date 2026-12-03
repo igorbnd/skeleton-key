@@ -1,9 +1,9 @@
 // Add documents (Req 15): a Drop_Zone over the Library, an "Add documents" button, the explanation
 // for modes without write access, and the Add_Dialog. Files are copied into the folder by the session
 // (create-only). Nothing here deletes, renames, moves or overwrites a user file (Req 15.17).
-import { FilePlus, Upload } from 'lucide-react';
+import { FilePlus, Upload, UserPlus } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
-import type { DragEvent, ReactNode } from 'react';
+import type { DragEvent, FormEvent, ReactNode } from 'react';
 import type { AppConfig } from '../../../core';
 import type { MessageKey } from '../../../i18n';
 import { errorMessageKey } from '../../app/error-message';
@@ -12,6 +12,7 @@ import { useAnnounce } from '../../app/live-region';
 import { useSession } from '../../app/session-provider';
 import { buildAddPlan } from '../../forms/add-plan';
 import { categoriesForSelection } from '../../forms/category-intersection';
+import { addQuickMember } from '../../forms/member-form';
 import { Modal } from '../../primitives/modal';
 import './add-documents.css';
 
@@ -147,6 +148,10 @@ function AddDialog({ config, files, onClose, onAdded }: AddDialogProps): ReactNo
   const announce = useAnnounce();
   const { session, addDocuments } = useSession();
   const members = session?.vault.members ?? [];
+  const canAddMember = config.memberTypes.length > 0;
+  // The short member form starts open when there is nobody to choose yet.
+  const [memberFormOpen, setMemberFormOpen] = useState(members.length === 0);
+  const memberFormId = useId();
   const [memberIds, setMemberIds] = useState<string[]>([]);
   const [category, setCategory] = useState('');
   const [title, setTitle] = useState(() => stemOf(files[0]?.name ?? ''));
@@ -235,6 +240,34 @@ function AddDialog({ config, files, onClose, onAdded }: AddDialogProps): ReactNo
                 </label>
               ))}
             </fieldset>
+          ) : canAddMember ? (
+            <p className="sk-muted">{t('ui.add.newMember.none')}</p>
+          ) : null}
+          {canAddMember && members.length > 0 ? (
+            <button
+              type="button"
+              className="sk-button sk-add-member-toggle"
+              aria-expanded={memberFormOpen}
+              aria-controls={memberFormId}
+              disabled={busy}
+              onClick={() => setMemberFormOpen((o) => !o)}
+            >
+              <UserPlus size={16} strokeWidth={1.75} aria-hidden="true" />
+              {t('ui.members.add')}
+            </button>
+          ) : null}
+          {canAddMember && memberFormOpen ? (
+            <NewMemberForm
+              id={memberFormId}
+              config={config}
+              disabled={busy}
+              onAdded={(id) => {
+                // The new member is chosen straight away; the category list follows their type.
+                setMemberIds((ids) => [...ids, id]);
+                setMemberFormOpen(false);
+                setError(null);
+              }}
+            />
           ) : null}
           <label className="sk-detail-field">
             <span className="sk-lib-label">{t('ui.add.category')}</span>
@@ -306,5 +339,90 @@ function AddDialog({ config, files, onClose, onAdded }: AddDialogProps): ReactNo
         </div>
       )}
     </Modal>
+  );
+}
+
+interface NewMemberFormProps {
+  id: string;
+  config: AppConfig;
+  disabled: boolean;
+  /** Called with the new member's id once the vault is saved. */
+  onAdded: (memberId: string) => void;
+}
+
+/** A short form inside the Add_Dialog: a type (when the app has more than one) and a name. Saved at once. */
+function NewMemberForm({ id, config, disabled, onAdded }: NewMemberFormProps): ReactNode {
+  const { t } = useI18n();
+  const announce = useAnnounce();
+  const { session, save, nextId } = useSession();
+  const fid = useId();
+  const [type, setType] = useState(config.memberTypes[0]?.id ?? '');
+  const [name, setName] = useState('');
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<MessageKey | null>(null);
+
+  const submit = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (pending || disabled || session === null) return;
+    const res = addQuickMember(session.vault, config, { type, displayName: name }, nextId());
+    if (!res.ok) {
+      setError(errorMessageKey(res.error));
+      return;
+    }
+    setError(null);
+    setPending(true);
+    const saved = await save(res.value.vault);
+    setPending(false);
+    if (!saved.ok) {
+      setError(errorMessageKey(saved.error));
+      return;
+    }
+    announce(t('ui.members.saved'));
+    onAdded(res.value.member.id);
+  };
+
+  return (
+    <form id={id} className="sk-add-member" onSubmit={(e) => void submit(e)} noValidate aria-busy={pending}>
+      <fieldset className="sk-detail-group" disabled={disabled || pending}>
+        <legend className="sk-lib-label">{t('ui.add.newMember.heading')}</legend>
+        {config.memberTypes.length > 1 ? (
+          <label className="sk-detail-field" htmlFor={`${fid}-type`}>
+            <span className="sk-lib-label">{t('ui.add.newMember.type')}</span>
+            <select id={`${fid}-type`} className="sk-input" value={type} onChange={(e) => setType(e.target.value)}>
+              {config.memberTypes.map((mt) => (
+                <option key={mt.id} value={mt.id}>
+                  {t(mt.label as MessageKey)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        <label className="sk-detail-field" htmlFor={`${fid}-name`}>
+          <span className="sk-lib-label">{t('ui.add.newMember.name')}</span>
+          <input
+            id={`${fid}-name`}
+            className="sk-input"
+            type="text"
+            value={name}
+            aria-invalid={error !== null}
+            aria-describedby={error !== null ? `${fid}-error` : undefined}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError(null);
+            }}
+          />
+        </label>
+        {error !== null ? (
+          <p id={`${fid}-error`} role="alert" className="sk-detail-error">
+            {t(error)}
+          </p>
+        ) : null}
+        <div className="sk-detail-actions">
+          <button type="submit" className="sk-button sk-button-primary" aria-busy={pending}>
+            {t('ui.add.newMember.save')}
+          </button>
+        </div>
+      </fieldset>
+    </form>
   );
 }

@@ -81,6 +81,31 @@ export function memberFromDraft(draft: MemberDraft, config: AppConfig, id: strin
   return { id, type: draft.type, displayName: draft.displayName.trim(), color: draft.color, fields };
 }
 
+export interface QuickMemberInput {
+  /** A configured member type id. Any other value falls back to the first configured type. */
+  type: string;
+  displayName: string;
+}
+
+/**
+ * Adds a new member from the short form in the Add documents dialog: a type and a name only.
+ * The colour is the first one the vault does not use yet, and no type fields are set.
+ * The input vault is not changed. Returns `MEMBER_NAME_REQUIRED` for a blank name.
+ */
+export function addQuickMember(
+  vault: Vault,
+  config: AppConfig,
+  input: QuickMemberInput,
+  id: string,
+): { ok: true; value: { vault: Vault; member: Member } } | { ok: false; error: UiErrorCode } {
+  const type = memberTypeOf(config, input.type)?.id ?? config.memberTypes[0]?.id ?? input.type;
+  const draft: MemberDraft = { ...emptyMemberDraft(config, vault, type), displayName: input.displayName };
+  const errors = validateMemberDraft(draft);
+  if (errors.displayName !== undefined) return { ok: false, error: errors.displayName };
+  const member = memberFromDraft(draft, config, id);
+  return { ok: true, value: { vault: upsertMember(vault, member), member } };
+}
+
 /** Adds the member, or replaces the one with the same id in place. The input vault is not changed. */
 export function upsertMember(vault: Vault, member: Member): Vault {
   const exists = vault.members.some((m) => m.id === member.id);
