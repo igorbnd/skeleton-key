@@ -49,7 +49,7 @@
       "memberIds": [
         "m1"
       ],
-      "issuedOn": "2025-12-22",
+      "issuedOn": "2025-12-23",
       "tags": [
         "annual"
       ],
@@ -75,8 +75,8 @@
       "memberIds": [
         "m1"
       ],
-      "issuedOn": "2026-02-15",
-      "expiresOn": "2027-02-15",
+      "issuedOn": "2026-02-16",
+      "expiresOn": "2027-02-16",
       "tags": [
         "annual"
       ],
@@ -102,7 +102,7 @@
       "memberIds": [
         "m1"
       ],
-      "issuedOn": "2026-11-12",
+      "issuedOn": "2026-11-13",
       "tags": [],
       "notes": "",
       "fields": {}
@@ -126,7 +126,7 @@
       "memberIds": [
         "m1"
       ],
-      "issuedOn": "2026-11-17",
+      "issuedOn": "2026-11-18",
       "tags": [
         "email"
       ],
@@ -152,7 +152,7 @@
       "memberIds": [
         "m2"
       ],
-      "issuedOn": "2025-01-01",
+      "issuedOn": "2025-01-02",
       "tags": [],
       "notes": "",
       "fields": {}
@@ -176,7 +176,7 @@
       "memberIds": [
         "m2"
       ],
-      "issuedOn": "2026-01-01",
+      "issuedOn": "2026-01-02",
       "tags": [
         "annual"
       ],
@@ -202,7 +202,7 @@
       "memberIds": [
         "m2"
       ],
-      "issuedOn": "2025-10-28",
+      "issuedOn": "2025-10-29",
       "tags": [],
       "notes": "",
       "fields": {}
@@ -212,7 +212,7 @@
     {
       "id": "e1",
       "kind": "mot-due",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "title": "MOT due",
       "memberIds": [
         "m1"
@@ -229,7 +229,7 @@
     {
       "id": "e2",
       "kind": "service-due",
-      "date": "2026-11-22",
+      "date": "2026-11-23",
       "title": "Service due",
       "memberIds": [
         "m1"
@@ -243,7 +243,7 @@
     {
       "id": "e3",
       "kind": "road-tax-due",
-      "date": "2027-05-01",
+      "date": "2027-05-02",
       "title": "Road tax due",
       "memberIds": [
         "m1"
@@ -260,7 +260,7 @@
     {
       "id": "e4",
       "kind": "boiler-service-due",
-      "date": "2026-11-02",
+      "date": "2026-11-03",
       "title": "Boiler service",
       "memberIds": [
         "m2"
