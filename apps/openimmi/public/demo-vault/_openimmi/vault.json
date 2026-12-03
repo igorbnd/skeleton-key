@@ -77,8 +77,8 @@
       "memberIds": [
         "m1"
       ],
-      "issuedOn": "2023-08-20",
-      "expiresOn": "2027-01-11",
+      "issuedOn": "2023-08-21",
+      "expiresOn": "2027-01-12",
       "tags": [
         "original"
       ],
@@ -104,7 +104,7 @@
       "memberIds": [
         "m2"
       ],
-      "issuedOn": "2026-09-03",
+      "issuedOn": "2026-09-04",
       "tags": [
         "scan"
       ],
@@ -130,7 +130,7 @@
       "memberIds": [
         "m2"
       ],
-      "issuedOn": "2026-10-18",
+      "issuedOn": "2026-10-19",
       "tags": [
         "email"
       ],
@@ -202,7 +202,7 @@
       "memberIds": [
         "m4"
       ],
-      "issuedOn": "2026-04-01",
+      "issuedOn": "2026-04-02",
       "tags": [
         "vet"
       ],
@@ -214,7 +214,7 @@
     {
       "id": "e1",
       "kind": "decision",
-      "date": "2026-11-20",
+      "date": "2026-11-21",
       "title": "Application decision expected",
       "memberIds": [
         "m2"
@@ -229,7 +229,7 @@
     {
       "id": "e2",
       "kind": "appointment",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "title": "Biometrics appointment",
       "memberIds": [
         "m3"
@@ -242,7 +242,7 @@
     {
       "id": "e3",
       "kind": "rabies-booster-due",
-      "date": "2027-04-01",
+      "date": "2027-04-02",
       "title": "Rabies booster",
       "memberIds": [
         "m4"
@@ -260,7 +260,7 @@
     {
       "id": "e4",
       "kind": "health-certificate-issued",
-      "date": "2026-10-03",
+      "date": "2026-10-04",
       "title": "Health certificate issued",
       "memberIds": [
         "m4"
