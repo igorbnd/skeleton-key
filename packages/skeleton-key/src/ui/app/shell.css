@@ -296,20 +296,27 @@ label:has(> input[type='checkbox'], > input[type='radio']) {
   color: var(--sk-color-text);
   box-shadow: var(--sk-shadow-soft);
 }
+/* Stacking: the sticky header is 5 and the skip link 10. Dialogs sit above both, so the header never
+   covers a dialog's title or close button. */
 .sk-modal-overlay {
   position: fixed;
   inset: 0;
+  z-index: 20;
   background: var(--sk-scrim);
 }
 
 .sk-modal {
   position: fixed;
+  z-index: 21;
   inset-block-start: 50%;
   inset-inline-start: 50%;
   transform: translate(-50%, -50%);
   width: min(32rem, calc(100vw - var(--sk-space-5)));
-  max-height: calc(100vh - var(--sk-space-5));
+  /* A tall dialog scrolls inside itself and never runs past the viewport. `dvh` follows mobile toolbars. */
+  max-height: calc(100vh - 2 * var(--sk-space-4));
+  max-height: calc(100dvh - 2 * var(--sk-space-4));
   overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--sk-space-5);
   border: 1px solid var(--sk-color-border);
   border-radius: var(--sk-radius-card);
