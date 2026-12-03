@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { AppConfig } from '@skeleton-key/kit/core';
@@ -43,7 +43,12 @@ describe('create-app rewrite', () => {
   it(
     'app-P66 create-app: identical trees, dataDir is _<name>, and the rewritten config passes defineApp',
     async () => {
-      const subst = mkdtempSync(join(starterDir, 'src', '.p66-'));
+      // Never write inside templates/starter: makeRoot copies that tree, and starter.test.ts runs in parallel.
+      // `.test-tmp/` sits at the repo root, so `@skeleton-key/kit` still resolves; locales point back to the template.
+      const tmpParent = join(repoRoot, '.test-tmp');
+      mkdirSync(tmpParent, { recursive: true });
+      const subst = mkdtempSync(join(tmpParent, 'create-app-p66-'));
+      const locales = relative(subst, join(starterDir, 'src', 'locales')).split(sep).join('/');
       try {
         await fc.assert(
           fc.asyncProperty(fc.stringMatching(/^[a-z][a-z0-9-]{1,30}$/), async (name) => {
@@ -61,7 +66,7 @@ describe('create-app rewrite', () => {
 
               // Evaluate the generated config in memory-equivalent fashion: import it next to the real locales.
               const file = join(subst, `${name}.ts`);
-              writeFileSync(file, configText.replace(/'\.\/locales\//g, "'../locales/"));
+              writeFileSync(file, configText.replace(/'\.\/locales\//g, `'${locales}/`));
               const mod = (await import(/* @vite-ignore */ file)) as { appConfig: AppConfig };
               expect(mod.appConfig.dataDir).toBe(`_${name}`);
               expect(mod.appConfig.id).toBe(name);

@@ -1,5 +1,5 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseVault, validateAgainstConfig } from '@skeleton-key/kit/core';
 import { buildHeaders } from '../scripts/write-headers';
@@ -73,9 +73,14 @@ describe('starter template', () => {
   });
 
   it('has a valid config after token substitution', async () => {
-    const dir = mkdtempSync(join(root, 'src', '.subst-'));
+    // Write the substituted config outside the template: create-app tests copy templates/starter in parallel.
+    // `.test-tmp/` sits at the repo root, so `@skeleton-key/kit` still resolves; locales point back to the template.
+    const tmpParent = join(root, '..', '..', '.test-tmp');
+    mkdirSync(tmpParent, { recursive: true });
+    const dir = mkdtempSync(join(tmpParent, 'starter-subst-'));
+    const locales = relative(dir, join(root, 'src', 'locales')).split(sep).join('/');
     try {
-      writeFileSync(join(dir, 'config.ts'), substitute(read('src/config.ts')).replace(/'\.\/locales\//g, "'../locales/"));
+      writeFileSync(join(dir, 'config.ts'), substitute(read('src/config.ts')).replace(/'\.\/locales\//g, `'${locales}/`));
       const mod = (await import(/* @vite-ignore */ join(dir, 'config.ts'))) as { appConfig: import('@skeleton-key/kit/core').AppConfig };
       const c = mod.appConfig;
       expect(c.id).toBe('starter');
