@@ -116,7 +116,7 @@ describe('folder session states', () => {
     fireEvent.click(screen.getByRole('button', { name: 'probe-close' }));
     fireEvent.click(screen.getByRole('button', { name: 'probe-edit' }));
     await waitFor(() => expect(screen.queryByRole('navigation')).toBeNull());
-    expect(window.location.hash === '' || window.location.hash === '#/welcome' || window.location.hash === '#/').toBe(true);
+    await waitFor(() => expect(['', '#/welcome', '#/']).toContain(window.location.hash));
     expect(screen.getByRole('button', { name: en['ui.welcome.tryDemo'] })).toBeTruthy();
   });
 });
