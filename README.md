@@ -24,7 +24,7 @@ Skeleton Key is a local-first template for record-keeping apps where the user's 
 Measured with `pnpm foundation:stats` (non-blank lines, tests, fixtures, locales and generated files excluded):
 
 ```
-Skeleton Key: 14135 lines · Glovebox: 355 · Openimmi: 438
+Skeleton Key: 15600 lines · Glovebox: 357 · Openimmi: 440
 ```
 
 The kit contains no domain words. `packages/skeleton-key/test/foundation.test.ts` fails if it does, and ESLint blocks imports from the kit into apps and between apps. See [docs/foundation.md](docs/foundation.md) for the public API, the `AppConfig` reference and the extension points.
